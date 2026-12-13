@@ -42,6 +42,32 @@
     return li;
   }
 
+
+  // ---- the daily list for any date (Today and the calendar share the same ticks)
+  function dayState(d) { return load("d:" + d, {}); }
+  function dayCount(d) { var s = dayState(d); return D.daily.filter(function (it) { return s[it.id]; }).length; }
+  function markStreak(d) {
+    var days = load("streak", []), i = days.indexOf(d), all = dayCount(d) === D.daily.length;
+    if (all && i < 0) days.push(d);
+    if (!all && i >= 0) days.splice(i, 1);
+    save("streak", days.slice(-400));
+  }
+  function mondayOf(d) { var m = new Date(d); m.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return m; }
+  function fillDaily(ul, d, after) {
+    var st = dayState(d);
+    D.daily.forEach(function (it) {
+      var extra = '<span class="min">' + esc(it.min) + "</span>" + (it.u ? '<a class="go" href="' + it.u + '" target="_blank" rel="noopener">' + esc(it.a) + ARROW + "</a>" : "");
+      ul.appendChild(checkRow(esc(it.t), !!st[it.id], function (v) { st[it.id] = v; save("d:" + d, st); markStreak(d); if (after) after(); }, extra));
+    });
+  }
+  function fillWeekly(ul, d) {
+    var key = "w:" + iso(mondayOf(fromIso(d))), st = load(key, {});
+    D.weekly.forEach(function (it) {
+      var extra = '<span class="min">' + esc(it.min) + "</span>" + (it.u ? '<a class="go" href="' + it.u + '">' + esc(it.a) + "</a>" : "");
+      ul.appendChild(checkRow(esc(it.t), !!st[it.id], function (v) { st[it.id] = v; save(key, st); }, extra));
+    });
+  }
+
   // ---- tables: labels for the stacked phone layout, track tags
   function dressTables(root) {
     $$(".tw", root).forEach(function (tw) {
@@ -369,22 +395,29 @@
 
     $("#cal-toc").innerHTML = months.map(function (d) { return '<a href="#m-' + iso(d).slice(0, 7) + '">' + FULL[d.getMonth()] + " " + d.getFullYear() + "</a>"; }).join("");
 
-    function draw() {
+    var sel = today >= spanStart && today <= spanEnd ? today : spanStart;
+    var CHECK = '<svg class="ok" aria-hidden="true" viewBox="0 0 10 10" width="9" height="9"><path d="M1.5 5.2 4 7.6 8.5 2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var EXAM = /final|exam|prelim|midterm/i;
+    function onDay(ds, list) { return list.filter(function (x) { return !x.approx && ds >= x.d && ds <= (x.e || x.d); }); }
+
+    function draw(focusPanel) {
       var nextMarked = false;
       $("#months").innerHTML = months.map(function (d) {
         var y = d.getFullYear(), mo = d.getMonth(), key = iso(d).slice(0, 7), last = new Date(y, mo + 1, 0), mStart = iso(d), mEnd = iso(last);
         var list = ev.filter(function (x) { return show[x.k] && x.d <= mEnd && (x.e || x.d) >= mStart; });
-        var cells = WD.map(function (w) { return '<span class="wd">' + w + "</span>"; }).join("");
+        var cells = WD.map(function (w) { return '<span class="wd" aria-hidden="true">' + w + "</span>"; }).join("");
         for (var b = 0; b < d.getDay(); b++) cells += '<span class="dy out"></span>';
         for (var n = 1; n <= last.getDate(); n++) {
-          var ds = key + "-" + String(n).padStart(2, "0"), cls = "dy", pips = "", seen = {};
-          if (ds < today) cls += " old"; if (ds === today) cls += " today";
+          var ds = key + "-" + String(n).padStart(2, "0"), cls = "dy", pips = "", seen = {}, names = [];
+          if (ds < today) cls += " old"; if (ds === today) cls += " today"; if (ds === sel) cls += " sel";
           list.forEach(function (x) {
             if (x.approx) return;
-            if (x.e) { if (ds >= x.d && ds <= x.e && (x.k === "school" || x.k === "recruit") && cls.indexOf(" r-") < 0) cls += " r-" + x.k; }
-            else if (x.d === ds && !seen[x.k]) { seen[x.k] = 1; pips += '<i class="' + x.k + '"></i>'; }
+            if (x.e) { if (ds >= x.d && ds <= x.e) { names.push(x.t); if ((x.k === "school" || x.k === "recruit") && cls.indexOf(" r-") < 0) cls += " r-" + x.k; } }
+            else if (x.d === ds) { names.push(x.t); if (!seen[x.k]) { seen[x.k] = 1; pips += '<i class="' + x.k + '"></i>'; } }
           });
-          cells += '<span class="' + cls + '">' + n + (pips ? '<span class="pips">' + pips + "</span>" : "") + "</span>";
+          var c = dayCount(ds), done = c === D.daily.length;
+          var label = n + " " + FULL[mo] + (ds === today ? ", today" : "") + (names.length ? ": " + names.join("; ") : "") + (done ? ". Daily list done" : c ? ". " + c + " of " + D.daily.length + " done" : "");
+          cells += '<button type="button" class="' + cls + '" data-d="' + ds + '" aria-pressed="' + (ds === sel) + '" aria-label="' + esc(label) + '">' + n + (done ? CHECK : "") + (pips ? '<span class="pips">' + pips + "</span>" : "") + "</button>";
         }
         var items = list.map(function (x) {
           var a = fromIso(x.d), z = x.e ? fromIso(x.e) : null, when;
@@ -395,13 +428,39 @@
           if (!old && !nextMarked) { cls = "next"; nextMarked = true; }
           return '<li class="' + cls + '"><span class="when">' + esc(when) + '</span><span class="what">' + esc(x.t) + '</span><span class="kind"><i class="dot ' + x.k + '"></i>' + KIND[x.k] + "</span></li>";
         }).join("") || '<li><span class="none">Nothing dated yet.</span></li>';
-        return '<section class="month' + (mEnd < today ? " past" : "") + '" id="m-' + key + '"><div><h2>' + FULL[mo] + " " + y + '</h2><div class="grid" aria-hidden="true">' + cells + '</div></div><ul class="evs">' + items + "</ul></section>";
+        var panel = sel.slice(0, 7) === key ? '<div class="day" id="day" tabindex="-1"></div>' : "";
+        return '<section class="month' + (mEnd < today ? " past" : "") + '" id="m-' + key + '"><div><h2>' + FULL[mo] + " " + y + '</h2><div class="grid">' + cells + '</div></div><ul class="evs">' + items + "</ul>" + panel + "</section>";
       }).join("");
+      drawDay(focusPanel);
     }
-    draw();
+
+    function drawDay(focusPanel) {
+      var box = $("#day"); if (!box) return;
+      var d = fromIso(sel), todays = onDay(sel, ev), exam = todays.some(function (x) { return x.k === "school" && EXAM.test(x.t); });
+      var rel = sel === today ? "Today" : sel < today ? "Past day" : Math.round((d - fromIso(today)) / 864e5) === 1 ? "Tomorrow" : "";
+      var h = '<div class="head"><h3>' + DAYS[d.getDay()] + ", " + d.getDate() + " " + FULL[d.getMonth()] + (rel ? ' <span class="rel">' + rel + "</span>" : "") + '</h3><p class="sub" id="day-meter" aria-live="polite"></p></div>';
+      if (todays.length) h += '<ul class="on">' + todays.map(function (x) { return '<li><i class="dot ' + x.k + '"></i>' + esc(x.t) + "</li>"; }).join("") + "</ul>";
+      if (exam) h += '<p class="notice">Exam period: the market note and one Zetamac run are enough, about 20 minutes.</p>';
+      h += '<ul class="checks" id="day-daily"></ul><details class="wk"><summary>This week\'s list</summary><ul class="checks" id="day-weekly"></ul></details>';
+      box.innerHTML = h;
+      function meter() {
+        var c = dayCount(sel);
+        $("#day-meter").innerHTML = c === D.daily.length ? '<span class="all">All done</span>' : c + " of " + D.daily.length + " done";
+        var cell = $('.dy[data-d="' + sel + '"]');
+        if (cell) { var ok = $(".ok", cell); if (c === D.daily.length && !ok) cell.insertAdjacentHTML("beforeend", CHECK); if (c < D.daily.length && ok) ok.remove(); }
+      }
+      fillDaily($("#day-daily"), sel, meter); fillWeekly($("#day-weekly"), sel); meter();
+      if (focusPanel) { box.focus({ preventScroll: true }); box.scrollIntoView({ block: "nearest" }); }
+    }
+
+    draw(false);
+    $("#months").addEventListener("click", function (e) {
+      var b = e.target.closest("button.dy"); if (!b) return;
+      sel = b.dataset.d; draw(true);
+    });
     $$(".btn.kind").forEach(function (b) {
       b.addEventListener("click", function () {
-        var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); show[b.dataset.k] = on; draw();
+        var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); show[b.dataset.k] = on; draw(false);
       });
     });
     var cur = document.getElementById("m-" + today.slice(0, 7));
