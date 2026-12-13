@@ -1,0 +1,4025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Know cold · Recruiting tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body data-page="know">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="index.html">Recruiting tracker</a>
+  <nav aria-label="Pages"><a href="index.html">Today</a><a href="plan.html">Plan</a><a href="know.html" aria-current="page">Know cold</a><a href="log.html">Log</a></nav>
+  <span class="stamp">Updated 13 Dec 2026</span>
+</header>
+<main id="main">
+
+<div class="wrap withnav">
+  <nav class="toc" aria-label="Sections">
+    <a href="#k-levels-to-know-today">Levels to know today</a><a href="#k-1-market-structure-and-the-trading-floor"><span class=num>1</span>Market structure and the trading floor</a><a href="#k-3-macro-data-and-central-banks"><span class=num>3</span>Macro data and central banks</a><a href="#k-4-rates-and-fixed-income"><span class=num>4</span>Rates and fixed income</a><a href="#k-5-fx"><span class=num>5</span>FX</a><a href="#k-6-credit"><span class=num>6</span>Credit</a><a href="#k-7-options-and-derivatives"><span class=num>7</span>Options and derivatives</a><a href="#k-8-structuring-and-securitized-products"><span class=num>8</span>Structuring and securitized products</a><a href="#k-9-market-making"><span class=num>9</span>Market making</a><a href="#k-10-risk-management"><span class=num>10</span>Risk management</a><a href="#k-11-probability-and-decision-making"><span class=num>11</span>Probability and decision-making</a><a href="#k-12-and-13-trade-ideas-and-client-communication"><span class=num>12 and 13</span>Trade ideas and client communication</a><a href="#k-14-to-16-economic-cause-and-effect-written-views-and-debate"><span class=num>14 to 16</span>Economic cause and effect, written views and debate</a><a href="#k-17-python-and-data"><span class=num>17</span>Python and data</a>
+    <span class="toc-h">Glossary</span>
+    <a href="#g-roles-on-the-trading-floor">Roles on the trading floor</a><a href="#g-market-structure-and-trading">Market structure and trading</a><a href="#g-risk-and-hedging">Risk and hedging</a><a href="#g-yield-curve">Yield curve</a><a href="#g-rates-and-money-market-products">Rates and money market products</a><a href="#g-fx">FX</a><a href="#g-credit">Credit</a><a href="#g-securitized-products">Securitized products</a><a href="#g-equities-and-equity-derivatives">Equities and equity derivatives</a><a href="#g-bank-business">Bank business</a><a href="#g-market-conduct">Market conduct</a>
+  </nav>
+  <div class="col">
+    <div class="head"><h1>Know cold</h1></div>
+    <p class="lead">What should come out without notes: a definition in one sentence, a formula from memory, a number within seconds.</p>
+    <div class="tools" role="search">
+      <label class="search"><span class="vh">Search terms</span>
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.8 12.8 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input type="search" id="q" placeholder="Search, e.g. DV01 or carry" autocomplete="off">
+      </label>
+      <label class="switch"><input type="checkbox" id="quiz"><span>Quiz mode</span></label>
+      <button type="button" class="btn" id="toggle-all" aria-pressed="false">Open all</button>
+    </div>
+    <p class="fine" id="q-status" aria-live="polite"></p>
+    <div id="know"><details class="sec levels" id="k-levels-to-know-today"><summary><h2>Levels to know today</h2></summary><div class="secbody"><p>Interviewers open with these. Fill the table in from the daily note every Sunday. A level within about 5% of the real one is fine; a blank is not.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Level</th>
+<th>As of</th>
+<th>Why it is asked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fed funds target range</td>
+<td></td>
+<td></td>
+<td>Anchors every short-term dollar rate</td>
+</tr>
+<tr>
+<td>Next FOMC date and what is priced</td>
+<td></td>
+<td></td>
+<td>Shows you follow the path, not only the level</td>
+</tr>
+<tr>
+<td>Fed chair</td>
+<td></td>
+<td></td>
+<td>Basic awareness</td>
+</tr>
+<tr>
+<td>SOFR</td>
+<td></td>
+<td></td>
+<td>The floating leg of most swaps and loans</td>
+</tr>
+<tr>
+<td>2-year Treasury yield</td>
+<td></td>
+<td></td>
+<td>The market's view of Fed policy over two years</td>
+</tr>
+<tr>
+<td>10-year Treasury yield</td>
+<td></td>
+<td></td>
+<td>The benchmark for mortgages and corporate borrowing</td>
+</tr>
+<tr>
+<td>30-year Treasury yield</td>
+<td></td>
+<td></td>
+<td>Long-run inflation and government borrowing</td>
+</tr>
+<tr>
+<td>2s10s spread, in basis points</td>
+<td></td>
+<td></td>
+<td>Curve shape; negative means inverted</td>
+</tr>
+<tr>
+<td>10-year breakeven inflation</td>
+<td></td>
+<td></td>
+<td>Market-implied inflation</td>
+</tr>
+<tr>
+<td>10-year real yield (TIPS)</td>
+<td></td>
+<td></td>
+<td>The true cost of money after inflation</td>
+</tr>
+<tr>
+<td>S&amp;P 500 and year-to-date change</td>
+<td></td>
+<td></td>
+<td>Risk appetite</td>
+</tr>
+<tr>
+<td>VIX</td>
+<td></td>
+<td></td>
+<td>Implied equity volatility; divide by 16 for the daily move in percent</td>
+</tr>
+<tr>
+<td>Dollar index (DXY)</td>
+<td></td>
+<td></td>
+<td>Broad dollar strength</td>
+</tr>
+<tr>
+<td>EUR/USD</td>
+<td></td>
+<td></td>
+<td>The most traded pair</td>
+</tr>
+<tr>
+<td>USD/JPY</td>
+<td></td>
+<td></td>
+<td>Carry trade and Bank of Japan watch</td>
+</tr>
+<tr>
+<td>USD/IDR</td>
+<td></td>
+<td></td>
+<td>Your home edge</td>
+</tr>
+<tr>
+<td>USD/SGD</td>
+<td></td>
+<td></td>
+<td>Your home edge</td>
+</tr>
+<tr>
+<td>WTI and Brent crude</td>
+<td></td>
+<td></td>
+<td>Inflation and geopolitics</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td></td>
+<td></td>
+<td>Safe-haven and central bank demand</td>
+</tr>
+<tr>
+<td>Investment-grade credit spread</td>
+<td></td>
+<td></td>
+<td>Price of corporate default risk</td>
+</tr>
+<tr>
+<td>High-yield credit spread</td>
+<td></td>
+<td></td>
+<td>Stress gauge for weaker companies</td>
+</tr>
+<tr>
+<td>CPI, headline and core, year on year</td>
+<td></td>
+<td></td>
+<td>The inflation number markets trade</td>
+</tr>
+<tr>
+<td>Core PCE, year on year</td>
+<td></td>
+<td></td>
+<td>The Fed's preferred inflation measure; target is 2%</td>
+</tr>
+<tr>
+<td>Unemployment rate</td>
+<td></td>
+<td></td>
+<td>Half of the Fed's mandate</td>
+</tr>
+<tr>
+<td>Last nonfarm payrolls, and the consensus</td>
+<td></td>
+<td></td>
+<td>The biggest monthly release</td>
+</tr>
+<tr>
+<td>Real GDP growth, last quarter, annualised</td>
+<td></td>
+<td></td>
+<td>Growth backdrop</td>
+</tr>
+<tr>
+<td>ECB deposit rate, Bank of Japan rate, Bank Indonesia rate</td>
+<td></td>
+<td></td>
+<td>Rate differentials drive FX</td>
+</tr>
+<tr>
+<td>The week's biggest market story, and your view in one line</td>
+<td></td>
+<td></td>
+<td>The follow-up to every level above</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="k-1-market-structure-and-the-trading-floor"><summary><h2><span class="num">1</span>Market structure and the trading floor</h2></summary><div class="secbody"><p>A markets division sells liquidity, financing and ideas to institutions. Know who the clients are, how the desk is paid, and how an order travels from client to settlement.</p>
+<h3>Clients</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Client</th>
+<th>What they want</th>
+<th>How they trade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asset managers ("real money": mutual funds, pensions, insurers)</td>
+<td>Low-cost execution against a benchmark</td>
+<td>Large, slow, long-only orders; price sensitive</td>
+</tr>
+<tr>
+<td>Hedge funds ("fast money")</td>
+<td>Speed, leverage, shorting, ideas</td>
+<td>Frequent and often well informed; pay for financing through prime brokerage</td>
+</tr>
+<tr>
+<td>Corporates</td>
+<td>Hedges for FX and rate exposure from the business; debt issuance</td>
+<td>Relationship driven; less price sensitive</td>
+</tr>
+<tr>
+<td>Central banks and sovereign wealth funds</td>
+<td>Safe, liquid reserve assets</td>
+<td>Very large, conservative, mostly government bonds and FX</td>
+</tr>
+<tr>
+<td>Banks and other dealers</td>
+<td>Offsetting their own inventory</td>
+<td>Interdealer market, often through brokers or electronic platforms</td>
+</tr>
+<tr>
+<td>Private banks and retail</td>
+<td>Yield and protected exposure</td>
+<td>Structured notes and listed products, through distributors</td>
+</tr>
+</tbody>
+</table></div>
+<h3>How the desk works</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Say it in one line</th>
+<th>Detail to have ready</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sell side vs buy side</td>
+<td>The sell side makes markets and sells products; the buy side invests money</td>
+<td>Banks and dealers vs asset managers, hedge funds, pensions, insurers</td>
+</tr>
+<tr>
+<td>Primary vs secondary market</td>
+<td>Primary is new issuance; secondary is trading afterwards</td>
+<td>Capital markets desks (DCM, ECM) price new deals; sales and trading handles the rest</td>
+</tr>
+<tr>
+<td>FICC vs Equities</td>
+<td>The two halves of a markets division</td>
+<td>FICC: rates, FX, commodities ("macro") and credit, securitized, munis ("spread products")</td>
+</tr>
+<tr>
+<td>Flow vs structured</td>
+<td>Flow is standard products in volume; structured is custom products at higher margin</td>
+<td>Flow earns the spread many times a day; structured earns a larger fee per trade</td>
+</tr>
+<tr>
+<td>Agency vs principal</td>
+<td>An agent finds the other side for a commission; a principal trades from its own book</td>
+<td>Principal takes inventory risk. "Riskless principal" buys only when the offsetting sale is already arranged</td>
+</tr>
+<tr>
+<td>Market making vs proprietary trading</td>
+<td>A market maker quotes both sides for clients; a prop trader bets the firm's own money</td>
+<td>The Volcker Rule (Dodd-Frank, 2010) bars banks from prop trading and exempts market making and hedging</td>
+</tr>
+<tr>
+<td>Exchange vs OTC</td>
+<td>An exchange is a central order book with a clearing house; OTC is negotiated dealer to client</td>
+<td>Stocks, futures and listed options trade on exchange; most bonds, swaps and FX trade OTC</td>
+</tr>
+<tr>
+<td>Order-driven vs quote-driven</td>
+<td>Buyers and sellers post orders that match by rule, or dealers post quotes clients trade against</td>
+<td>Stock exchanges are order-driven; bond and FX markets are mostly quote-driven</td>
+</tr>
+<tr>
+<td>Bid, offer, mid</td>
+<td>The dealer buys at the bid, sells at the offer; the mid is halfway</td>
+<td>A client "hits the bid" to sell and "lifts the offer" to buy</td>
+</tr>
+<tr>
+<td>How a desk earns money</td>
+<td>Spread capture, financing, inventory gains, fees</td>
+<td>Spread less hedging cost and losses to informed clients; carry on positions; structuring fees</td>
+</tr>
+<tr>
+<td>Liquidity</td>
+<td>How cheaply and quickly size can trade</td>
+<td>Four parts: tightness (spread), depth (size at the quote), immediacy (speed), resiliency (how fast prices recover)</td>
+</tr>
+<tr>
+<td>Price discovery</td>
+<td>Trading reveals what an asset is worth</td>
+<td>Informed orders move prices toward value; the spread compensates dealers for trading against them</td>
+</tr>
+<tr>
+<td>Clearing house (CCP)</td>
+<td>Stands between buyer and seller and guarantees the trade</td>
+<td>Collects initial margin up front and variation margin daily; members share losses if one fails</td>
+</tr>
+<tr>
+<td>Prime brokerage</td>
+<td>The bank service that finances and holds hedge fund positions</td>
+<td>Stock loan for shorts, margin lending, custody, reporting</td>
+</tr>
+<tr>
+<td>Dark pool</td>
+<td>A venue that does not display orders before they trade</td>
+<td>Used to move size without revealing it; prints after the trade</td>
+</tr>
+<tr>
+<td>Front, middle, back office</td>
+<td>Revenue; risk and control; settlement and records</td>
+<td>Sales, trading and structuring are front office</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Order types</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>What it does</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Market</td>
+<td>Trades now at the best available price</td>
+<td>Certain execution, uncertain price</td>
+</tr>
+<tr>
+<td>Limit</td>
+<td>Trades only at the stated price or better</td>
+<td>Certain price, uncertain execution; a resting limit order supplies liquidity</td>
+</tr>
+<tr>
+<td>Stop</td>
+<td>Becomes a market order once a trigger price trades</td>
+<td>Used to cap losses; can fill far from the trigger in a fast market</td>
+</tr>
+<tr>
+<td>Stop-limit</td>
+<td>Becomes a limit order at the trigger</td>
+<td>Avoids a bad fill, may not fill at all</td>
+</tr>
+<tr>
+<td>Immediate-or-cancel (IOC)</td>
+<td>Fills what it can now, cancels the rest</td>
+<td>No resting exposure</td>
+</tr>
+<tr>
+<td>Fill-or-kill (FOK)</td>
+<td>Fills completely now or not at all</td>
+<td>For size that must not be partially done</td>
+</tr>
+<tr>
+<td>Good-till-cancelled (GTC) vs day</td>
+<td>Rests until cancelled, or expires at the close</td>
+<td></td>
+</tr>
+<tr>
+<td>Market-on-close (MOC)</td>
+<td>Trades in the closing auction</td>
+<td>Used by index funds to match the closing price</td>
+</tr>
+<tr>
+<td>Iceberg (reserve)</td>
+<td>Shows a small part of a larger order</td>
+<td>Hides size, loses queue priority on the hidden part</td>
+</tr>
+<tr>
+<td>Not-held</td>
+<td>The broker has discretion over timing and price</td>
+<td>Lets a large order be worked quietly</td>
+</tr>
+<tr>
+<td>VWAP and TWAP algorithms</td>
+<td>Slice an order to match the volume-weighted or time-weighted average price</td>
+<td>Standard benchmarks for execution quality</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Settlement and conventions</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Convention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US stocks, corporate bonds, municipal bonds</td>
+<td>Settle T+1 (one business day after trade) since May 2024</td>
+</tr>
+<tr>
+<td>US Treasuries</td>
+<td>Settle T+1</td>
+</tr>
+<tr>
+<td>Spot FX</td>
+<td>Settles T+2; USD/CAD settles T+1</td>
+</tr>
+<tr>
+<td>Futures</td>
+<td>Marked to market daily; gains and losses move as variation margin</td>
+</tr>
+<tr>
+<td>Listed equity options</td>
+<td>One contract covers 100 shares</td>
+</tr>
+<tr>
+<td>US stock market hours</td>
+<td>9:30 AM to 4:00 PM Eastern; most economic data lands at 8:30 AM</td>
+</tr>
+<tr>
+<td>Short sale</td>
+<td>Borrow the security, sell it, buy it back later; the seller pays the borrow fee and any dividends or coupons</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Rules to know in one line</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>One line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volcker Rule</td>
+<td>Banks cannot trade for their own account, but can make markets and hedge</td>
+</tr>
+<tr>
+<td>Dodd-Frank (2010)</td>
+<td>Pushed standard swaps into central clearing and onto electronic venues; created the Volcker Rule</td>
+</tr>
+<tr>
+<td>Basel III</td>
+<td>Banks must hold more capital and liquid assets, so balance sheet is scarce and desks price for it</td>
+</tr>
+<tr>
+<td>Reg NMS</td>
+<td>US stock orders must trade at the best displayed price across venues (the NBBO)</td>
+</tr>
+<tr>
+<td>Reg T</td>
+<td>Initial margin for buying stock on margin is 50%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Floor language</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Phrase</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Mine" / "yours"</td>
+<td>I buy at your offer / I sell at your bid</td>
+</tr>
+<tr>
+<td>Lift / hit</td>
+<td>Buy at the offer / sell at the bid</td>
+</tr>
+<tr>
+<td>Axed</td>
+<td>A dealer has a strong reason to buy or sell a specific security, so will show a better price</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>Commentary on who is trading and why</td>
+</tr>
+<tr>
+<td>Flat, long, short</td>
+<td>No position; own it; sold it without owning it</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>A large amount; "in size" means bigger than usual</td>
+</tr>
+<tr>
+<td>Handle, big figure</td>
+<td>The whole-number part of a price that traders leave unsaid</td>
+</tr>
+<tr>
+<td>Run</td>
+<td>A list of bid and offer quotes a dealer sends to clients</td>
+</tr>
+<tr>
+<td>BWIC / OWIC</td>
+<td>Bids wanted in competition / offers wanted in competition: a client auctions a list of bonds to several dealers</td>
+</tr>
+<tr>
+<td>Print</td>
+<td>A reported trade</td>
+</tr>
+<tr>
+<td>Paper</td>
+<td>Securities for sale, often new supply from issuers</td>
+</tr>
+<tr>
+<td>Working an order</td>
+<td>Executing it gradually</td>
+</tr>
+<tr>
+<td>Done / nothing done</td>
+<td>The trade happened / it did not</td>
+</tr>
+<tr>
+<td>Choice market</td>
+<td>Bid and offer are the same price; the client may buy or sell there</td>
+</tr>
+<tr>
+<td>Stopped out</td>
+<td>Closed a losing position at a preset level</td>
+</tr>
+<tr>
+<td>Risk-on / risk-off</td>
+<td>Investors buying risky assets / fleeing to safe ones</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="k-3-macro-data-and-central-banks"><summary><h2><span class="num">3</span>Macro data and central banks</h2></summary><div class="secbody"><p>Markets move on the surprise against consensus, not on the level. For each release know who publishes it, when, and which number traders read first.</p>
+<h3>US data releases</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Release</th>
+<th>Source and timing (Eastern)</th>
+<th>What it measures</th>
+<th>What traders read first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Employment report (nonfarm payrolls)</td>
+<td>BLS, monthly, usually the first Friday, 8:30 AM</td>
+<td>Jobs added, unemployment rate, average hourly earnings, participation</td>
+<td>Payrolls vs consensus, the unemployment rate, wage growth, revisions to the prior two months</td>
+</tr>
+<tr>
+<td>CPI</td>
+<td>BLS, monthly, around mid-month, 8:30 AM</td>
+<td>Consumer prices; core excludes food and energy</td>
+<td>Core month on month. 0.2% a month is about 2.4% a year; 0.3% is about 3.7%</td>
+</tr>
+<tr>
+<td>PCE price index</td>
+<td>BEA, monthly, near month end, 8:30 AM</td>
+<td>Prices of everything households consume</td>
+<td>Core PCE. The Fed's 2% target is on PCE, which usually runs a few tenths below CPI</td>
+</tr>
+<tr>
+<td>PPI</td>
+<td>BLS, monthly, 8:30 AM</td>
+<td>Prices producers receive</td>
+<td>Components that feed the PCE forecast</td>
+</tr>
+<tr>
+<td>GDP</td>
+<td>BEA, quarterly, three estimates (advance, second, third)</td>
+<td>Total output, quoted as real annualised quarter-on-quarter growth</td>
+<td>Consumption and final sales. GDP = C + I + G + (X − M); consumption is about two-thirds</td>
+</tr>
+<tr>
+<td>ISM manufacturing and services PMIs</td>
+<td>ISM, monthly, first and third business day, 10:00 AM</td>
+<td>Survey of purchasing managers</td>
+<td>Above 50 is expansion. New orders and prices paid lead the headline</td>
+</tr>
+<tr>
+<td>Retail sales</td>
+<td>Census Bureau, monthly, mid-month, 8:30 AM</td>
+<td>Spending at stores and online, not adjusted for inflation</td>
+<td>The control group, which feeds GDP</td>
+</tr>
+<tr>
+<td>Jobless claims</td>
+<td>Department of Labor, weekly, Thursday, 8:30 AM</td>
+<td>New and continuing unemployment claims</td>
+<td>The trend; it is the most timely labour data</td>
+</tr>
+<tr>
+<td>JOLTS</td>
+<td>BLS, monthly, 10:00 AM</td>
+<td>Job openings, hires, quits</td>
+<td>Openings per unemployed person; the quits rate</td>
+</tr>
+<tr>
+<td>Employment Cost Index</td>
+<td>BLS, quarterly</td>
+<td>Wages and benefits, adjusted for job mix</td>
+<td>The cleanest wage measure</td>
+</tr>
+<tr>
+<td>University of Michigan sentiment</td>
+<td>Twice a month (preliminary and final), 10:00 AM</td>
+<td>Consumer confidence</td>
+<td>One-year and long-run inflation expectations</td>
+</tr>
+<tr>
+<td>FOMC decision</td>
+<td>Eight meetings a year; statement 2:00 PM, press conference 2:30 PM</td>
+<td>The policy rate and the outlook</td>
+<td>The statement wording, the vote, and the dot plot at the March, June, September and December meetings</td>
+</tr>
+<tr>
+<td>FOMC minutes</td>
+<td>Three weeks after each meeting</td>
+<td>The debate behind the decision</td>
+<td>How divided the committee is</td>
+</tr>
+<tr>
+<td>Treasury auctions and quarterly refunding</td>
+<td>Treasury; refunding in February, May, August, November</td>
+<td>New government bond supply</td>
+<td>Auction size and demand</td>
+</tr>
+</tbody>
+</table></div>
+<h3>How the Fed works</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mandate</td>
+<td>Maximum employment and stable prices, defined as 2% PCE inflation</td>
+</tr>
+<tr>
+<td>FOMC voters</td>
+<td>Twelve: seven governors, the New York Fed president, and four of the other eleven regional presidents on rotation</td>
+</tr>
+<tr>
+<td>Policy rate</td>
+<td>A target range for the federal funds rate, 25 bp wide</td>
+</tr>
+<tr>
+<td>Federal funds rate</td>
+<td>The rate banks charge each other for unsecured overnight loans of reserves</td>
+</tr>
+<tr>
+<td>Interest on reserve balances (IORB)</td>
+<td>What the Fed pays banks on reserves; the main lever that steers the funds rate</td>
+</tr>
+<tr>
+<td>Overnight reverse repo rate (ON RRP)</td>
+<td>What the Fed pays money market funds; acts as the floor</td>
+</tr>
+<tr>
+<td>Discount rate</td>
+<td>What the Fed charges banks to borrow from it; acts as the ceiling</td>
+</tr>
+<tr>
+<td>SOFR</td>
+<td>Secured overnight rate from Treasury repo; published by the New York Fed</td>
+</tr>
+<tr>
+<td>Quantitative easing (QE)</td>
+<td>The Fed buys Treasuries and mortgage bonds, adding reserves and lowering long yields</td>
+</tr>
+<tr>
+<td>Quantitative tightening (QT)</td>
+<td>The Fed lets bonds mature without replacing them, draining reserves</td>
+</tr>
+<tr>
+<td>Forward guidance</td>
+<td>Signalling the future path of rates to move long yields today</td>
+</tr>
+<tr>
+<td>Dot plot</td>
+<td>Each official's projection of the policy rate at year ends and in the long run</td>
+</tr>
+<tr>
+<td>Neutral rate (r-star)</td>
+<td>The rate that neither stimulates nor restrains the economy</td>
+</tr>
+<tr>
+<td>Terminal rate</td>
+<td>Where the market expects the current hiking or cutting cycle to end</td>
+</tr>
+<tr>
+<td>Hawkish vs dovish</td>
+<td>Leaning toward higher rates to fight inflation vs lower rates to support jobs</td>
+</tr>
+<tr>
+<td>Transmission</td>
+<td>Policy rate → short rates → long yields and credit spreads → mortgages, borrowing, asset prices, the dollar → spending and hiring → inflation. Lags run a year or more</td>
+</tr>
+<tr>
+<td>Reading market pricing</td>
+<td>Fed funds futures price = 100 − expected rate. Chance of a 25 bp move ≈ (implied rate − current rate) ÷ 0.25</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Other central banks</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Bank</th>
+<th>Policy tool</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>European Central Bank</td>
+<td>Deposit facility rate</td>
+<td>2% inflation</td>
+</tr>
+<tr>
+<td>Bank of England</td>
+<td>Bank Rate, set by a nine-member committee</td>
+<td>2% CPI</td>
+</tr>
+<tr>
+<td>Bank of Japan</td>
+<td>Short-term policy rate; ended yield curve control in March 2024</td>
+<td>2% inflation</td>
+</tr>
+<tr>
+<td>People's Bank of China</td>
+<td>Loan prime rate, reserve requirements, a daily currency fixing</td>
+<td>Growth and stability; no single inflation target</td>
+</tr>
+<tr>
+<td>Bank Indonesia</td>
+<td>BI-Rate; intervenes in spot and forward FX</td>
+<td>Inflation of 2.5% plus or minus 1 point, and rupiah stability</td>
+</tr>
+<tr>
+<td>Monetary Authority of Singapore</td>
+<td>The exchange rate, not an interest rate: a trade-weighted Singapore dollar band</td>
+<td>Price stability; changes the band's slope, width or centre</td>
+</tr>
+</tbody>
+</table></div>
+<h3>How a surprise moves markets</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Surprise</th>
+<th>Treasury yields</th>
+<th>Dollar</th>
+<th>Stocks</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hot inflation or strong payrolls</td>
+<td>Up, most at the 2-year (curve flattens)</td>
+<td>Up</td>
+<td>Usually down</td>
+<td>The Fed stays tighter for longer</td>
+</tr>
+<tr>
+<td>Soft inflation or weak payrolls</td>
+<td>Down, most at the 2-year (curve steepens)</td>
+<td>Down</td>
+<td>Up, unless it signals recession</td>
+<td>Rate cuts come sooner</td>
+</tr>
+<tr>
+<td>Hawkish Fed</td>
+<td>Front end up</td>
+<td>Up</td>
+<td>Down</td>
+<td>Higher discount rate; emerging-market currencies weaken</td>
+</tr>
+<tr>
+<td>Dovish Fed</td>
+<td>Front end down</td>
+<td>Down</td>
+<td>Up</td>
+<td>Cheaper money</td>
+</tr>
+<tr>
+<td>Oil spike</td>
+<td>Breakevens up</td>
+<td>Up against oil importers</td>
+<td>Down, except energy</td>
+<td>Higher headline inflation and a tax on consumers</td>
+</tr>
+<tr>
+<td>Risk-off shock</td>
+<td>Down (flight to safety)</td>
+<td>Up, along with the yen and Swiss franc</td>
+<td>Down</td>
+<td>Credit spreads widen and the VIX rises</td>
+</tr>
+<tr>
+<td>Weak Treasury auction or bigger deficits</td>
+<td>Long end up (curve steepens)</td>
+<td>Mixed</td>
+<td>Down</td>
+<td>Investors demand more yield to hold long bonds</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Concepts</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>One line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consensus</td>
+<td>The median economist forecast; the surprise is actual minus consensus</td>
+</tr>
+<tr>
+<td>Headline vs core</td>
+<td>Core strips out food and energy because they are volatile</td>
+</tr>
+<tr>
+<td>Month on month vs year on year</td>
+<td>Month on month shows momentum; year on year is the level policy is judged on</td>
+</tr>
+<tr>
+<td>Base effect</td>
+<td>A year-on-year rate changes because of what happened a year ago, not this month</td>
+</tr>
+<tr>
+<td>Real vs nominal</td>
+<td>Real is adjusted for inflation. Nominal rate ≈ real rate + expected inflation</td>
+</tr>
+<tr>
+<td>"Good news is bad news"</td>
+<td>When inflation is the worry, strong data hurts stocks because it means higher rates</td>
+</tr>
+<tr>
+<td>Soft landing, hard landing, stagflation</td>
+<td>Inflation falls without recession; with recession; inflation stays high while growth stalls</td>
+</tr>
+<tr>
+<td>Recession</td>
+<td>A broad, sustained fall in activity; the shorthand is two straight quarters of falling GDP</td>
+</tr>
+<tr>
+<td>Leading, coincident, lagging</td>
+<td>PMIs, claims and the yield curve lead; payrolls and output coincide; unemployment and CPI lag</td>
+</tr>
+<tr>
+<td>Deficit vs debt</td>
+<td>The deficit is one year's shortfall; the debt is the total owed</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="k-4-rates-and-fixed-income"><summary><h2><span class="num">4</span>Rates and fixed income</h2></summary><div class="secbody"><p>A bond's price is the present value of its cash flows, so price and yield move in opposite directions. Everything else here measures how much, or trades the shape of the curve.</p>
+<h3>Instruments</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Treasury bills</td>
+<td>Mature in 4 to 52 weeks; pay no coupon; sold at a discount to face value</td>
+</tr>
+<tr>
+<td>Treasury notes</td>
+<td>2, 3, 5, 7 and 10 years; coupons paid twice a year</td>
+</tr>
+<tr>
+<td>Treasury bonds</td>
+<td>20 and 30 years; coupons paid twice a year</td>
+</tr>
+<tr>
+<td>TIPS</td>
+<td>5, 10 and 30 years; principal rises with CPI, so the yield is a real yield</td>
+</tr>
+<tr>
+<td>Floating-rate notes</td>
+<td>2 years; coupon resets with the 13-week bill rate</td>
+</tr>
+<tr>
+<td>STRIPS</td>
+<td>Zero-coupon pieces made by separating a Treasury's coupons and principal</td>
+</tr>
+<tr>
+<td>On-the-run vs off-the-run</td>
+<td>The newest issue at each maturity vs older ones. On-the-run is the most liquid and yields slightly less</td>
+</tr>
+<tr>
+<td>Repo</td>
+<td>Sell a security and agree to buy it back: a loan secured by the bond. The lender's side is a reverse repo</td>
+</tr>
+<tr>
+<td>General collateral vs special</td>
+<td>GC is the rate to borrow cash against any Treasury. A bond in heavy demand trades "special": you borrow cash more cheaply by lending it</td>
+</tr>
+<tr>
+<td>Haircut</td>
+<td>The extra collateral a repo lender demands; lend $98 against $100 of bonds</td>
+</tr>
+<tr>
+<td>Interest rate swap</td>
+<td>Exchange fixed payments for floating SOFR. Paying fixed gains when rates rise; receiving fixed gains when rates fall</td>
+</tr>
+<tr>
+<td>Swap spread</td>
+<td>Swap rate minus the Treasury yield of the same maturity</td>
+</tr>
+<tr>
+<td>Treasury futures</td>
+<td>2-, 5-, 10-year and long bond contracts; $100,000 face ($200,000 for the 2-year). The seller chooses which bond to deliver, so the contract tracks the cheapest-to-deliver</td>
+</tr>
+<tr>
+<td>SOFR futures</td>
+<td>Price = 100 minus the rate. A three-month contract moves $25 per basis point</td>
+</tr>
+<tr>
+<td>Fed funds futures</td>
+<td>Price = 100 minus the average funds rate for the month; $41.67 per basis point</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Pricing and quoting</h3>
+<div class="tex">P = \sum_{t=1}^{2n} \frac{C/2}{(1+y/2)^{t}} + \frac{100}{(1+y/2)^{2n}}</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Premium, par, discount</td>
+<td>Coupon above yield: price above 100. Coupon equals yield: 100. Coupon below yield: below 100</td>
+</tr>
+<tr>
+<td>Yield to maturity</td>
+<td>The single discount rate that makes the cash flows' present value equal the price. Assumes you hold to maturity and reinvest coupons at that rate</td>
+</tr>
+<tr>
+<td>Current yield</td>
+<td>Annual coupon divided by price</td>
+</tr>
+<tr>
+<td>Clean vs dirty price</td>
+<td>Quoted price excludes accrued interest; the buyer pays clean price plus accrued</td>
+</tr>
+<tr>
+<td>Bill discount yield</td>
+<td>(Face − price) ÷ face × 360 ÷ days to maturity</td>
+</tr>
+<tr>
+<td>Spot, par and forward rates</td>
+<td>Spot: yield on a zero-coupon bond. Par: coupon that prices a bond at 100. Forward: the rate today for borrowing in the future</td>
+</tr>
+<tr>
+<td>Forward rate example</td>
+<td>1-year at 4%, 2-year at 5%: the 1-year rate one year ahead is 1.05² ÷ 1.04 − 1 = 6.01%</td>
+</tr>
+<tr>
+<td>Treasury prices in 32nds</td>
+<td>99-16 means 99 and 16/32, or 99.5. One 32nd is $312.50 per $1 million face</td>
+</tr>
+<tr>
+<td>A "plus"</td>
+<td>Half a 32nd, or $156.25 per $1 million face; 99-16+ is 99.515625</td>
+</tr>
+<tr>
+<td>Basis point</td>
+<td>0.01%. One bp of interest for a year on $1 million is $100; on $100 million, $10,000</td>
+</tr>
+<tr>
+<td>Day counts</td>
+<td>Treasuries: actual/actual. Corporate bonds: 30/360. Money markets and SOFR: actual/360</td>
+</tr>
+<tr>
+<td>Corporate bond quoting</td>
+<td>As a spread over the comparable Treasury: "+70" is 70 bp above it</td>
+</tr>
+<tr>
+<td>Saying a bond</td>
+<td>"IBM seven-and-a-halfs of thirteen": issuer, coupon, maturity year</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Risk measures</h3>
+<div class="tex">\frac{\Delta P}{P} \approx -D_{mod}\,\Delta y + \tfrac{1}{2}\,C\,(\Delta y)^2</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Macaulay duration</td>
+<td>The weighted average time, in years, until the bond's cash flows arrive</td>
+</tr>
+<tr>
+<td>Modified duration</td>
+<td>Percentage price change for a 1 percentage point change in yield. Macaulay ÷ (1 + yield per period)</td>
+</tr>
+<tr>
+<td>Duration example</td>
+<td>Duration of 8 and yields up 25 bp: price falls about 2%</td>
+</tr>
+<tr>
+<td>What raises duration</td>
+<td>Longer maturity, lower coupon, lower yield. A zero-coupon bond's Macaulay duration equals its maturity</td>
+</tr>
+<tr>
+<td>DV01</td>
+<td>Dollar change for a 1 bp move: modified duration × market value × 0.0001</td>
+</tr>
+<tr>
+<td>DV01 per $1 million at a 4% yield</td>
+<td>2-year about $190; 5-year about $450; 10-year about $820; 30-year about $1,740</td>
+</tr>
+<tr>
+<td>Convexity</td>
+<td>Duration itself changes as yields move. With positive convexity, price gains from a fall in yield exceed losses from an equal rise</td>
+</tr>
+<tr>
+<td>Negative convexity</td>
+<td>Callable bonds and mortgage bonds: the issuer or homeowner repays when rates fall, capping the price gain</td>
+</tr>
+<tr>
+<td>Hedge ratio</td>
+<td>Hedge face = position face × position DV01 ÷ hedge DV01. $10 million of 10-years needs about $43 million of 2-years</td>
+</tr>
+<tr>
+<td>Carry</td>
+<td>Coupon income minus the repo cost of financing the bond</td>
+</tr>
+<tr>
+<td>Roll-down</td>
+<td>The price gain as a bond ages into a lower-yielding part of an upward-sloping curve</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The yield curve</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shapes</td>
+<td>Normal (upward), flat, inverted, humped</td>
+</tr>
+<tr>
+<td>Why it usually slopes up</td>
+<td>Long yields = the expected path of short rates + a term premium for holding duration</td>
+</tr>
+<tr>
+<td>Spreads</td>
+<td>2s10s is the 10-year yield minus the 2-year, in basis points. Also 5s30s and 3-month to 10-year</td>
+</tr>
+<tr>
+<td>Bull steepener</td>
+<td>Yields fall, short end most. The market prices Fed cuts</td>
+</tr>
+<tr>
+<td>Bear steepener</td>
+<td>Yields rise, long end most. Inflation or supply fears</td>
+</tr>
+<tr>
+<td>Bull flattener</td>
+<td>Yields fall, long end most. Growth scare or a flight to safety</td>
+</tr>
+<tr>
+<td>Bear flattener</td>
+<td>Yields rise, short end most. The market prices Fed hikes</td>
+</tr>
+<tr>
+<td>Steepener trade</td>
+<td>Buy the short maturity and sell the long one, sized so the DV01s match. A flattener is the reverse</td>
+</tr>
+<tr>
+<td>Butterfly</td>
+<td>Trade the middle against both ends, for example 2 × 5-year − 2-year − 10-year. A bet on curvature</td>
+</tr>
+<tr>
+<td>Inversion</td>
+<td>Short yields above long yields; the market expects cuts. Historically it has preceded recessions</td>
+</tr>
+<tr>
+<td>Breakeven inflation</td>
+<td>Nominal yield minus the TIPS yield of the same maturity</td>
+</tr>
+<tr>
+<td>Real yield</td>
+<td>The TIPS yield; the return after inflation</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Treasury auctions</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When-issued</td>
+<td>Trading in the new bond before the auction; sets the expected yield</td>
+</tr>
+<tr>
+<td>Stop-out (high) yield</td>
+<td>The yield at which the auction clears; every winner gets it</td>
+</tr>
+<tr>
+<td>Tail</td>
+<td>The auction clears at a higher yield than when-issued: weak demand</td>
+</tr>
+<tr>
+<td>Stop-through</td>
+<td>It clears at a lower yield than when-issued: strong demand</td>
+</tr>
+<tr>
+<td>Bid-to-cover</td>
+<td>Total bids divided by the amount sold</td>
+</tr>
+<tr>
+<td>Indirect, direct, dealers</td>
+<td>Foreign and other customers bidding through dealers; investors bidding themselves; primary dealers, who must bid</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="k-5-fx"><summary><h2><span class="num">5</span>FX</h2></summary><div class="secbody"><p>An exchange rate is the price of one currency in units of another, and over months it follows interest rate gaps, growth and risk appetite. Get the quoting right first; most FX mistakes are direction mistakes.</p>
+<h3>Quoting</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base and quote</td>
+<td>EUR/USD at 1.10 means 1 euro costs 1.10 dollars. The first currency is the base; the price is in the second</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>EUR/USD up: euro stronger. USD/JPY up: dollar stronger, yen weaker</td>
+</tr>
+<tr>
+<td>Where the dollar sits</td>
+<td>Quote currency in EUR/USD, GBP/USD, AUD/USD, NZD/USD. Base currency in USD/JPY, USD/CHF, USD/CAD, USD/IDR, USD/SGD</td>
+</tr>
+<tr>
+<td>Pip</td>
+<td>0.0001 for most pairs; 0.01 for yen pairs. One pip on 1 million EUR/USD is $100</td>
+</tr>
+<tr>
+<td>Big figure</td>
+<td>The first digits traders leave unsaid: at 1.1050, "the figure" is 1.10</td>
+</tr>
+<tr>
+<td>Nicknames</td>
+<td>Cable (GBP/USD), swissy (USD/CHF), loonie (USD/CAD), aussie (AUD/USD), kiwi (NZD/USD)</td>
+</tr>
+<tr>
+<td>Cross</td>
+<td>A pair without the dollar. EUR/JPY = EUR/USD × USD/JPY</td>
+</tr>
+<tr>
+<td>Settlement</td>
+<td>Spot settles in two business days; USD/CAD in one</td>
+</tr>
+<tr>
+<td>Size of the market</td>
+<td>Nearly $10 trillion a day (BIS 2025 survey); the dollar is on one side of about 90% of trades</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Forwards and interest parity</h3>
+<div class="tex">F = S \times \frac{1 + r_{quote}\,T}{1 + r_{base}\,T}</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Covered interest parity</td>
+<td>The forward rate is set by the interest rate gap, so that hedged returns are equal in both currencies</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>EUR/USD spot 1.10, dollar rate 4%, euro rate 2%, one year: forward = 1.10 × 1.04 ÷ 1.02 = 1.1216</td>
+</tr>
+<tr>
+<td>Which way</td>
+<td>The higher-rate currency is weaker in the forward. A forward is arbitrage pricing, not a forecast</td>
+</tr>
+<tr>
+<td>Forward points</td>
+<td>Forward minus spot, in pips: +216 in the example</td>
+</tr>
+<tr>
+<td>FX swap</td>
+<td>Buy a currency spot and sell it back forward; a way to borrow one currency against another</td>
+</tr>
+<tr>
+<td>Cross-currency basis</td>
+<td>The gap between actual forwards and parity. A negative basis means dollars cost extra to borrow</td>
+</tr>
+<tr>
+<td>Non-deliverable forward (NDF)</td>
+<td>A forward settled in dollars, used where the local currency is restricted</td>
+</tr>
+<tr>
+<td>Uncovered interest parity</td>
+<td>Theory says a high-rate currency should fall by the rate gap. It often does not, which is why carry trades earn money</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What moves currencies</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rate differentials</td>
+<td>Money flows to higher yields; watch the 2-year yield gap between two countries</td>
+</tr>
+<tr>
+<td>Risk appetite</td>
+<td>Safe havens are the dollar, yen and Swiss franc. Risk currencies are the Australian and New Zealand dollars, Norwegian krone and emerging markets</td>
+</tr>
+<tr>
+<td>Carry trade</td>
+<td>Borrow a low-rate currency (yen, franc) to buy a high-rate one (peso, real, rupiah). Earns the gap until a sudden unwind</td>
+</tr>
+<tr>
+<td>Terms of trade</td>
+<td>Commodity exporters' currencies follow their export prices: oil for CAD and NOK, metals for AUD</td>
+</tr>
+<tr>
+<td>Current account</td>
+<td>A deficit country needs foreign capital and is exposed when it stops arriving</td>
+</tr>
+<tr>
+<td>Dollar smile</td>
+<td>The dollar is strong when the US outperforms and in global crises, and weak in between</td>
+</tr>
+<tr>
+<td>Purchasing power parity</td>
+<td>Over many years currencies drift toward equal prices for the same goods; useless for short-term trading</td>
+</tr>
+<tr>
+<td>Regimes</td>
+<td>Free float, managed float, crawling band, hard peg (Hong Kong dollar: 7.75 to 7.85 per US dollar)</td>
+</tr>
+<tr>
+<td>Trilemma</td>
+<td>A country can have only two of: a fixed exchange rate, free capital movement, independent monetary policy</td>
+</tr>
+<tr>
+<td>Intervention</td>
+<td>A central bank sells reserves to support its currency. Sterilised intervention offsets the effect on money supply</td>
+</tr>
+<tr>
+<td>Onshore vs offshore yuan</td>
+<td>CNY trades in mainland China within 2% of a daily fixing; CNH trades freely offshore</td>
+</tr>
+<tr>
+<td>FX options quoting</td>
+<td>In implied volatility. The three standard quotes: at-the-money volatility, 25-delta risk reversal, 25-delta butterfly</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Home edge</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USD/IDR regime</td>
+<td>Managed float. Bank Indonesia defends stability in spot, in domestic non-deliverable forwards and by buying government bonds</td>
+</tr>
+<tr>
+<td>USD/IDR drivers</td>
+<td>US yields and the dollar; foreign holdings of Indonesian government bonds; export prices for coal, palm oil and nickel; fiscal credibility</td>
+</tr>
+<tr>
+<td>USD/IDR how it trades</td>
+<td>Onshore spot, with JISDOR as the reference rate; offshore as an NDF</td>
+</tr>
+<tr>
+<td>USD/IDR history</td>
+<td>In 1997 to 1998 the rupiah fell from about 2,400 to about 16,800 per dollar at the worst point</td>
+</tr>
+<tr>
+<td>USD/SGD regime</td>
+<td>The Monetary Authority of Singapore steers the trade-weighted Singapore dollar inside an undisclosed band</td>
+</tr>
+<tr>
+<td>USD/SGD policy levers</td>
+<td>The band's slope (pace of appreciation), width and centre; reviewed quarterly</td>
+</tr>
+<tr>
+<td>USD/SGD consequence</td>
+<td>Singapore has no policy interest rate; its interest rates follow dollar rates and the expected path of the currency</td>
+</tr>
+<tr>
+<td>USD/SGD behaviour</td>
+<td>Low volatility; follows the broad dollar and Asian currencies, the yuan most of all</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="k-6-credit"><summary><h2><span class="num">6</span>Credit</h2></summary><div class="secbody"><p>A credit spread is the extra yield investors demand for the chance of not being repaid. It roughly equals the probability of default times the loss if default happens, plus a premium for illiquidity.</p>
+<h3>Ratings scale</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>S&amp;P and Fitch</th>
+<th>Moody's</th>
+<th>Grade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AAA</td>
+<td>Aaa</td>
+<td>Investment grade, highest</td>
+</tr>
+<tr>
+<td>AA+, AA, AA−</td>
+<td>Aa1, Aa2, Aa3</td>
+<td>Investment grade</td>
+</tr>
+<tr>
+<td>A+, A, A−</td>
+<td>A1, A2, A3</td>
+<td>Investment grade</td>
+</tr>
+<tr>
+<td>BBB+, BBB, BBB−</td>
+<td>Baa1, Baa2, Baa3</td>
+<td>Investment grade; BBB− / Baa3 is the lowest rung</td>
+</tr>
+<tr>
+<td>BB+, BB, BB−</td>
+<td>Ba1, Ba2, Ba3</td>
+<td>High yield begins at BB+ / Ba1</td>
+</tr>
+<tr>
+<td>B+, B, B−</td>
+<td>B1, B2, B3</td>
+<td>High yield</td>
+</tr>
+<tr>
+<td>CCC+, CCC, CCC−</td>
+<td>Caa1, Caa2, Caa3</td>
+<td>High yield, substantial risk</td>
+</tr>
+<tr>
+<td>CC, C</td>
+<td>Ca</td>
+<td>Near default</td>
+</tr>
+<tr>
+<td>D</td>
+<td>C</td>
+<td>In default</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fallen angel</td>
+<td>A bond downgraded from investment grade to high yield; forced selling by funds that cannot hold junk</td>
+</tr>
+<tr>
+<td>Rising star</td>
+<td>A bond upgraded from high yield to investment grade</td>
+</tr>
+<tr>
+<td>Crossover</td>
+<td>Names rated around BBB− and BB+</td>
+</tr>
+<tr>
+<td>Outlook and watch</td>
+<td>The agency's signal of where a rating is heading</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Spreads</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit spread</td>
+<td>Bond yield minus the government yield of the same maturity, in basis points</td>
+</tr>
+<tr>
+<td>Rule of thumb</td>
+<td>Annual default probability ≈ spread ÷ (1 − recovery). 200 bp with 40% recovery implies about 3.3% a year</td>
+</tr>
+<tr>
+<td>G-spread</td>
+<td>Over the interpolated government curve</td>
+</tr>
+<tr>
+<td>I-spread</td>
+<td>Over the swap curve</td>
+</tr>
+<tr>
+<td>Z-spread</td>
+<td>The constant spread added to every point on the spot curve that reprices the bond</td>
+</tr>
+<tr>
+<td>Option-adjusted spread (OAS)</td>
+<td>Z-spread with the value of embedded options, such as a call, removed</td>
+</tr>
+<tr>
+<td>Spread duration</td>
+<td>Percentage price change for a 1 percentage point change in spread</td>
+</tr>
+<tr>
+<td>How each market quotes</td>
+<td>Investment grade in spread; high yield in dollar price and yield to worst; distressed in price ("trading at 40")</td>
+</tr>
+<tr>
+<td>Yield to worst</td>
+<td>The lowest yield across all the dates the issuer could call the bond</td>
+</tr>
+<tr>
+<td>Long-run levels</td>
+<td>Investment-grade index spreads have averaged roughly 100 to 150 bp and high yield roughly 500 bp. High yield peaked near 2,000 bp in 2008</td>
+</tr>
+<tr>
+<td>Credit curve</td>
+<td>Normally upward sloping. It inverts for distressed names because default risk is concentrated in the near term</td>
+</tr>
+<tr>
+<td>Spreads and equities</td>
+<td>Spreads widen when stocks fall and volatility rises. Equity is like a call option on the firm's assets; debt holders are short a put</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Capital structure</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Claim</th>
+<th>Typical recovery in default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Senior secured loans (revolver, first-lien term loan), then second lien</td>
+<td>Highest, often 60% to 70% for first lien</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Senior unsecured bonds</td>
+<td>About 40%, the standard market assumption</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Subordinated bonds</td>
+<td>Lower, often 20% to 30%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Preferred equity</td>
+<td>Little</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Common equity</td>
+<td>Usually nothing</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absolute priority</td>
+<td>Each class is paid in full before the class below receives anything</td>
+</tr>
+<tr>
+<td>Structural subordination</td>
+<td>Debt at a holding company ranks behind debt at the operating company that owns the assets</td>
+</tr>
+<tr>
+<td>Leverage</td>
+<td>Debt ÷ EBITDA; net leverage subtracts cash</td>
+</tr>
+<tr>
+<td>Interest coverage</td>
+<td>EBITDA ÷ interest expense</td>
+</tr>
+<tr>
+<td>Maintenance vs incurrence covenants</td>
+<td>Tested every quarter (loans) vs tested only when the company acts, such as borrowing more (bonds)</td>
+</tr>
+<tr>
+<td>Covenant-lite</td>
+<td>A loan with no maintenance covenants</td>
+</tr>
+<tr>
+<td>Call protection</td>
+<td>High-yield bonds cannot be called for the first few years, then are callable at a premium</td>
+</tr>
+<tr>
+<td>Leveraged loan</td>
+<td>Floating rate (SOFR plus a spread), senior secured, repayable at par at any time; collateralised loan obligations are the largest buyers</td>
+</tr>
+<tr>
+<td>New issue concession</td>
+<td>The extra spread a new bond pays over the issuer's existing bonds to attract buyers</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Credit default swaps</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direction</td>
+<td>The protection buyer pays a premium and is short credit: gains when spreads widen. The seller is long credit</td>
+</tr>
+<tr>
+<td>Standard coupons</td>
+<td>100 bp for investment grade and 500 bp for high yield, with an upfront payment for the difference from the market spread</td>
+</tr>
+<tr>
+<td>Payment dates</td>
+<td>Quarterly, on the 20th of March, June, September and December</td>
+</tr>
+<tr>
+<td>Benchmark maturity</td>
+<td>Five years</td>
+</tr>
+<tr>
+<td>Credit events</td>
+<td>Bankruptcy, failure to pay, and in some contracts restructuring</td>
+</tr>
+<tr>
+<td>Payout</td>
+<td>Notional × (1 − recovery), with recovery set by an auction</td>
+</tr>
+<tr>
+<td>CDS-bond basis</td>
+<td>CDS spread minus the bond's spread; non-zero because of funding and liquidity</td>
+</tr>
+<tr>
+<td>CDX IG</td>
+<td>125 North American investment-grade names, equally weighted; quoted in spread</td>
+</tr>
+<tr>
+<td>CDX HY</td>
+<td>100 North American high-yield names; quoted in price</td>
+</tr>
+<tr>
+<td>iTraxx Europe and Crossover</td>
+<td>125 European investment-grade names; 75 sub-investment-grade names</td>
+</tr>
+<tr>
+<td>The roll</td>
+<td>A new index series starts every six months, in March and September; the newest is the most liquid</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Distressed debt and restructuring</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distressed</td>
+<td>Spread above about 1,000 bp, or a price far below face value</td>
+</tr>
+<tr>
+<td>Chapter 11</td>
+<td>US reorganisation: the company keeps operating, creditors are stayed, a plan is voted on</td>
+</tr>
+<tr>
+<td>Chapter 7</td>
+<td>US liquidation</td>
+</tr>
+<tr>
+<td>DIP financing</td>
+<td>A new loan to a company in Chapter 11 that ranks ahead of existing debt</td>
+</tr>
+<tr>
+<td>Fulcrum security</td>
+<td>The class where the company's value runs out; it usually receives the new equity</td>
+</tr>
+<tr>
+<td>Recovery analysis</td>
+<td>Estimate enterprise value, then pay it down the capital structure in order of priority</td>
+</tr>
+<tr>
+<td>Exchange offer</td>
+<td>Swapping old bonds for new ones with a longer maturity or lower face value to avoid bankruptcy</td>
+</tr>
+<tr>
+<td>Loan to own</td>
+<td>Buying distressed debt in order to take control of the company</td>
+</tr>
+<tr>
+<td>PKPU</td>
+<td>Indonesia's court-supervised suspension of debt payments, the usual route for restructuring there</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="k-7-options-and-derivatives"><summary><h2><span class="num">7</span>Options and derivatives</h2></summary><div class="secbody"><p>An option is a right without an obligation, so its buyer has limited loss and its seller has limited gain. Equities trading is ruled out, but options appear on every desk: rates (swaptions), FX and credit.</p>
+<h3>Payoffs at expiry</h3>
+<p>S is the underlying price, K the strike.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Payoff before premium</th>
+<th>Most you can make</th>
+<th>Most you can lose</th>
+<th>Breakeven</th>
+<th>View</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Long call</td>
+<td>max(S − K, 0)</td>
+<td>Unlimited</td>
+<td>Premium</td>
+<td>K + premium</td>
+<td>Bullish; long volatility</td>
+</tr>
+<tr>
+<td>Short call</td>
+<td>−max(S − K, 0)</td>
+<td>Premium</td>
+<td>Unlimited</td>
+<td>K + premium</td>
+<td>Neutral to bearish; short volatility</td>
+</tr>
+<tr>
+<td>Long put</td>
+<td>max(K − S, 0)</td>
+<td>K − premium</td>
+<td>Premium</td>
+<td>K − premium</td>
+<td>Bearish; long volatility</td>
+</tr>
+<tr>
+<td>Short put</td>
+<td>−max(K − S, 0)</td>
+<td>Premium</td>
+<td>K − premium</td>
+<td>K − premium</td>
+<td>Neutral to bullish; short volatility</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Basics</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Call and put</td>
+<td>The right to buy, or to sell, at the strike</td>
+</tr>
+<tr>
+<td>American vs European</td>
+<td>Exercise any time up to expiry vs only at expiry</td>
+</tr>
+<tr>
+<td>Moneyness</td>
+<td>In the money: exercising now pays. At the money: strike equals price. Out of the money: exercising pays nothing</td>
+</tr>
+<tr>
+<td>Intrinsic and time value</td>
+<td>Intrinsic is what exercising now pays. Time value is premium minus intrinsic</td>
+</tr>
+<tr>
+<td>Contract size</td>
+<td>One listed equity option covers 100 shares</td>
+</tr>
+<tr>
+<td>Leverage</td>
+<td>A small premium rides on a large exposure. Exposure = delta × 100 × share price</td>
+</tr>
+<tr>
+<td>Writer</td>
+<td>The seller of an option; short the option and holds the obligation</td>
+</tr>
+<tr>
+<td>Covered vs naked</td>
+<td>Covered: the writer holds the underlying. Naked: no hedge</td>
+</tr>
+<tr>
+<td>Early exercise</td>
+<td>Never exercise an American call early on a stock that pays no dividend; it is worth more sold than exercised</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What changes an option's price</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Input rises</th>
+<th>Call</th>
+<th>Put</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Underlying price</td>
+<td>Up</td>
+<td>Down</td>
+</tr>
+<tr>
+<td>Strike</td>
+<td>Down</td>
+<td>Up</td>
+</tr>
+<tr>
+<td>Volatility</td>
+<td>Up</td>
+<td>Up</td>
+</tr>
+<tr>
+<td>Time to expiry</td>
+<td>Up</td>
+<td>Up (usually)</td>
+</tr>
+<tr>
+<td>Interest rates</td>
+<td>Up</td>
+<td>Down</td>
+</tr>
+<tr>
+<td>Dividends</td>
+<td>Down</td>
+<td>Up</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Put-call parity</h3>
+<div class="tex">C - P = S - K e^{-rT}</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meaning</td>
+<td>A call minus a put at the same strike and expiry equals owning the stock financed by a loan of the strike's present value</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>S = 100, K = 100, r = 5%, one year: C − P = 100 − 95.12 = 4.88</td>
+</tr>
+<tr>
+<td>Synthetic stock</td>
+<td>Long call + short put at the same strike behaves like owning the stock</td>
+</tr>
+<tr>
+<td>Consequence</td>
+<td>A covered call has the same payoff shape as a short put</td>
+</tr>
+<tr>
+<td>Deltas</td>
+<td>Call delta minus put delta at the same strike equals 1</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The greeks</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Greek</th>
+<th>Measures</th>
+<th>Long call</th>
+<th>Long put</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delta</td>
+<td>Price change per $1 move in the underlying</td>
+<td>0 to +1</td>
+<td>−1 to 0</td>
+<td>About 0.5 at the money; roughly the chance of finishing in the money; the hedge ratio in shares</td>
+</tr>
+<tr>
+<td>Gamma</td>
+<td>Change in delta per $1 move</td>
+<td>Positive</td>
+<td>Positive</td>
+<td>Largest at the money close to expiry</td>
+</tr>
+<tr>
+<td>Vega</td>
+<td>Price change per 1 point of implied volatility</td>
+<td>Positive</td>
+<td>Positive</td>
+<td>Largest at the money and for long-dated options</td>
+</tr>
+<tr>
+<td>Theta</td>
+<td>Price change per day that passes</td>
+<td>Negative</td>
+<td>Negative</td>
+<td>Time decay; fastest at the money close to expiry</td>
+</tr>
+<tr>
+<td>Rho</td>
+<td>Price change per 1 point of interest rates</td>
+<td>Positive</td>
+<td>Negative</td>
+<td>Small for short-dated options</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short options</td>
+<td>Every sign in the table flips</td>
+</tr>
+<tr>
+<td>Gamma and theta</td>
+<td>Long options are long gamma and pay theta. Theta is the rent paid for gamma</td>
+</tr>
+<tr>
+<td>Delta hedging</td>
+<td>A dealer long one call with delta 0.5 sells 50 shares to be neutral, then adjusts as delta moves</td>
+</tr>
+<tr>
+<td>Gamma scalping</td>
+<td>Re-hedging a long option means buying low and selling high. It profits if realised volatility exceeds the implied volatility paid</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Volatility</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Implied vs realised</td>
+<td>The volatility priced into options vs what the underlying actually delivers</td>
+</tr>
+<tr>
+<td>Daily move</td>
+<td>Annual volatility ÷ 16. A VIX of 16 implies about 1% a day on the S&amp;P 500; 32 implies 2%</td>
+</tr>
+<tr>
+<td>One-standard-deviation range</td>
+<td>S × volatility × √T; about 68% of outcomes fall inside</td>
+</tr>
+<tr>
+<td>At-the-money straddle</td>
+<td>About 0.8 × S × volatility × √T. S = 100, 20% volatility, three months: about 8</td>
+</tr>
+<tr>
+<td>At-the-money call</td>
+<td>About 0.4 × S × volatility × √T: about 4 in the same example</td>
+</tr>
+<tr>
+<td>Volatility risk premium</td>
+<td>Implied usually sits above realised, so option sellers earn a premium for bearing crash risk</td>
+</tr>
+<tr>
+<td>Skew</td>
+<td>Out-of-the-money index puts trade at higher implied volatility than calls; investors pay for crash protection</td>
+</tr>
+<tr>
+<td>Term structure</td>
+<td>Implied volatility by expiry; usually upward sloping, inverted in a panic</td>
+</tr>
+<tr>
+<td>VIX</td>
+<td>30-day implied volatility of the S&amp;P 500; has averaged close to 20 over its history</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Strategies</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Build</th>
+<th>View</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Covered call</td>
+<td>Own the stock, sell a call</td>
+<td>Income; gives up upside above the strike</td>
+</tr>
+<tr>
+<td>Protective put</td>
+<td>Own the stock, buy a put</td>
+<td>Insurance against a fall</td>
+</tr>
+<tr>
+<td>Collar</td>
+<td>Own the stock, buy a put, sell a call</td>
+<td>Protection paid for by capping the upside</td>
+</tr>
+<tr>
+<td>Straddle</td>
+<td>Buy a call and a put at the same strike</td>
+<td>A big move in either direction</td>
+</tr>
+<tr>
+<td>Strangle</td>
+<td>Buy an out-of-the-money call and put</td>
+<td>The same, cheaper, needing a bigger move</td>
+</tr>
+<tr>
+<td>Call spread</td>
+<td>Buy a call, sell a higher-strike call</td>
+<td>Moderately bullish at lower cost; gain capped</td>
+</tr>
+<tr>
+<td>Put spread</td>
+<td>Buy a put, sell a lower-strike put</td>
+<td>Moderately bearish at lower cost</td>
+</tr>
+<tr>
+<td>Risk reversal</td>
+<td>Buy an out-of-the-money call, sell an out-of-the-money put</td>
+<td>Bullish for little or no premium</td>
+</tr>
+<tr>
+<td>Butterfly</td>
+<td>Buy one low strike, sell two middle, buy one high</td>
+<td>The price finishes near the middle; limited risk</td>
+</tr>
+<tr>
+<td>Calendar spread</td>
+<td>Sell a near expiry, buy a later one at the same strike</td>
+<td>Near-term calm; earns faster decay on the short leg</td>
+</tr>
+<tr>
+<td>Iron condor</td>
+<td>Sell a strangle, buy a wider strangle</td>
+<td>Range-bound price; limited risk</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Forwards and futures</h3>
+<div class="tex">F = S\,e^{(r-q)T}</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward price</td>
+<td>Spot grown at the financing rate, less income earned by holding the asset. S = 100, r = 5%, dividend yield 2%, one year: 103.05</td>
+</tr>
+<tr>
+<td>Futures vs forwards</td>
+<td>Exchange-traded, standardised and margined daily vs negotiated privately with counterparty risk</td>
+</tr>
+<tr>
+<td>Basis</td>
+<td>The gap between the cash price and the futures price; it converges to zero at expiry</td>
+</tr>
+<tr>
+<td>Contango and backwardation</td>
+<td>Futures above spot (upward curve) vs below spot (downward curve)</td>
+</tr>
+<tr>
+<td>Index arbitrage</td>
+<td>Trading the futures against the basket of stocks when the basis strays from fair value</td>
+</tr>
+<tr>
+<td>Exchange for physical (EFP)</td>
+<td>Swapping a futures position for the underlying asset in one private, agreed trade</td>
+</tr>
+<tr>
+<td>Margin</td>
+<td>Initial margin is posted up front; if losses take the account below maintenance margin, there is a margin call</td>
+</tr>
+<tr>
+<td>Rolling</td>
+<td>Moving a position from the expiring contract to the next one</td>
+</tr>
+<tr>
+<td>Open interest</td>
+<td>Contracts outstanding, as opposed to volume traded</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Pricing models</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Black-Scholes inputs</td>
+<td>Price, strike, time, interest rate, volatility, dividends. Volatility is the only one not observable, so options are quoted in implied volatility</td>
+</tr>
+<tr>
+<td>Assumptions</td>
+<td>Constant volatility, continuous trading, no jumps, lognormal prices. Skew exists because these do not hold</td>
+</tr>
+<tr>
+<td>Replication</td>
+<td>An option can be copied by trading the underlying and borrowing, so its price is the cost of the hedge</td>
+</tr>
+<tr>
+<td>One-step tree hedge ratio</td>
+<td>Delta = (option value up − option value down) ÷ (stock up − stock down)</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="k-8-structuring-and-securitized-products"><summary><h2><span class="num">8</span>Structuring and securitized products</h2></summary><div class="secbody"><p>A structured product is ordinary pieces (bonds, options, loans) reassembled to give an investor a payoff they could not easily buy otherwise. Be able to take any product apart into its pieces.</p>
+<h3>Structured notes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structured note</td>
+<td>A bond issued by a bank with a derivative built in. The investor carries the bank's credit risk</td>
+</tr>
+<tr>
+<td>Principal-protected note</td>
+<td>A zero-coupon bond that returns 100 at maturity, plus call options bought with what is left over</td>
+</tr>
+<tr>
+<td>The arithmetic</td>
+<td>A 5-year zero at 4% costs 82.19, leaving 17.81. If the 5-year call costs 22, participation is 17.81 ÷ 22, about 81% of the upside</td>
+</tr>
+<tr>
+<td>What improves the terms</td>
+<td>Higher interest rates (the zero is cheaper) and lower volatility (the option is cheaper)</td>
+</tr>
+<tr>
+<td>Reverse convertible</td>
+<td>A bond plus a put the investor has sold. Pays a high coupon; the investor receives the stock if it falls below the strike</td>
+</tr>
+<tr>
+<td>Autocallable</td>
+<td>Pays a coupon and redeems early if the underlying is above a trigger on an observation date. The investor has sold a put that activates at a barrier</td>
+</tr>
+<tr>
+<td>Barrier option</td>
+<td>Comes alive (knock-in) or dies (knock-out) if the underlying touches a level</td>
+</tr>
+<tr>
+<td>Digital option</td>
+<td>Pays a fixed amount if a condition is met, nothing otherwise</td>
+</tr>
+<tr>
+<td>Worst-of</td>
+<td>The payoff depends on the worst performer in a basket; cheaper, with correlation risk</td>
+</tr>
+<tr>
+<td>Credit-linked note</td>
+<td>A bond plus credit protection the investor has sold on a reference company</td>
+</tr>
+<tr>
+<td>Why clients buy</td>
+<td>Extra yield, capital protection, access to a market, or a view that needs a custom payoff</td>
+</tr>
+<tr>
+<td>Why banks sell</td>
+<td>The margin built into the issue price, funding for the bank, and client flow for the trading desk</td>
+</tr>
+<tr>
+<td>What the desk is left with</td>
+<td>Volatility, correlation and barrier risk that cannot be hedged perfectly</td>
+</tr>
+<tr>
+<td>The structurer's steps</td>
+<td>Client need → payoff → break into bonds and options → price each → hedge → term sheet</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Securitization</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process</td>
+<td>A lender sells a pool of loans to a special-purpose vehicle, which funds the purchase by issuing bonds backed by the loan payments</td>
+</tr>
+<tr>
+<td>Special-purpose vehicle</td>
+<td>A separate legal entity, so the bonds are insulated from the lender's bankruptcy</td>
+</tr>
+<tr>
+<td>Waterfall</td>
+<td>Cash pays the senior tranche first, then mezzanine, then equity. Losses run the other way</td>
+</tr>
+<tr>
+<td>Tranches</td>
+<td>Senior (usually AAA), mezzanine, equity (first loss, highest return)</td>
+</tr>
+<tr>
+<td>Attachment and detachment points</td>
+<td>The pool loss levels at which a tranche starts losing and is wiped out</td>
+</tr>
+<tr>
+<td>Credit enhancement</td>
+<td>Subordination, overcollateralisation (more loans than bonds), excess spread, reserve accounts</td>
+</tr>
+<tr>
+<td>Why it exists</td>
+<td>Lenders get funding and capital relief; investors get the level of risk they want</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Agency MBS, non-agency RMBS, CMBS, asset-backed securities (auto loans, credit cards, student loans), CLOs</td>
+</tr>
+<tr>
+<td>CLO structure</td>
+<td>A managed pool of 150 or more leveraged loans. AAA is roughly 60% to 65% of the structure and equity about 10%</td>
+</tr>
+<tr>
+<td>CLO tests</td>
+<td>Overcollateralisation and interest coverage tests divert cash from junior tranches to senior ones when breached</td>
+</tr>
+<tr>
+<td>2008 in one line</td>
+<td>Subprime mortgage bonds were repackaged into CDOs whose losses turned out to be far more correlated than the ratings assumed</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Mortgage maths</h3>
+<div class="tex">SMM = 1 - (1 - CPR)^{1/12}</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pass-through</td>
+<td>Homeowners' principal and interest pass to investors, less servicing and guarantee fees</td>
+</tr>
+<tr>
+<td>Agencies</td>
+<td>Fannie Mae and Freddie Mac guarantee conforming loans; Ginnie Mae carries the full faith and credit of the US government</td>
+</tr>
+<tr>
+<td>WAC and WAM</td>
+<td>Weighted average coupon and weighted average maturity of the loans in a pool</td>
+</tr>
+<tr>
+<td>CPR and SMM</td>
+<td>Conditional prepayment rate (annual) and single monthly mortality (monthly). 6% CPR is 0.514% SMM</td>
+</tr>
+<tr>
+<td>PSA benchmark</td>
+<td>At 100 PSA, CPR rises 0.2 points a month to 6% in month 30, then stays there. 200 PSA is twice as fast</td>
+</tr>
+<tr>
+<td>Refinancing incentive</td>
+<td>The pool's coupon minus the current mortgage rate. Prepayments follow an S-curve as it grows</td>
+</tr>
+<tr>
+<td>Contraction risk</td>
+<td>Rates fall, homeowners refinance, and investors get money back early to reinvest at lower yields</td>
+</tr>
+<tr>
+<td>Extension risk</td>
+<td>Rates rise, prepayments slow, and the bond's life and duration lengthen just as prices fall</td>
+</tr>
+<tr>
+<td>Negative convexity</td>
+<td>Both risks together: the bond gains less in a rally than it loses in a sell-off</td>
+</tr>
+<tr>
+<td>Burnout</td>
+<td>A pool that has already had chances to refinance prepays more slowly afterwards</td>
+</tr>
+<tr>
+<td>TBA and specified pools</td>
+<td>TBA: a forward trade where the pool is chosen at settlement. Specified pools with slower prepayments trade at a premium</td>
+</tr>
+<tr>
+<td>Dollar roll</td>
+<td>Selling a TBA for one month and buying it back for the next; a form of financing</td>
+</tr>
+<tr>
+<td>Option-adjusted spread</td>
+<td>The spread over Treasuries after modelling the homeowner's option to prepay</td>
+</tr>
+<tr>
+<td>Mortgage basis</td>
+<td>The yield gap between agency MBS and Treasuries</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="k-9-market-making"><summary><h2><span class="num">9</span>Market making</h2></summary><div class="secbody"><p>A market maker quotes a price to buy and a price to sell, earns the gap between them, and manages the inventory that client trades leave behind. The spread has to cover three costs: processing, inventory risk and trading against better-informed clients.</p>
+<h3>Quoting</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two-way price</td>
+<td>A bid, an offer and the size good on each: "45 at 55, ten up" means 10 on both sides</td>
+</tr>
+<tr>
+<td>The five steps</td>
+<td>Estimate fair value; set the width from your uncertainty; skew for inventory; state size; update after every trade</td>
+</tr>
+<tr>
+<td>What widens the spread</td>
+<td>Volatility, larger size, a less liquid hedge, a better-informed client, a stale last price, scarce balance sheet</td>
+</tr>
+<tr>
+<td>What narrows it</td>
+<td>Competition from other dealers, liquid hedges, two-way client flow</td>
+</tr>
+<tr>
+<td>Skewing for inventory</td>
+<td>Long and want to sell: lower both bid and offer. Short and want to buy: raise both</td>
+</tr>
+<tr>
+<td>Adverse selection</td>
+<td>Clients who know more trade with you exactly when your price is wrong</td>
+</tr>
+<tr>
+<td>Winner's curse</td>
+<td>Winning a trade against several dealers suggests your price was the most generous. Ask what the client knew</td>
+</tr>
+<tr>
+<td>Informed vs uninformed flow</td>
+<td>Hedge fund flow before news is dangerous; a corporate hedging payroll is not. Dealers price them differently</td>
+</tr>
+<tr>
+<td>Internalisation</td>
+<td>Matching one client's buy against another's sell and keeping the whole spread with no market risk</td>
+</tr>
+<tr>
+<td>Warehousing</td>
+<td>Holding a position until an offsetting client arrives, hedged in the meantime</td>
+</tr>
+<tr>
+<td>Exact vs proxy hedge</td>
+<td>Hedging with the same instrument removes the risk; hedging with a similar one leaves basis risk</td>
+</tr>
+<tr>
+<td>Request for quote (RFQ)</td>
+<td>A client asks several dealers at once. The hit ratio is the share of quotes a dealer wins</td>
+</tr>
+<tr>
+<td>Block trade</td>
+<td>A dealer buys a large position in one go at a discount, then works out of it</td>
+</tr>
+<tr>
+<td>Desk P&amp;L</td>
+<td>Spread captured + carry + inventory gains or losses − hedging costs</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The "make me a market" game</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Format</td>
+<td>The interviewer names an uncertain quantity. You quote a bid and an offer with size; they trade; you requote</td>
+</tr>
+<tr>
+<td>Start</td>
+<td>Reason out loud to a fair value, then quote around it. Width should match how unsure you are</td>
+</tr>
+<tr>
+<td>After they buy from you</td>
+<td>You are short. Raise both bid and offer</td>
+</tr>
+<tr>
+<td>After they sell to you</td>
+<td>You are long. Lower both bid and offer</td>
+</tr>
+<tr>
+<td>If they trade the same way twice</td>
+<td>Assume they know something. Move further and widen</td>
+</tr>
+<tr>
+<td>Track</td>
+<td>Your position and average price at every step; say them when asked</td>
+</tr>
+<tr>
+<td>Dice example</td>
+<td>Sum of two dice: fair value 7. Quote 6.5 at 7.5. If they buy at 7.5, move to 7 at 8</td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>Fair value minus the price you trade at. Demand more edge for bigger size and for more uncertainty</td>
+</tr>
+<tr>
+<td>Too wide</td>
+<td>No one trades and the interviewer learns nothing about you</td>
+</tr>
+<tr>
+<td>Too tight</td>
+<td>You trade a lot and lose to anyone better informed</td>
+</tr>
+<tr>
+<td>Never</td>
+<td>Quote a price you would be unhappy to trade on either side</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Execution</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Market impact</td>
+<td>The price move your own order causes</td>
+</tr>
+<tr>
+<td>Slippage</td>
+<td>The gap between the expected price and the fill</td>
+</tr>
+<tr>
+<td>Implementation shortfall</td>
+<td>The cost of trading measured from the price when the decision was made</td>
+</tr>
+<tr>
+<td>VWAP benchmark</td>
+<td>Did the order do better or worse than the volume-weighted average price of the day</td>
+</tr>
+<tr>
+<td>Price-time priority</td>
+<td>The best price trades first; at the same price, the earliest order</td>
+</tr>
+<tr>
+<td>Maker and taker</td>
+<td>Posting a resting order supplies liquidity; hitting one takes it. Many venues pay makers and charge takers</td>
+</tr>
+<tr>
+<td>Front-running</td>
+<td>Trading ahead of a client order you know about; illegal</td>
+</tr>
+<tr>
+<td>Information leakage</td>
+<td>Others inferring your order from your trading and moving the price first</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="k-10-risk-management"><summary><h2><span class="num">10</span>Risk management</h2></summary><div class="secbody"><p>Risk management answers three questions: where did today's P&amp;L come from, how much can the book lose, and how big should each position be.</p>
+<h3>P&amp;L and hedging</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P&amp;L attribution</td>
+<td>Split the day's result into new-trade spread, market moves on each risk (delta, gamma, vega, rates, credit, FX), carry, time decay, and an unexplained remainder</td>
+</tr>
+<tr>
+<td>Options P&amp;L</td>
+<td>Delta × move + ½ × gamma × move² + vega × change in volatility + theta × days</td>
+</tr>
+<tr>
+<td>Mark to market</td>
+<td>Positions are revalued at current prices every day; unrealised gains and losses count</td>
+</tr>
+<tr>
+<td>Carry</td>
+<td>What a position earns if nothing moves: income minus financing cost</td>
+</tr>
+<tr>
+<td>DV01 hedge ratio</td>
+<td>Hedge size = position DV01 ÷ hedge DV01 per unit</td>
+</tr>
+<tr>
+<td>Beta hedge</td>
+<td>Hedge notional = position value × beta to the hedging instrument</td>
+</tr>
+<tr>
+<td>Basis risk</td>
+<td>The hedge and the position stop moving together</td>
+</tr>
+<tr>
+<td>Macro hedge</td>
+<td>Hedging a whole book with a liquid index or future, accepting basis risk for speed and low cost</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Measuring risk</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value at risk (VaR)</td>
+<td>"A one-day 99% VaR of $10 million" means the loss should exceed $10 million on only one day in a hundred</td>
+</tr>
+<tr>
+<td>Quick VaR</td>
+<td>Position × daily volatility × 2.33 for 99%, or × 1.65 for 95%</td>
+</tr>
+<tr>
+<td>Scaling in time</td>
+<td>Multiply by the square root of days: 10-day VaR is about 3.16 × one-day VaR</td>
+</tr>
+<tr>
+<td>What VaR misses</td>
+<td>How bad the loss is beyond the threshold; crises where correlations jump and liquidity vanishes</td>
+</tr>
+<tr>
+<td>Expected shortfall</td>
+<td>The average loss on the days that breach VaR</td>
+</tr>
+<tr>
+<td>Stress test</td>
+<td>Reprice the book under a named shock, such as 2008 or rates up 100 bp</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>Caps on DV01, credit spread sensitivity, vega, delta, VaR, concentration in one name, and a stop-loss</td>
+</tr>
+<tr>
+<td>Volatility</td>
+<td>Standard deviation of returns. Annual = daily × 16</td>
+</tr>
+<tr>
+<td>Correlation</td>
+<td>Diversification works while correlations are low; in a crisis they move toward 1</td>
+</tr>
+<tr>
+<td>Sharpe ratio</td>
+<td>(Return − risk-free rate) ÷ volatility. 10% return, 4% risk-free, 12% volatility: 0.5</td>
+</tr>
+<tr>
+<td>Maximum drawdown</td>
+<td>The largest fall from a peak to the following trough</td>
+</tr>
+<tr>
+<td>Leverage</td>
+<td>Exposure ÷ equity. Losses on borrowed positions force selling, which deepens the losses</td>
+</tr>
+<tr>
+<td>Long vs short convexity</td>
+<td>Long convexity gains from large moves in either direction; short convexity (sold options, mortgage bonds) loses</td>
+</tr>
+<tr>
+<td>Types of risk</td>
+<td>Market, credit, liquidity, funding, counterparty, operational, model</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Sizing</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size from the stop</td>
+<td>Position size = money you are willing to lose ÷ distance to the stop. Risking $10,000 with a stop 50 bp away allows a DV01 of $200</td>
+</tr>
+<tr>
+<td>Risk-reward and hit rate</td>
+<td>Breakeven hit rate = 1 ÷ (1 + reward-to-risk). At 2 to 1 you need to be right more than 33% of the time; at 3 to 1, more than 25%</td>
+</tr>
+<tr>
+<td>Kelly criterion</td>
+<td>Fraction of capital to bet = p − q ÷ b, where p is the win chance, q the loss chance, b the payout per unit staked. At even odds with a 55% chance of winning: 10%</td>
+</tr>
+<tr>
+<td>In practice</td>
+<td>Traders size well below Kelly because the edge is an estimate</td>
+</tr>
+<tr>
+<td>Stop-loss</td>
+<td>A pre-agreed exit level; decided before the trade, not during it</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Clearing and margin</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial margin</td>
+<td>Collateral posted up front to cover a likely one- or two-day loss</td>
+</tr>
+<tr>
+<td>Variation margin</td>
+<td>Daily cash payment of gains and losses, so debts never build up</td>
+</tr>
+<tr>
+<td>Clearing member</td>
+<td>The firm that guarantees its customers' trades to the clearing house</td>
+</tr>
+<tr>
+<td>Default waterfall</td>
+<td>Defaulter's margin, then its default fund contribution, then the clearing house's own capital, then other members' contributions</td>
+</tr>
+<tr>
+<td>Technically bankrupt</td>
+<td>A trader who can no longer cover losses and so has nothing to lose by doubling up</td>
+</tr>
+<tr>
+<td>Brazilian straddle</td>
+<td>A huge position plus a one-way ticket: keep the gains, flee the losses</td>
+</tr>
+<tr>
+<td>The defences</td>
+<td>Intraday position reports, intraday margin calls, trading bans, and contracts that hand concealed profits to the clearing firm</td>
+</tr>
+<tr>
+<td>Collateral agreements</td>
+<td>Over-the-counter trades are margined under a credit support annex; netting offsets what two parties owe each other</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="k-11-probability-and-decision-making"><summary><h2><span class="num">11</span>Probability and decision-making</h2></summary><div class="secbody"><p>Trading interviews test whether you price uncertainty correctly and bet sensibly on it. A good decision is one with positive expected value at a size you can survive, whatever the outcome.</p>
+<h3>Formulas</h3>
+<div class="tex">P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expected value</td>
+<td>Sum of each outcome × its probability. One die: 3.5. Two dice: 7</td>
+</tr>
+<tr>
+<td>Linearity</td>
+<td>The expected value of a sum is the sum of expected values, even when the parts are dependent</td>
+</tr>
+<tr>
+<td>Variance</td>
+<td>E[X²] − (E[X])². One die: 35/12, about 2.92; standard deviation about 1.71</td>
+</tr>
+<tr>
+<td>Independent events</td>
+<td>P(A and B) = P(A) × P(B). Variances of independent quantities add</td>
+</tr>
+<tr>
+<td>Conditional probability</td>
+<td>P(A given B) = P(A and B) ÷ P(B)</td>
+</tr>
+<tr>
+<td>Bayes' rule</td>
+<td>The formula above: update a prior belief with new evidence</td>
+</tr>
+<tr>
+<td>Complement</td>
+<td>P(at least one) = 1 − P(none)</td>
+</tr>
+<tr>
+<td>Permutations</td>
+<td>Ordered choices of k from n: n! ÷ (n − k)!</td>
+</tr>
+<tr>
+<td>Combinations</td>
+<td>Unordered choices: n! ÷ (k! × (n − k)!). Two cards from 52: 1,326</td>
+</tr>
+<tr>
+<td>Binomial</td>
+<td>P(k successes in n tries) = C(n, k) × p^k × (1 − p)^(n − k). Mean np; variance np(1 − p)</td>
+</tr>
+<tr>
+<td>Waiting time</td>
+<td>Expected tries until the first success = 1 ÷ p</td>
+</tr>
+<tr>
+<td>Normal distribution</td>
+<td>68%, 95% and 99.7% of outcomes lie within 1, 2 and 3 standard deviations</td>
+</tr>
+<tr>
+<td>Standard error</td>
+<td>Standard deviation ÷ √n: averages get more reliable with the square root of the sample size</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Standard answers</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ways to roll each sum of two dice, 2 to 12</td>
+<td>1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 out of 36. A 7 is most likely: 1/6</td>
+</tr>
+<tr>
+<td>At least one six in four rolls</td>
+<td>1 − (5/6)⁴ = 51.8%</td>
+</tr>
+<tr>
+<td>Expected rolls until a six</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Expected rolls to see all six faces</td>
+<td>14.7</td>
+</tr>
+<tr>
+<td>Expected value of the higher of two dice</td>
+<td>161/36, about 4.47</td>
+</tr>
+<tr>
+<td>One die, with the option to re-roll once</td>
+<td>Keep 4, 5 or 6; expected value 4.25</td>
+</tr>
+<tr>
+<td>Expected coin flips to get heads</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Expected flips to get heads-heads in a row</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Expected flips to get heads then tails</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Birthday problem</td>
+<td>23 people give a 50.7% chance that two share a birthday</td>
+</tr>
+<tr>
+<td>Monty Hall</td>
+<td>Switching wins 2/3 of the time</td>
+</tr>
+<tr>
+<td>Two children, at least one is a boy</td>
+<td>Chance both are boys: 1/3. If the older one is a boy: 1/2</td>
+</tr>
+<tr>
+<td>Two cards, both aces</td>
+<td>4/52 × 3/51 = 1/221</td>
+</tr>
+<tr>
+<td>Dealt a pair in two cards</td>
+<td>3/51 = 1/17</td>
+</tr>
+<tr>
+<td>Test with a 1% base rate, 99% detection, 5% false positives</td>
+<td>A positive result means about a 17% chance of having the condition</td>
+</tr>
+<tr>
+<td>Angle between clock hands at 3:15</td>
+<td>7.5 degrees</td>
+</tr>
+<tr>
+<td>A game with huge but unlikely payoffs</td>
+<td>Pay less than expected value: stakes matter relative to your bankroll</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Decision habits</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Habit</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Judge the decision, not the outcome</td>
+<td>A good bet can lose and a bad one can win</td>
+</tr>
+<tr>
+<td>Base rates first</td>
+<td>Start from how often this kind of thing happens, then adjust for the specifics</td>
+</tr>
+<tr>
+<td>Update in proportion</td>
+<td>Strong evidence moves you a lot; weak evidence a little</td>
+</tr>
+<tr>
+<td>Calibration</td>
+<td>Your 80% confidence ranges should contain the truth about 80% of the time</td>
+</tr>
+<tr>
+<td>Sunk cost</td>
+<td>What you already lost is irrelevant to what to do next</td>
+</tr>
+<tr>
+<td>Anchoring</td>
+<td>The first number you hear pulls your estimate toward it</td>
+</tr>
+<tr>
+<td>Confirmation bias</td>
+<td>Seeking evidence for your view and discounting evidence against it</td>
+</tr>
+<tr>
+<td>Loss aversion</td>
+<td>Holding losers too long and selling winners too early</td>
+</tr>
+<tr>
+<td>Survivorship bias</td>
+<td>Judging from the winners you can see and ignoring the losers you cannot</td>
+</tr>
+<tr>
+<td>Arbitrage</td>
+<td>A riskless profit from the same thing trading at two prices; rare and short-lived</td>
+</tr>
+<tr>
+<td>Fermi estimate</td>
+<td>Break an unknown number into factors you can guess, then multiply</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="k-12-and-13-trade-ideas-and-client-communication"><summary><h2><span class="num">12 and 13</span>Trade ideas and client communication</h2></summary><div class="secbody"><p>A trade idea is a claim that the market is wrong about something, with a way to profit and a point at which you admit the claim failed. Memorise the template so every pitch has every part.</p>
+<h3>Trade idea template</h3>
+<p>The levels in the example column are illustrative, not current.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>What to state</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thesis</td>
+<td>What is mispriced and why, in one sentence</td>
+<td>The market prices too few Fed cuts given a weakening job market</td>
+</tr>
+<tr>
+<td>What is priced in</td>
+<td>The market's implied forecast, so your view can differ from it</td>
+<td>Futures imply one cut by June</td>
+</tr>
+<tr>
+<td>Catalyst</td>
+<td>The event that should make the market agree, with a date</td>
+<td>The next two payrolls reports</td>
+</tr>
+<tr>
+<td>Instrument</td>
+<td>What you trade and why this expresses the view best</td>
+<td>Buy 2-year Treasuries, the maturity most sensitive to the Fed</td>
+</tr>
+<tr>
+<td>Entry, target, stop</td>
+<td>Three levels</td>
+<td>Enter at 4.00%, target 3.70%, stop at 4.15%</td>
+</tr>
+<tr>
+<td>Risk-reward</td>
+<td>Distance to target ÷ distance to stop</td>
+<td>30 bp to gain against 15 bp to lose: 2 to 1</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>From the risk budget and the stop</td>
+<td>Risking $15,000 over 15 bp allows a DV01 of $1,000</td>
+</tr>
+<tr>
+<td>Carry</td>
+<td>What you earn or pay while waiting</td>
+<td>Yield earned minus financing cost</td>
+</tr>
+<tr>
+<td>Horizon</td>
+<td>How long the catalyst needs</td>
+<td>Two to three months</td>
+</tr>
+<tr>
+<td>What proves you wrong</td>
+<td>The evidence that kills the thesis, separate from the stop</td>
+<td>Payrolls reaccelerate and wage growth rises</td>
+</tr>
+<tr>
+<td>Main risks</td>
+<td>The two most likely ways to lose</td>
+<td>An inflation surprise; heavy Treasury supply</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sixty-second pitch order</td>
+<td>View, two or three reasons, the trade, the levels, the risk</td>
+</tr>
+<tr>
+<td>Outright vs relative value</td>
+<td>An outright bets on direction. Relative value bets on the gap between two things, such as a curve steepener</td>
+</tr>
+<tr>
+<td>When to use options</td>
+<td>To cap the loss, to bet on a large move, or to express a view on volatility itself</td>
+</tr>
+<tr>
+<td>Positioning</td>
+<td>A crowded trade has less upside and a violent exit. Check futures positioning data and fund flows</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Client communication</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Market wrap in 150 words</td>
+<td>What moved and by how much; why; what is next on the calendar; one view</td>
+</tr>
+<tr>
+<td>Explaining a trade to a non-expert</td>
+<td>What they get, what it costs, when it loses money</td>
+</tr>
+<tr>
+<td>Questions to ask a client</td>
+<td>What are you trying to achieve? What is your horizon? What can you not do (limits, accounting, benchmark)? What do you already hold?</td>
+</tr>
+<tr>
+<td>Match the client type</td>
+<td>Real money wants low cost and patience; fast money wants speed and ideas; corporates want certainty</td>
+</tr>
+<tr>
+<td>Repeating a trade back</td>
+<td>Direction, instrument, size, price, settlement date</td>
+</tr>
+<tr>
+<td>Numbers</td>
+<td>Lead with the level and the change, in the market's own units: basis points for yields and spreads, pips for FX</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="k-14-to-16-economic-cause-and-effect-written-views-and-debate"><summary><h2><span class="num">14 to 16</span>Economic cause and effect, written views and debate</h2></summary><div class="secbody"><p>Bridgewater tests whether you can reason from cause to effect across a whole economy and defend the reasoning under challenge. These are the links to have ready.</p>
+<h3>Identities and rules</h3>
+<div class="tex">i = r^{*} + \pi + 0.5\,(\pi - \pi^{*}) + 0.5\,(y - y^{*})</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GDP</td>
+<td>C + I + G + (X − M): consumption, investment, government spending, net exports</td>
+</tr>
+<tr>
+<td>Long-run growth</td>
+<td>Productivity growth + growth in hours worked</td>
+</tr>
+<tr>
+<td>Quantity theory</td>
+<td>Money × velocity = price level × real output</td>
+</tr>
+<tr>
+<td>Fisher equation</td>
+<td>Nominal rate ≈ real rate + expected inflation</td>
+</tr>
+<tr>
+<td>Taylor rule</td>
+<td>The formula above. Neutral real rate 1%, inflation 3%, target 2%, output 1% below potential: a policy rate of 4%</td>
+</tr>
+<tr>
+<td>Phillips curve</td>
+<td>In the short run, lower unemployment brings faster wage and price inflation</td>
+</tr>
+<tr>
+<td>Okun's law</td>
+<td>Each point of unemployment above its natural rate costs about 2% of output</td>
+</tr>
+<tr>
+<td>Sahm rule</td>
+<td>A recession has usually begun when the three-month average unemployment rate is 0.5 points above its low of the past year</td>
+</tr>
+<tr>
+<td>Output gap</td>
+<td>Actual output minus potential; positive means the economy is running hot</td>
+</tr>
+<tr>
+<td>Balance of payments</td>
+<td>Current account + capital and financial account = 0. A current account deficit is funded by foreign capital</td>
+</tr>
+<tr>
+<td>Saving and investment</td>
+<td>National saving minus investment equals the current account. A government deficit lowers saving, hence "twin deficits"</td>
+</tr>
+<tr>
+<td>Debt sustainability</td>
+<td>Debt to GDP is stable when growth exceeds the interest rate, or when a primary surplus covers the difference</td>
+</tr>
+<tr>
+<td>Credit creation</td>
+<td>Banks create deposits when they lend, so credit growth is spending power that did not exist before</td>
+</tr>
+<tr>
+<td>Fiscal multiplier</td>
+<td>The change in output per dollar of government spending; larger when the economy has slack</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The economic machine</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transactions</td>
+<td>An economy is the sum of its transactions. Spending is paid for with money or credit, and one person's spending is another's income</td>
+</tr>
+<tr>
+<td>Three forces</td>
+<td>Productivity growth (the trend), the short-term debt cycle (about 5 to 8 years), the long-term debt cycle (about 75 to 100 years)</td>
+</tr>
+<tr>
+<td>Short-term cycle</td>
+<td>Credit grows, spending and inflation rise, the central bank raises rates, credit shrinks, recession follows, rates are cut</td>
+</tr>
+<tr>
+<td>Long-term cycle</td>
+<td>Debt grows faster than income for decades until debt service cannot be met and rates are already near zero</td>
+</tr>
+<tr>
+<td>Four ways to deleverage</td>
+<td>Cut spending; restructure or default on debt; redistribute wealth; print money</td>
+</tr>
+<tr>
+<td>Beautiful deleveraging</td>
+<td>Balancing the three deflationary levers against money printing so that nominal growth stays above nominal interest rates</td>
+</tr>
+<tr>
+<td>Deflationary vs inflationary depression</td>
+<td>Debt in your own currency can be printed away, so the bust is deflationary. Debt in a foreign currency cannot, so the currency collapses and inflation follows</td>
+</tr>
+<tr>
+<td>Home example</td>
+<td>Indonesia in 1997 to 1998: dollar debts, a broken currency regime and an inflationary depression</td>
+</tr>
+<tr>
+<td>Three rules of thumb</td>
+<td>Do not let debt rise faster than income; do not let income rise faster than productivity; raise productivity</td>
+</tr>
+<tr>
+<td>Three kinds of monetary policy</td>
+<td>Interest rates; asset purchases; fiscal spending financed by the central bank</td>
+</tr>
+<tr>
+<td>Template for any market move</td>
+<td>Ask what changed in growth, inflation, policy and the risk premium, then who had to buy or sell</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Assets and environments</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Assets that tend to do well</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Growth rising</td>
+<td>Equities, commodities, corporate credit, emerging-market debt</td>
+</tr>
+<tr>
+<td>Growth falling</td>
+<td>Nominal government bonds, inflation-linked bonds</td>
+</tr>
+<tr>
+<td>Inflation rising</td>
+<td>Inflation-linked bonds, commodities, emerging-market debt</td>
+</tr>
+<tr>
+<td>Inflation falling</td>
+<td>Equities, nominal government bonds</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What moves asset prices</td>
+<td>Changes in growth and inflation relative to what was already expected</td>
+</tr>
+<tr>
+<td>Risk parity</td>
+<td>Spread risk equally across those four environments, not dollars equally across assets; low-volatility assets are levered up</td>
+</tr>
+<tr>
+<td>Alpha vs beta</td>
+<td>Beta is the return from holding markets; alpha is the return from active bets against them</td>
+</tr>
+<tr>
+<td>Bridgewater's two strategies</td>
+<td>All Weather is balanced beta; Pure Alpha is a portfolio of uncorrelated active bets</td>
+</tr>
+<tr>
+<td>Stated research priorities</td>
+<td>Modern mercantilism, and the macro effects of advances in AI</td>
+</tr>
+<tr>
+<td>Modern mercantilism</td>
+<td>Governments using tariffs, industrial policy and export controls to build national strength and self-sufficiency</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Written view template</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claim</td>
+<td>One sentence someone could disagree with</td>
+</tr>
+<tr>
+<td>Mechanism</td>
+<td>The chain of cause and effect, link by link</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Two or three data points, with the source</td>
+</tr>
+<tr>
+<td>What is priced</td>
+<td>What markets already assume, and how your view differs</td>
+</tr>
+<tr>
+<td>What would prove it wrong</td>
+<td>Specific observations that would change your mind</td>
+</tr>
+<tr>
+<td>Implication</td>
+<td>Which assets move, in which direction, over what horizon</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Debate</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Know cold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sixty-second position</td>
+<td>The claim, two reasons, and the strongest objection to it</td>
+</tr>
+<tr>
+<td>Steelman</td>
+<td>State the other side's best case before answering it</td>
+</tr>
+<tr>
+<td>Find the crux</td>
+<td>The single fact or assumption on which the disagreement turns</td>
+</tr>
+<tr>
+<td>Update out loud</td>
+<td>Say what changed your mind and by how much. Changing a view on evidence is a strength there</td>
+</tr>
+<tr>
+<td>Idea meritocracy</td>
+<td>The best idea wins regardless of who holds it</td>
+</tr>
+<tr>
+<td>Believability weighting</td>
+<td>Views count more from people with a track record on that subject</td>
+</tr>
+<tr>
+<td>Radical transparency</td>
+<td>Reasoning and mistakes are discussed openly, including in recorded meetings</td>
+</tr>
+<tr>
+<td>Five-step process</td>
+<td>Set goals; identify problems; diagnose root causes; design a plan; do it</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="k-17-python-and-data"><summary><h2><span class="num">17</span>Python and data</h2></summary><div class="secbody"><p>The goal is to load a data series, chart it and test a simple rule without looking anything up. These are the pandas moves and the series codes that cover most macro questions.</p>
+<h3>pandas moves</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Import</td>
+<td><code>import pandas as pd</code> and <code>import numpy as np</code></td>
+</tr>
+<tr>
+<td>Load a FRED series</td>
+<td><code>df = pd.read_csv("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10", index_col=0, parse_dates=True)</code></td>
+</tr>
+<tr>
+<td>Look at it</td>
+<td><code>df.head()</code>, <code>df.tail()</code>, <code>df.describe()</code></td>
+</tr>
+<tr>
+<td>Pick a date range</td>
+<td><code>df.loc["2020":"2024"]</code></td>
+</tr>
+<tr>
+<td>Filter rows</td>
+<td><code>df[df["DGS10"] &gt; 4]</code></td>
+</tr>
+<tr>
+<td>Handle gaps</td>
+<td><code>df.dropna()</code> or <code>df.ffill()</code></td>
+</tr>
+<tr>
+<td>Join two series</td>
+<td><code>both = a.join(b)</code></td>
+</tr>
+<tr>
+<td>New column</td>
+<td><code>both["curve"] = both["DGS10"] - both["DGS2"]</code></td>
+</tr>
+<tr>
+<td>Daily change</td>
+<td><code>df.diff()</code></td>
+</tr>
+<tr>
+<td>Percentage return</td>
+<td><code>px.pct_change()</code></td>
+</tr>
+<tr>
+<td>Log return</td>
+<td><code>np.log(px).diff()</code></td>
+</tr>
+<tr>
+<td>Year-on-year change in a monthly series</td>
+<td><code>cpi.pct_change(12) * 100</code></td>
+</tr>
+<tr>
+<td>Rolling volatility, annualised</td>
+<td><code>ret.rolling(21).std() * 252 ** 0.5</code></td>
+</tr>
+<tr>
+<td>Month-end values</td>
+<td><code>df.resample("ME").last()</code> (use <code>"M"</code> on older pandas)</td>
+</tr>
+<tr>
+<td>Yesterday's value</td>
+<td><code>df.shift(1)</code></td>
+</tr>
+<tr>
+<td>Value one year ahead</td>
+<td><code>df.shift(-252)</code></td>
+</tr>
+<tr>
+<td>Average by year</td>
+<td><code>df.groupby(df.index.year).mean()</code></td>
+</tr>
+<tr>
+<td>Correlation</td>
+<td><code>both.corr()</code></td>
+</tr>
+<tr>
+<td>Chart</td>
+<td><code>df.plot(title="10-year yield")</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Testing a rule</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Code or idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Define the signal</td>
+<td><code>inverted = both["curve"] &lt; 0</code></td>
+</tr>
+<tr>
+<td>Define the outcome</td>
+<td><code>change = both["DFF"].shift(-252) - both["DFF"]</code></td>
+</tr>
+<tr>
+<td>Compare</td>
+<td><code>change[inverted].mean()</code> against <code>change[~inverted].mean()</code></td>
+</tr>
+<tr>
+<td>Count the cases</td>
+<td><code>inverted.sum()</code>; a result from a handful of episodes proves little</td>
+</tr>
+<tr>
+<td>Look-ahead bias</td>
+<td>Using information that was not available on the day. Lag the signal with <code>shift(1)</code></td>
+</tr>
+<tr>
+<td>Overfitting</td>
+<td>A rule tuned until it fits the past will fail on new data. Hold some years back to test on</td>
+</tr>
+<tr>
+<td>Correlation is not cause</td>
+<td>Say what mechanism would produce the pattern before trusting it</td>
+</tr>
+</tbody>
+</table></div>
+<h3>FRED series codes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Series</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2-, 10-, 30-year Treasury yields</td>
+<td>DGS2, DGS10, DGS30</td>
+</tr>
+<tr>
+<td>3-month Treasury bill</td>
+<td>DGS3MO</td>
+</tr>
+<tr>
+<td>10-year minus 2-year; 10-year minus 3-month</td>
+<td>T10Y2Y; T10Y3M</td>
+</tr>
+<tr>
+<td>Effective fed funds rate, daily and monthly</td>
+<td>DFF; FEDFUNDS</td>
+</tr>
+<tr>
+<td>SOFR</td>
+<td>SOFR</td>
+</tr>
+<tr>
+<td>CPI and core CPI</td>
+<td>CPIAUCSL; CPILFESL</td>
+</tr>
+<tr>
+<td>PCE and core PCE price indices</td>
+<td>PCEPI; PCEPILFE</td>
+</tr>
+<tr>
+<td>Unemployment rate</td>
+<td>UNRATE</td>
+</tr>
+<tr>
+<td>Nonfarm payrolls</td>
+<td>PAYEMS</td>
+</tr>
+<tr>
+<td>Initial jobless claims</td>
+<td>ICSA</td>
+</tr>
+<tr>
+<td>Real GDP</td>
+<td>GDPC1</td>
+</tr>
+<tr>
+<td>10-year breakeven inflation</td>
+<td>T10YIE</td>
+</tr>
+<tr>
+<td>10-year TIPS yield</td>
+<td>DFII10</td>
+</tr>
+<tr>
+<td>VIX</td>
+<td>VIXCLS</td>
+</tr>
+<tr>
+<td>High-yield and investment-grade spreads</td>
+<td>BAMLH0A0HYM2; BAMLC0A0CM</td>
+</tr>
+<tr>
+<td>Broad dollar index</td>
+<td>DTWEXBGS</td>
+</tr>
+<tr>
+<td>EUR/USD and USD/JPY</td>
+<td>DEXUSEU; DEXJPUS</td>
+</tr>
+<tr>
+<td>WTI crude oil</td>
+<td>DCOILWTICO</td>
+</tr>
+<tr>
+<td>30-year mortgage rate</td>
+<td>MORTGAGE30US</td>
+</tr>
+<tr>
+<td>US recession indicator</td>
+<td>USREC</td>
+</tr>
+<tr>
+<td>Sahm rule indicator</td>
+<td>SAHMREALTIME</td>
+</tr>
+</tbody>
+</table></div></div></details></div>
+    <h2 class="group" id="glossary">Glossary</h2>
+    <div id="gloss"><details class="sec" id="g-roles-on-the-trading-floor"><summary><h2>Roles on the trading floor</h2></summary><div class="secbody"><div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td>Owns client relationships; pitches ideas and brings client orders to the desk</td>
+<td>Morning market calls with hedge funds and asset managers</td>
+</tr>
+<tr>
+<td>Sales trader</td>
+<td>Talks to clients and executes their orders, mostly in liquid products</td>
+<td>Working a large cash-equity or spot FX order without moving the price</td>
+</tr>
+<tr>
+<td>Trader</td>
+<td>Prices client trades, manages the desk's inventory and risk, and hedges</td>
+<td>Owns the book's P&amp;L</td>
+</tr>
+<tr>
+<td>Quant / strat</td>
+<td>Builds pricing models, risk tools and trading algorithms</td>
+<td>"Strats" is Goldman's name for quants</td>
+</tr>
+<tr>
+<td>Structurer</td>
+<td>Designs custom products by combining bonds, swaps and options</td>
+<td>A structured note or a bespoke hedge for a corporate</td>
+</tr>
+<tr>
+<td>Desk analyst</td>
+<td>Does fundamental research on the trading floor, mainly in credit</td>
+<td>Like equity research, but sitting with the traders</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="g-market-structure-and-trading"><summary><h2>Market structure and trading</h2></summary><div class="secbody"><div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adverse selection</td>
+<td>The risk that the people who choose to trade with you know more than you do</td>
+<td>Why dealers widen spreads before earnings or for very large orders</td>
+</tr>
+<tr>
+<td>Bid-ask spread</td>
+<td>The gap between the price a dealer buys at and sells at</td>
+<td>The dealer's pay for taking on risk, adverse selection and processing costs</td>
+</tr>
+<tr>
+<td>Not-held order</td>
+<td>An order the broker may work at their discretion on timing and price, without being held to the market at the moment it arrived</td>
+<td>Lets a broker buy a big block in pieces without revealing size; today's version is a VWAP algo or a desk working a client order (Trading and Exchanges, ch. 2)</td>
+</tr>
+<tr>
+<td>Order exposure</td>
+<td>Showing a resting order to the market</td>
+<td>A visible order is a free option others can exploit, so large traders hide or split orders</td>
+</tr>
+<tr>
+<td>Round lot</td>
+<td>The standard trading unit</td>
+<td>US: 100 shares for stocks up to $250, tiered since November 2025. Indonesia: 100 shares, and orders must be multiples</td>
+</tr>
+<tr>
+<td>Odd lot</td>
+<td>An order smaller than one round lot</td>
+<td>Tradable in the US; not allowed in Indonesia's regular market</td>
+</tr>
+<tr>
+<td>13F filing</td>
+<td>Quarterly SEC report of US-listed stock holdings by managers with $100M+ in those securities, due 45 days after quarter-end</td>
+<td>Shows who the big holders are, not who is buying now; no shorts, bonds or FX</td>
+</tr>
+<tr>
+<td>13D / 13G</td>
+<td>SEC filings required within days of crossing 5% ownership of a company</td>
+<td>A much faster signal of a big holder building a stake than 13F</td>
+</tr>
+<tr>
+<td>Commitments of Traders (COT)</td>
+<td>Weekly CFTC report of futures positions by trader type: asset managers, leveraged funds, dealers</td>
+<td>The main read on positioning in rates and FX futures, e.g. how short leveraged funds are in Treasuries</td>
+</tr>
+<tr>
+<td>TRACE</td>
+<td>FINRA's system that publishes US corporate and agency bond trade prices and sizes</td>
+<td>The closest thing to a public tape in credit</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="g-risk-and-hedging"><summary><h2>Risk and hedging</h2></summary><div class="secbody"><div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hedge</td>
+<td>A position taken to offset a risk you already have</td>
+<td>Removes the rate risk so a flow desk keeps the spread</td>
+</tr>
+<tr>
+<td>Basis risk</td>
+<td>The risk that your hedge and your exposure don't move one-for-one</td>
+<td>Hedging a loan tied to one rate with futures on a different rate</td>
+</tr>
+<tr>
+<td>Outright position</td>
+<td>An unhedged, directional position</td>
+<td>"Outright long 10-year Treasuries"</td>
+</tr>
+<tr>
+<td>Naked option</td>
+<td>Selling an option without owning the underlying or any hedge</td>
+<td>A naked call has unlimited loss if the stock rallies</td>
+</tr>
+<tr>
+<td>DV01</td>
+<td>The dollar change in a position's value for a 1 basis point move in yield</td>
+<td>The standard way to size and compare rate risk and hedges</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="g-yield-curve"><summary><h2>Yield curve</h2></summary><div class="secbody"><div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Front end</td>
+<td>Treasuries maturing in under 1 year to about 3 years; bills and the 2-year</td>
+<td>Moves most with Fed expectations, e.g. after a surprise jobs number</td>
+</tr>
+<tr>
+<td>Belly</td>
+<td>Treasuries maturing in roughly 3 to 10 years; 5- and 7-year notes</td>
+<td>Often the most volatile when the market changes its view of the Fed's path</td>
+</tr>
+<tr>
+<td>Long end</td>
+<td>Treasuries maturing in 10 to 30 years</td>
+<td>Driven by inflation expectations, growth, government borrowing and term premium</td>
+</tr>
+<tr>
+<td>Curve steepener / flattener</td>
+<td>A bet that the gap between two maturities widens or narrows</td>
+<td>2s10s steepener: betting 10-year yields rise relative to 2-year</td>
+</tr>
+<tr>
+<td>Inverted curve</td>
+<td>Short-term yields above long-term yields</td>
+<td>Historically a recession signal</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="g-rates-and-money-market-products"><summary><h2>Rates and money market products</h2></summary><div class="secbody"><div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOFR</td>
+<td>Secured Overnight Financing Rate: the cost of borrowing cash overnight against Treasuries</td>
+<td>The main US floating-rate benchmark; replaced LIBOR</td>
+</tr>
+<tr>
+<td>STIRs</td>
+<td>Short-term interest rate futures, mainly SOFR and fed funds futures</td>
+<td>Quoted as 100 minus the rate; short them to hedge rising rates</td>
+</tr>
+<tr>
+<td>Fed funds futures</td>
+<td>Futures that price the expected Fed policy rate over the coming months</td>
+<td>Where "the market prices a 70% chance of a March cut" comes from</td>
+</tr>
+<tr>
+<td>Commercial paper (CP)</td>
+<td>Short-term unsecured IOUs issued by companies and banks, usually under 270 days</td>
+<td>Bought mainly by money market funds; traded on the money markets desk</td>
+</tr>
+<tr>
+<td>Interest rate swap</td>
+<td>An exchange of fixed-rate payments for floating (usually SOFR) on a notional amount</td>
+<td>Paying fixed profits if rates rise; receiving fixed profits if they fall</td>
+</tr>
+<tr>
+<td>Swaption</td>
+<td>An option to enter an interest rate swap</td>
+<td>Payer swaption gains if rates rise; receiver swaption gains if rates fall</td>
+</tr>
+<tr>
+<td>TIPS</td>
+<td>Treasury Inflation-Protected Securities, whose principal rises with CPI</td>
+<td>Their yield is a real yield; used to trade or hedge inflation</td>
+</tr>
+<tr>
+<td>Breakeven inflation</td>
+<td>Nominal Treasury yield minus the TIPS yield of the same maturity</td>
+<td>4.2% nominal minus 1.9% TIPS means the market expects about 2.3% inflation</td>
+</tr>
+<tr>
+<td>Hedonic adjustment</td>
+<td>Lowering a product's measured price in CPI when its quality improves at the same sticker price</td>
+<td>A $1,000 laptop that is twice as fast counts as a price cut; critics say it can understate tech inflation (Odd Lots, 10 Dec 2026)</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="g-fx"><summary><h2>FX</h2></summary><div class="secbody"><div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G10 FX</td>
+<td>The ten most traded currencies: USD, EUR, JPY, GBP, CHF, CAD, AUD, NZD, NOK, SEK</td>
+<td>Deep, liquid markets driven by rate differentials and central banks</td>
+</tr>
+<tr>
+<td>EM FX</td>
+<td>Emerging-market currencies such as CNH, INR, IDR, KRW, BRL, MXN, ZAR</td>
+<td>Higher yields, more volatility, capital controls and central bank intervention</td>
+</tr>
+<tr>
+<td>Spot</td>
+<td>Exchanging currencies now, settling in two business days for most pairs</td>
+<td>Mostly electronic and algorithmic, except very large orders</td>
+</tr>
+<tr>
+<td>FX forward</td>
+<td>Agreeing today to exchange currencies on a future date at a set rate</td>
+<td>Companies use them to hedge future payments; priced from the interest rate gap</td>
+</tr>
+<tr>
+<td>FX swap</td>
+<td>A spot trade plus an opposite forward trade</td>
+<td>Used by banks and funds to fund themselves in another currency</td>
+</tr>
+<tr>
+<td>NDF</td>
+<td>Non-deliverable forward: a forward settled in USD instead of the local currency</td>
+<td>How offshore investors trade restricted currencies, including the rupiah</td>
+</tr>
+<tr>
+<td>Carry trade</td>
+<td>Borrowing a low-yield currency to buy a high-yield one</td>
+<td>Earns the rate gap until a sudden reversal, as in the 2024 yen unwind</td>
+</tr>
+<tr>
+<td>FX option</td>
+<td>The right to buy or sell a currency pair at a set rate</td>
+<td>Quoted in implied volatility rather than price</td>
+</tr>
+<tr>
+<td>Risk reversal</td>
+<td>The price gap between a call and a put on the same pair at equal delta</td>
+<td>Shows which way the market fears a big move</td>
+</tr>
+<tr>
+<td>Intervention</td>
+<td>A central bank buying or selling its own currency to steady it</td>
+<td>Bank Indonesia regularly intervenes to support the rupiah</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="g-credit"><summary><h2>Credit</h2></summary><div class="secbody"><div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit spread</td>
+<td>Extra yield a bond pays over a government bond of the same maturity</td>
+<td>The price of default risk; quoted in basis points</td>
+</tr>
+<tr>
+<td>Investment grade (IG)</td>
+<td>Bonds rated BBB- / Baa3 or higher</td>
+<td>Large, liquid issues held by insurers, pensions and bond funds</td>
+</tr>
+<tr>
+<td>High yield (HY)</td>
+<td>Bonds rated below BBB- / Baa3 ("junk")</td>
+<td>Higher spreads; prices react to company news like equities</td>
+</tr>
+<tr>
+<td>Distressed debt</td>
+<td>Debt of companies in or near default, often trading far below par</td>
+<td>Priced on expected recovery in a restructuring, not on yield</td>
+</tr>
+<tr>
+<td>Recovery rate</td>
+<td>Share of face value a creditor gets back after default</td>
+<td>Senior secured debt usually recovers more than unsecured bonds</td>
+</tr>
+<tr>
+<td>Leveraged loan</td>
+<td>A floating-rate, senior secured loan to a high-yield company</td>
+<td>Traded by bank loan desks; the main collateral inside CLOs</td>
+</tr>
+<tr>
+<td>Municipal bond (muni)</td>
+<td>Debt issued by US states, cities and public agencies</td>
+<td>Interest is often tax-exempt, so US individuals are big buyers</td>
+</tr>
+<tr>
+<td>CLO</td>
+<td>A securitization of leveraged loans, split into tranches from AAA to equity</td>
+<td>Rger who actively trades the loansun by a CLO mana</td>
+</tr>
+<tr>
+<td>CDS</td>
+<td>Credit default swap: insurance against a borrower defaulting</td>
+<td>Buyer pays a running premium; seller pays out on default</td>
+</tr>
+<tr>
+<td>CDX / iTraxx</td>
+<td>Tradable indices of CDS on baskets of companies (CDX: North America; iTraxx: Europe)</td>
+<td>The fastest way to hedge or bet on credit overall: "macro credit"</td>
+</tr>
+<tr>
+<td>Hard vs local currency</td>
+<td>EM bonds issued in USD or EUR versus in the country's own currency</td>
+<td>Hard-currency debt carries credit risk; local-currency debt also carries FX and local rate risk</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="g-securitized-products"><summary><h2>Securitized products</h2></summary><div class="secbody"><div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agency MBS</td>
+<td>Pools of US home mortgages guaranteed by Fannie Mae, Freddie Mac or Ginnie Mae</td>
+<td>Almost no credit risk; the main risk is prepayment. Trades mostly as TBAs</td>
+</tr>
+<tr>
+<td>Non-agency RMBS</td>
+<td>Residential mortgage bonds with no agency guarantee (jumbo, non-QM, pre-2008 subprime)</td>
+<td>Carries credit risk, so it is split into senior, mezzanine and equity tranches</td>
+</tr>
+<tr>
+<td>CMBS</td>
+<td>Bonds backed by commercial real estate loans: offices, malls, hotels, apartments</td>
+<td>Prepayment penalties mean less prepayment risk but more credit risk; office loans are the current worry</td>
+</tr>
+<tr>
+<td>Prepayment risk</td>
+<td>Homeowners repay early, usually by refinancing when rates fall</td>
+<td>Investors get cash back just when reinvestment rates are lower</td>
+</tr>
+<tr>
+<td>Negative convexity</td>
+<td>A bond's price rises less when rates fall than it drops when rates rise</td>
+<td>The defining feature of agency MBS, caused by prepayments</td>
+</tr>
+<tr>
+<td>TBA (to-be-announced)</td>
+<td>A forward trade in agency MBS where the exact pools are chosen at settlement</td>
+<td>Makes agency MBS one of the most liquid bond markets in the world</td>
+</tr>
+<tr>
+<td>CMO</td>
+<td>A structure that slices mortgage cash flows into tranches by timing</td>
+<td>Sequential or PAC tranches give investors more predictable cash flows</td>
+</tr>
+<tr>
+<td>IO / PO strips</td>
+<td>Splitting a mortgage pool into interest-only and principal-only pieces</td>
+<td>IOs gain when rates rise (prepayments slow); POs gain when rates fall</td>
+</tr>
+<tr>
+<td>Tranche</td>
+<td>A slice of a securitization with its own priority for cash flows and losses</td>
+<td>Senior tranches are paid first and lose last; equity tranches the reverse</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="g-equities-and-equity-derivatives"><summary><h2>Equities and equity derivatives</h2></summary><div class="secbody"><div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delta One</td>
+<td>Products that move one-for-one with the underlying: futures, total return swaps, ETFs</td>
+<td>Gives clients exposure without owning the stock; a financing and flow business</td>
+</tr>
+<tr>
+<td>Total return swap</td>
+<td>A swap that pays the full return of a stock or index in exchange for a funding rate</td>
+<td>How hedge funds get synthetic, leveraged exposure</td>
+</tr>
+<tr>
+<td>Convertible bond</td>
+<td>A bond the holder can convert into the issuer's shares</td>
+<td>A bond plus an embedded call option; convert arbitrage buys the bond and shorts the stock</td>
+</tr>
+<tr>
+<td>Equity index futures</td>
+<td>Futures on indices such as the S&amp;P 500 or Nasdaq 100</td>
+<td>The fastest way to hedge or add broad equity exposure</td>
+</tr>
+<tr>
+<td>Implied vs realized volatility</td>
+<td>The volatility priced into options versus the volatility that actually occurs</td>
+<td>Volatility traders bet on the gap between the two</td>
+</tr>
+<tr>
+<td>Volatility skew</td>
+<td>Options at different strikes trading at different implied volatilities</td>
+<td>Index puts usually cost more, because investors pay up for crash protection</td>
+</tr>
+<tr>
+<td>VIX</td>
+<td>An index of the S&amp;P 500's 30-day implied volatility</td>
+<td>The market's "fear gauge"; tradable through VIX futures and options</td>
+</tr>
+<tr>
+<td>Variance swap</td>
+<td>A contract that pays the difference between realized and agreed variance</td>
+<td>A pure bet on how much an index will move</td>
+</tr>
+<tr>
+<td>Autocallable</td>
+<td>A structured note that pays a high coupon and redeems early if the stock or index stays above a level</td>
+<td>Hugely popular with Asian private-bank clients; the bank keeps the exotic risk</td>
+</tr>
+<tr>
+<td>Exotic option</td>
+<td>An option with extra features: barriers, baskets, path dependence</td>
+<td>Built by structurers; priced and hedged by exotics traders</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="g-bank-business"><summary><h2>Bank business</h2></summary><div class="secbody"><div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structured lending</td>
+<td>Financing for clients such as hedge funds through repo, swaps or loans backed by securities</td>
+<td>A steady revenue line for markets desks (BofA, 9 Dec 2026)</td>
+</tr>
+<tr>
+<td>Regulatory efficiency</td>
+<td>Structuring a loan or trade so it uses less of the bank's capital</td>
+<td>Lets a bank lend more for the same capital</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="sec" id="g-market-conduct"><summary><h2>Market conduct</h2></summary><div class="secbody"><div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bluffing</td>
+<td>Trading to create a false impression of informed demand so others follow</td>
+<td>Can become illegal manipulation if the intent is to mislead</td>
+</tr>
+<tr>
+<td>Spoofing</td>
+<td>Placing orders you intend to cancel to mislead other traders</td>
+<td>Illegal; a felony in US futures markets since Dodd-Frank</td>
+</tr>
+</tbody>
+</table></div></div></details></div>
+  </div>
+</div>
+
+</main>
+<script src="assets/data.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

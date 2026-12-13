@@ -1,0 +1,637 @@
+window.TRACKER = {
+ "updated": "13 Dec 2026",
+ "daily": [
+  {
+   "id": "note",
+   "t": "Market note with one forecast",
+   "min": "15 to 20 min"
+  },
+  {
+   "id": "zeta",
+   "t": "Zetamac, three runs",
+   "min": "6 min",
+   "u": "https://arithmetic.zetamac.com",
+   "a": "Open Zetamac"
+  },
+  {
+   "id": "e80",
+   "t": "80-in-8, one run",
+   "min": "8 min",
+   "u": "https://quantvault.org/optiver-80-in-8.html",
+   "a": "Open 80-in-8"
+  }
+ ],
+ "weekly": [
+  {
+   "id": "review",
+   "t": "Technical review: one Know cold section",
+   "min": "30 min",
+   "u": "know.html",
+   "a": "Know cold"
+  },
+  {
+   "id": "relearn",
+   "t": "Clear the open relearn items",
+   "min": "15 min",
+   "u": "log.html#relearn",
+   "a": "Relearn list"
+  },
+  {
+   "id": "score",
+   "t": "Score forecasts whose date has passed",
+   "min": "5 min",
+   "u": "log.html#notes",
+   "a": "Forecast log"
+  },
+  {
+   "id": "trade",
+   "t": "Look ahead: the two or three events that matter next week",
+   "min": "15 min"
+  }
+ ],
+ "dates": [
+  {
+   "d": "2027-01-31",
+   "t": "Decide the summer 2027 role"
+  },
+  {
+   "d": "2027-02-01",
+   "t": "Monthly coffee chats begin",
+   "approx": "February 2027"
+  },
+  {
+   "d": "2027-02-15",
+   "t": "Goldman Sachs Possibilities Series expected to open",
+   "approx": "February 2027"
+  },
+  {
+   "d": "2027-03-25",
+   "t": "Citi Freshman Discovery expected to open",
+   "approx": "Late March 2027"
+  },
+  {
+   "d": "2027-04-30",
+   "t": "Choose a home asset class",
+   "approx": "End of April 2027"
+  },
+  {
+   "d": "2027-08-31",
+   "t": "Preparation complete, including the Indonesia research piece",
+   "approx": "August 2027"
+  },
+  {
+   "d": "2027-11-15",
+   "t": "Summer 2029 applications expected to open",
+   "approx": "November 2027"
+  }
+ ],
+ "aims": {
+  "zeta": "Steady weekly gains",
+  "e80": "Hold 70, the simulator's competitive mark",
+  "sections": "1, 3 and 7 in full; 4 and 10 in part",
+  "notes": 3,
+  "forecasts": 0
+ },
+ "phases": [
+  {
+   "id": "phase-1",
+   "n": "Phase 1",
+   "name": "Foundations",
+   "when": "Dec 2026 to Jan 2027",
+   "items": [
+    {
+     "t": "Start the daily market note and keep a 30-day streak",
+     "d": false
+    },
+    {
+     "t": "Start Zetamac; log a baseline score",
+     "d": true
+    },
+    {
+     "t": "Read <em>Trading and Exchanges</em>, chapters 1 to 6",
+     "d": false
+    },
+    {
+     "t": "Explain in 2 minutes how a flow desk makes money",
+     "d": false
+    },
+    {
+     "t": "Apply to two virtual freshman insight programs, such as Goldman's Virtual Insight Series",
+     "d": false
+    },
+    {
+     "t": "Add Information Science as a second major. Still needed to declare: CS 1110 or CS 1112 and one INFO core course, each with a C or better",
+     "d": false
+    },
+    {
+     "t": "Watch How the Economic Machine Works and start Principles (Bridgewater track)",
+     "d": false
+    },
+    {
+     "t": "Decide the summer 2027 role by 31 Jan 2027",
+     "d": false
+    }
+   ]
+  },
+  {
+   "id": "phase-2",
+   "n": "Phase 2",
+   "name": "Macro and rates",
+   "when": "Feb to Apr 2027",
+   "items": [
+    {
+     "t": "Finish <em>Central Banking 101</em>",
+     "d": false
+    },
+    {
+     "t": "Tuckman chapters 1 to 5; calculate DV01 for a 10-year Treasury by hand",
+     "d": false
+    },
+    {
+     "t": "Explain today's yield curve and the next Fed move, with numbers",
+     "d": false
+    },
+    {
+     "t": "Choose a home asset class",
+     "d": false
+    },
+    {
+     "t": "Start the market history series: 1997 Asian crisis and 2013 taper tantrum first",
+     "d": false
+    },
+    {
+     "t": "Write the first two monthly macro views and debate each one (Bridgewater track)",
+     "d": false
+    },
+    {
+     "t": "Enter Bridgewater's Metaculus forecasting competition when it opens (Bridgewater track)",
+     "d": false
+    }
+   ]
+  },
+  {
+   "id": "phase-3",
+   "n": "Phase 3",
+   "name": "Products and risk",
+   "when": "Apr to May 2027",
+   "items": [
+    {
+     "t": "Complete Akuna Options 101",
+     "d": false
+    },
+    {
+     "t": "Make a two-sided market and hedge it in a mock game",
+     "d": false
+    },
+    {
+     "t": "Explain delta, DV01, credit spread and carry with a live example each",
+     "d": false
+    },
+    {
+     "t": "Finish Big Debt Crises; explain one debt cycle with the cause-and-effect template (Bridgewater track)",
+     "d": false
+    }
+   ]
+  },
+  {
+   "id": "phase-4",
+   "n": "Phase 4",
+   "name": "Apply it",
+   "when": "Jun to Aug 2027",
+   "items": [
+    {
+     "t": "Write 10 weekly trade ideas and track their P&amp;L",
+     "d": false
+    },
+    {
+     "t": "Three polished pitches in three asset classes",
+     "d": false
+    },
+    {
+     "t": "Two written macro views of about 500 words each, one of them polished as Bridgewater's optional writing sample",
+     "d": false
+    },
+    {
+     "t": "Two mock macro debates, one on a non-market topic (Bridgewater track)",
+     "d": false
+    },
+    {
+     "t": "One Python project that tests a macro rule on real data (both tracks)",
+     "d": false
+    },
+    {
+     "t": "Four practice coffee chats with middle-market banks by early July, then four with target banks by the end of August (bank track)",
+     "d": false
+    },
+    {
+     "t": "Two or three Bridgewater conversations in August (Bridgewater track)",
+     "d": false
+    },
+    {
+     "t": "Ten mock interviews, including two market-making games",
+     "d": false
+    },
+    {
+     "t": "80-in-8 simulator score of 55 or more",
+     "d": false
+    },
+    {
+     "t": "Resume updated; four fit stories with numbers",
+     "d": false
+    },
+    {
+     "t": "All 15 market history episodes written up; be able to explain any of them in 2 minutes",
+     "d": false
+    },
+    {
+     "t": "One original research piece on Indonesia by August 2027, starting with when rupiah depreciation outweighs cheaper oil for Indonesian fuel distributors. It can double as one of the two written macro views",
+     "d": false
+    }
+   ]
+  },
+  {
+   "id": "phase-5",
+   "n": "Phase 5",
+   "name": "Recruit",
+   "when": "Sep 2027 to Mar 2028",
+   "items": [
+    {
+     "t": "Target list of desks and banks, within each firm's application caps",
+     "d": false
+    },
+    {
+     "t": "Apply to Bridgewater's summer 2029 Investment Associate internship the week it posts (expected Nov 2027)",
+     "d": false
+    },
+    {
+     "t": "Apply for Bridgewater's immersion events when they open to applicants (January to April 2028, estimated)",
+     "d": false
+    },
+    {
+     "t": "Apply to sophomore programs (Citi Early ID Markets, Morgan Stanley Early Insights, Jefferies)",
+     "d": false
+    },
+    {
+     "t": "Apply to Discover Citadel and Citadel Securities in the 2027 to 2028 cycle",
+     "d": false
+    },
+    {
+     "t": "Apply to summer 2029 roles the week each opens",
+     "d": false
+    },
+    {
+     "t": "One-evening desk prep before every superday",
+     "d": false
+    }
+   ]
+  }
+ ],
+ "zeta": [
+  {
+   "day": "9 Dec",
+   "score": 66,
+   "note": "First attempt (baseline)",
+   "run": 1
+  },
+  {
+   "day": "9 Dec",
+   "score": 68,
+   "note": "Second attempt",
+   "run": 2
+  },
+  {
+   "day": "10 Dec",
+   "score": 57,
+   "note": "First attempt",
+   "run": 1
+  },
+  {
+   "day": "10 Dec",
+   "score": 59,
+   "note": "Second attempt",
+   "run": 2
+  },
+  {
+   "day": "10 Dec",
+   "score": 64,
+   "note": "Third attempt",
+   "run": 3
+  },
+  {
+   "day": "11 Dec",
+   "score": 62,
+   "note": "First attempt",
+   "run": 1
+  },
+  {
+   "day": "11 Dec",
+   "score": 56,
+   "note": "Second attempt",
+   "run": 2
+  },
+  {
+   "day": "11 Dec",
+   "score": 57,
+   "note": "Third attempt",
+   "run": 3
+  },
+  {
+   "day": "12 Dec",
+   "score": 68,
+   "note": "First attempt; ties the best so far (9 Dec)",
+   "run": 1
+  },
+  {
+   "day": "12 Dec",
+   "score": 59,
+   "note": "Second attempt",
+   "run": 2
+  },
+  {
+   "day": "12 Dec",
+   "score": 58,
+   "note": "Third attempt",
+   "run": 3
+  },
+  {
+   "day": "13 Dec",
+   "score": 65,
+   "note": "First attempt, after the MATH 1110 final",
+   "run": 1
+  },
+  {
+   "day": "13 Dec",
+   "score": 74,
+   "note": "Second attempt; new best, 6 above the previous best of 68",
+   "run": 2
+  },
+  {
+   "day": "13 Dec",
+   "score": 66,
+   "note": "Third attempt; first day with every run at 65 or above",
+   "run": 3
+  }
+ ],
+ "eighty": [
+  {
+   "day": "13 Dec",
+   "net": 60,
+   "right": 62,
+   "wrong": 2,
+   "answered": 64,
+   "acc": "97%",
+   "sec": "7.4"
+  },
+  {
+   "day": "12 Dec",
+   "net": 50,
+   "right": 53,
+   "wrong": 3,
+   "answered": 56,
+   "acc": "95%",
+   "sec": "8.4"
+  },
+  {
+   "day": "11 Dec",
+   "net": 64,
+   "right": 67,
+   "wrong": 3,
+   "answered": 70,
+   "acc": "96%",
+   "sec": "6.8"
+  },
+  {
+   "day": "10 Dec",
+   "net": 70,
+   "right": 71,
+   "wrong": 1,
+   "answered": 72,
+   "acc": "99%",
+   "sec": "6.5"
+  },
+  {
+   "day": "9 Dec",
+   "net": 39,
+   "right": 45,
+   "wrong": 3,
+   "answered": 48,
+   "acc": "94%",
+   "sec": "9.9"
+  }
+ ],
+ "review": [
+  {
+   "date": "12 Dec",
+   "section": "1. Market structure",
+   "level": "3 of 5 on all six parts",
+   "solid": "Agency vs principal as concepts, exchange vs OTC, the clearing house, \"mine\" and \"yours\", settlement days, market vs limit orders"
+  },
+  {
+   "date": "12 Dec",
+   "section": "7. Options",
+   "level": "3 of 5 on five parts; 2 of 5 on forwards and futures",
+   "solid": "Short call payoff, sizing a delta hedge, theta and vega, intrinsic vs time value, the collar on a second attempt"
+  },
+  {
+   "date": "12 Dec",
+   "section": "4. Rates (parts covered so far) and 10. Clearing",
+   "level": "4 of 5 on quoting and the yield curve; 3 of 5 on price and yield, STRIPS, clearing",
+   "solid": "Price vs yield, naming a bond, turning a spread quote into a yield, curve steepening, the Brazilian straddle and its defences"
+  },
+  {
+   "date": "13 Dec",
+   "section": "Relearn list from 12 Dec (17 items)",
+   "level": "16 of 17 cleared: 12 right first time, 4 on a second go. Still open: the term adverse selection",
+   "solid": "Spread quotes, STRIPS, 2s10s and the bull steepener, agent vs principal pay, stop vs stop-limit, points to dollars, Volcker, CDS and CDX, clearing. Second go needed on index arbitrage, a put misread as a call, the sign of a short call's delta, and the iceberg's lost time priority"
+  },
+  {
+   "date": "13 Dec",
+   "section": "3. Macro data and central banks",
+   "level": "3 of 5 on the Fed, market reactions and concepts; 2 of 5 on data releases and other central banks",
+   "solid": "The mandate, CPI vs PCE and core, annualising a monthly print, QE, hawkish vs dovish, reading a cut probability from fed funds futures, the reaction to a hot CPI including the flatter curve, real yield, the base effect"
+  }
+ ],
+ "relearn": [
+  {
+   "t": "Section 1: who the informed seller is. A hedge fund, not an insurer; insurers mostly sell for rule-driven reasons (adverse selection). Not front-running, which is trading ahead of a client order you already know about",
+   "d": false
+  },
+  {
+   "t": "Section 3: the overnight rates. Fed funds is bank to bank and unsecured; SOFR is secured against Treasuries; IORB steers fed funds, the reverse repo rate is the floor and the discount rate is the ceiling",
+   "d": false
+  },
+  {
+   "t": "Section 3: rate scare vs risk-off. A hot inflation print sells stocks and Treasuries together; a fear shock buys Treasuries, so yields fall, and lifts the dollar, yen and Swiss franc",
+   "d": false
+  },
+  {
+   "t": "Sections 4 and 10: hedging a long bond's rate risk. Sell Treasuries or futures, or pay fixed on a swap; receiving fixed doubles the position",
+   "d": false
+  },
+  {
+   "t": "Sections 6 and 10: what is left after a rate hedge. Credit spread risk, the spread widening without any default; hedging it with CDX instead of single-name CDS leaves basis risk",
+   "d": false
+  },
+  {
+   "t": "Interview answers: follow the order of the question. Position, what moved, effect on price and P&amp;L with a number, the hedge, what remains",
+   "d": false
+  },
+  {
+   "t": "Section 1: how each role is paid. An agent earns commission only; a principal earns the spread, not a profit from direction",
+   "d": true
+  },
+  {
+   "t": "Section 1: the cost of an iceberg order. Each new slice joins the back of the queue",
+   "d": true
+  },
+  {
+   "t": "Section 1: stop vs stop-limit. A stop guarantees the exit, not the price; a stop-limit guarantees the price, not the exit",
+   "d": true
+  },
+  {
+   "t": "Section 1: points to dollars. A quarter point on $20 million is $50,000; one point on $1 million is $10,000",
+   "d": true
+  },
+  {
+   "t": "Section 1: Treasuries are exempt from the Volcker Rule",
+   "d": true
+  },
+  {
+   "t": "Section 6: credit vocabulary. Credit spread, CDS, CDX, and hedging one bond with the index leaves basis risk",
+   "d": true
+  },
+  {
+   "t": "Section 7: an out-of-the-money option is worth zero at expiry. A 110 call with the stock at 100 pays nothing",
+   "d": true
+  },
+  {
+   "t": "Section 7: selling a call only cushions a fall by the premium; real protection needs a put, and the two together make a collar",
+   "d": true
+  },
+  {
+   "t": "Section 7: sign of delta. Short calls are negative delta, which is why the hedge is to buy shares",
+   "d": true
+  },
+  {
+   "t": "Section 7: exposure arithmetic. Delta × 100 × share price; 0.25 × 100 × 80 is 2,000",
+   "d": true
+  },
+  {
+   "t": "Section 7: index arbitrage. Sell the expensive futures and buy the stocks, both today; the gap between them is the basis",
+   "d": true
+  },
+  {
+   "t": "Section 4: \"plus 85\" is a spread of 85 bp over the comparable Treasury, not a price. The yield rises when Treasury yields rise or the spread widens; rate cuts and upgrades push it down",
+   "d": true
+  },
+  {
+   "t": "Section 4: a stripped bond's pieces include the principal. A strip means paying a discounted price now for one lump sum later; buyers want it to avoid reinvestment risk",
+   "d": true
+  },
+  {
+   "t": "Section 4: 2s10s is the 10-year yield minus the 2-year, so it is negative when the curve is inverted",
+   "d": true
+  },
+  {
+   "t": "Section 4: new term. A bull steepener is yields falling with the short end falling most",
+   "d": true
+  },
+  {
+   "t": "Section 10: clearing firm vs clearing house. The member firm bears its customer's loss first; the clearing house steps in only if that firm fails",
+   "d": true
+  },
+  {
+   "t": "Section 3: what traders read first in the jobs report. Payrolls against consensus, the unemployment rate, average hourly earnings, revisions to the prior two months",
+   "d": true
+  },
+  {
+   "t": "Section 3: ISM. A survey index where 50 is the line; below 50 is contraction, so 46 is shrinking. New orders and prices paid lead the headline",
+   "d": true
+  },
+  {
+   "t": "Section 3: QT is run-off. The Fed lets bonds mature without replacing them; it mostly does not sell",
+   "d": true
+  },
+  {
+   "t": "Section 3: Bank Indonesia and MAS. The BI-Rate (renamed from the 7-day reverse repo rate in December 2023), with rupiah stability as the second goal; MAS steers the exchange rate, not an interest rate",
+   "d": true
+  }
+ ],
+ "notes": [
+  {
+   "date": "11 Dec",
+   "title": "Morning market check: risk-off on a hawkish Fed",
+   "html": "<p><strong>Notes</strong></p>\n<ul>\n<li>Oil: US crude is below $80 a barrel as geopolitical tensions ease; a possible change of Israeli prime minister (Gadi Eisenkot) could mean further de-escalation. A stronger dollar from higher rates also weighs on dollar-priced oil.</li>\n<li>Fed: Wall Street worries a more hawkish Fed, with guidance pointing to further hikes, could slow growth and end the four-year bull market. The market is pricing about a 75% chance of a hike.</li>\n<li>Risk-off: investors moved into the dollar and other safe havens; AI-driven pullbacks hit stocks and the VIX rose sharply.</li>\n<li>AI financing: Nscale, the Nvidia-backed AI data center builder, is waiting to secure financing, which raises the question of whether AI firms can still fund their buildouts.</li>\n<li>Curve: the 2-year Treasury yield is above the 5-year (2s5s inverted).</li>\n</ul>\n<p><strong>Market angle:</strong> a classic risk-off day. Hike pricing pushes front-end yields up, the dollar strengthens and equities and AI names sell off, with the VIX rising. The 2s5s inversion means the market expects hikes now that slow the economy, followed by cuts later, so it is a later-cuts signal, not a sign of cuts soon. Lower oil plus a strong dollar is mixed for Indonesia: cheaper oil imports help, but Fed hikes and dollar strength pressure the rupiah. If AI firms struggle to raise money, credit spreads on AI-linked issuers would widen before equities fully price it.</p>\n<p><strong>Open questions:</strong> which FOMC meeting is the 75% hike probability for, and where is the 2s5s spread in basis points? What exactly is holding up Nscale's financing (the $1bn Nvidia tranche, the IPO, or new debt)? How did USD/IDR and high-yield credit spreads move today?</p>"
+  },
+  {
+   "date": "10 Dec",
+   "title": "Odd Lots: \"How Bloomberg Economics Built a Totally New Way to Track Inflation\"",
+   "html": "<p><strong>Notes</strong></p>\n<ul>\n<li>Bloomberg Economics, led by chief US economist Anna Wong, built the Bloomberg Price Project: its own version of CPI from alternative data such as grocery scanner prices, credit card transactions, USDA surveys, car sales, rental listings and software and hardware purchases.</li>\n<li>Scale: a couple million data points a month, versus about 80,000 prices the BLS collects, many by hand. It covered 85% of the CPI basket as of mid-2026.</li>\n<li>Method: rebuild CPI the way the BLS does, then check it tracks the official number. Wong frames it as a supplement to the BLS, not a replacement.</li>\n<li>The main use is the breakdown: it shows which categories are heating up or cooling down, not just the headline.</li>\n<li>Current read: inflation is fairly hot but concentrated in pockets rather than broad-based. Bloomberg's October measure ran a little hotter than official CPI; pressure flagged in computers, airfares and appliances.</li>\n<li>Hedonic adjustment: the BLS lowers measured prices when quality improves at the same price, which critics say can understate tech inflation.</li>\n<li>BLS data problems add to the case for private measures, e.g. the October CPI had no year-over-year figure because of last year's shutdown.</li>\n</ul>\n<p><strong>Market angle:</strong> alternative data points to inflation running hotter than official CPI in a few categories, so the risk is an upside CPI surprise. A hot print pushes front-end Treasury yields up as markets price a tighter Fed, and lifts breakeven inflation (nominal minus TIPS yields). Rates desks watch indices like this for an early read on the print.</p>\n<p><strong>Open questions:</strong> when is the next CPI release, and what is consensus? How did 2-year Treasury yields and breakevens move on the print? Does the Bloomberg index lead official CPI, and by how much?</p>\n<p>Sources: <a href=\"https://podcasts.apple.com/podcast/id1056200096\" rel=\"noopener\" target=\"_blank\">Odd Lots episode</a> · <a href=\"https://www.marketplace.org/story/2026/11/12/bloombergs-version-of-the-consumer-price-index\" rel=\"noopener\" target=\"_blank\">Marketplace on the Bloomberg Price Project</a></p>"
+  },
+  {
+   "date": "9 Dec",
+   "title": "Odd Lots: \"Humongous Ramifications of the Jensen Huang Hearings\"",
+   "html": "<p><strong>Notes</strong></p>\n<ul>\n<li>The guest argued the public hearing was mostly political theater, with committee members aiming for the evening news. The closed-door questioning was a different tone, with more substance.</li>\n<li>Argument made: Democrats like Elizabeth Warren who go after Jensen Huang are working against their own constituents, because pension funds and 401(k)s are heavily exposed to NVDA and the AI buildout.</li>\n<li>From January 3, Republicans lose power in this arena; the guest suggested Trump sees them as losers.</li>\n<li>Possibility raised: Democrats could subpoena companies that donated to Trump projects such as the ballroom.</li>\n<li>Speculation raised: Trump could switch to the Democrats, since he cares little about issues like guns or healthcare beyond lower taxes. Traditional politicians call that naive, but the guest thinks they may be wrong.</li>\n<li>The Treasury market is not really pricing it in yet.</li>\n<li>A surprise loss of 6,000 jobs is a problem for Trump. Is the economy itself now in question?</li>\n<li>Sell-side research is not calling for a selloff, so there is still a hint of optimism.</li>\n<li>Risk of a government shutdown: what are the implications?</li>\n<li>How will the 120th Congress try to block Trump's ability to impose tariffs? Will there be a veto-proof majority, or gridlock?</li>\n<li>Will Trump be savvy enough to change policies, or will he stay on his path?</li>\n</ul>\n<p><strong>Market angle:</strong> low direct risk to NVDA from the hearing itself, but rising political scrutiny of AI is a headline risk that sits in most pension and 401(k) portfolios through NVDA's index weight. A weak jobs print usually pulls rate-cut expectations forward and pushes short-dated Treasury yields down; if yields barely moved, the market is treating the number as noise or expecting revisions. Divided government from January means more investigations and less legislation. A shutdown mainly delays data releases and dents growth slightly, and a veto override needs two-thirds of both chambers, so gridlock is the likelier outcome on tariffs.</p>\n<p><strong>Open questions:</strong> how did the 2-year Treasury yield and fed funds futures move on jobs day? Which legal authority are the current tariffs using, and can Congress block it with a simple majority? What is NVDA's current S&amp;P 500 weight, and how did the stock react to past tech hearings?</p>"
+  }
+ ],
+ "forecasts": [],
+ "programs": {
+  "soon": [
+   {
+    "n": "Goldman Sachs Possibilities Series",
+    "u": "https://www.goldmansachs.com/careers/students/programs-and-internships/americas/possibilities-series",
+    "when": "Spring 2027",
+    "opens": "Expected around February 2027"
+   },
+   {
+    "n": "Citi Freshman Discovery",
+    "u": "https://prospectrockpartners.com/early-insight-programs-for-2027/",
+    "when": "Virtual, three days in May 2027",
+    "opens": "Expected late March to early April 2027"
+   }
+  ],
+  "enrolled": [
+   {
+    "n": "Nomura Freshman Summit Series",
+    "when": "December 2026 to January 2027"
+   }
+  ],
+  "later": [
+   {
+    "n": "Tudor Investment Corporation summer internship",
+    "u": "https://job-boards.greenhouse.io/tudorgroup/jobs/7205048",
+    "when": "Summer 2028",
+    "opens": "Apply in fall 2027"
+   },
+   {
+    "n": "Discover Citadel and Citadel Securities",
+    "u": "https://www.citadelsecurities.com/careers/programs-and-events/discover-citadel-securities/apply/",
+    "when": "Spring 2028",
+    "opens": "2027 to 2028 cycle"
+   },
+   {
+    "n": "Citadel Fixed Income and Macro Central Bank Challenge",
+    "u": "https://www.citadel.com/careers/programs-and-events/the-fixed-income-macro-central-bank-challenge/",
+    "when": "2028 edition",
+    "opens": "Applications around January 2028"
+   },
+   {
+    "n": "Sophomore programs: Morgan Stanley Early Insights, Citi Early ID, JPMorganChase Emerging Talent, BNY Sophomore Summit",
+    "when": "2027 to 2028",
+    "opens": "September 2027 to spring 2028"
+   },
+   {
+    "n": "Bridgewater Investment Associate internship",
+    "u": "https://bridgewater.com/investment-internships-and-full-time-roles",
+    "when": "Summer 2029",
+    "opens": "Posting expected November 2027"
+   },
+   {
+    "n": "Brevan Howard summer internship",
+    "u": "https://careers.brevanhoward.com/gb/en/early-careers-jobs",
+    "when": "Summer 2029",
+    "opens": "Apply from September 2028"
+   }
+  ]
+ }
+};

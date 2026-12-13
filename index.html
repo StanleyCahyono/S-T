@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Today · Recruiting tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="today">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="index.html">Recruiting tracker</a>
+  <nav aria-label="Pages"><a href="index.html" aria-current="page">Today</a><a href="plan.html">Plan</a><a href="know.html">Know cold</a><a href="log.html">Log</a></nav>
+  <span class="stamp">Updated 13 Dec 2026</span>
+</header>
+<main id="main">
+
+<div class="wrap two">
+  <div class="col">
+    <section aria-labelledby="h-daily">
+      <div class="head"><h1 id="h-daily">Today</h1><p class="sub" id="today-date"></p></div>
+      <ul class="checks" id="daily"></ul>
+      <p class="meter" id="daily-meter" aria-live="polite"></p>
+    </section>
+    <section aria-labelledby="h-week">
+      <div class="head"><h2 id="h-week">This week</h2><p class="sub" id="week-range"></p></div>
+      <ul class="checks" id="weekly"></ul>
+    </section>
+    <section aria-labelledby="h-open">
+      <div class="head"><h2 id="h-open">Open relearn items</h2><p class="sub"><a href="log.html#relearn">Full list</a></p></div>
+      <ul class="checks plain" id="open-relearn"></ul>
+    </section>
+  </div>
+  <aside class="col side">
+    <section aria-labelledby="h-dates">
+      <h2 id="h-dates">Coming up</h2>
+      <ol class="dates" id="dates"></ol>
+    </section>
+    <section aria-labelledby="h-stand">
+      <h2 id="h-stand">Where things stand</h2>
+      <dl class="stand" id="stand"></dl>
+    </section>
+    <p class="fine">Ticks are saved in this browser only. Daily ticks reset at midnight and weekly ticks on Monday.</p>
+  </aside>
+</div>
+
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

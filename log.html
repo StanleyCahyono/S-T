@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Log · Recruiting tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="log">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="index.html">Recruiting tracker</a>
+  <nav aria-label="Pages"><a href="index.html">Today</a><a href="plan.html">Plan</a><a href="know.html">Know cold</a><a href="log.html" aria-current="page">Log</a></nav>
+  <span class="stamp">Updated 13 Dec 2026</span>
+</header>
+<main id="main">
+
+<div class="wrap withnav">
+  <nav class="toc" aria-label="On this page">
+    <a href="#scores">Mental math</a><a href="#review">Weekly review</a><a href="#relearn">To relearn</a><a href="#notes">Market notes</a>
+  </nav>
+  <div class="col">
+    <div class="head"><h1>Log</h1></div>
+    <section id="scores" aria-labelledby="h-sc">
+      <h2 id="h-sc">Mental math</h2>
+      <figure class="chart">
+        <figcaption><strong id="zeta-title"></strong><span id="zeta-sub"></span></figcaption>
+        <div class="plot" id="zeta-plot"></div>
+      </figure>
+      <details><summary>All Zetamac runs</summary><div class="tw" id="zeta-table"></div></details>
+      <h3>80-in-8 simulator</h3>
+      <div class="tw" id="e80-table"></div>
+    </section>
+    <section id="review"><h2>Weekly technical review</h2>
+      <p class="sub">Levels run from 0 to 5. A 3 means correct with help; a 4 means correct with no hints.</p>
+      <div class="tw" id="review-table"></div>
+    </section>
+    <section id="relearn"><h2>To relearn</h2>
+      <ul class="checks plain" id="relearn-open"></ul>
+      <details><summary id="relearn-done-sum">Cleared</summary><ul class="checks plain done" id="relearn-done"></ul></details>
+    </section>
+    <section id="notes"><h2>Market notes</h2>
+      <h3>Forecast log</h3>
+      <div class="tw" id="forecast-table"></div>
+      <div id="note-list"></div>
+    </section>
+  </div>
+</div>
+
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
