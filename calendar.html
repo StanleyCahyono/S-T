@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Calendar · Recruiting tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="calendar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="index.html">Recruiting tracker</a>
+  <nav aria-label="Pages"><a href="index.html">Today</a><a href="calendar.html" aria-current="page">Calendar</a><a href="plan.html">Plan</a><a href="know.html">Know cold</a><a href="log.html">Log</a></nav>
+  <span class="stamp">Updated 13 Dec 2026</span>
+</header>
+<main id="main">
+
+<div class="wrap withnav">
+  <nav class="toc" aria-label="Months" id="cal-toc"></nav>
+  <div class="col">
+    <div class="head"><h1>Calendar</h1><p class="sub">December 2026 to August 2027</p></div>
+    <div class="gantt" id="gantt" role="img" aria-label="The four phases across the nine months"></div>
+    <div class="tools" role="group" aria-label="Show">
+      <button type="button" class="btn kind" data-k="school" aria-pressed="true"><i class="dot school"></i>School</button>
+      <button type="button" class="btn kind" data-k="recruit" aria-pressed="true"><i class="dot recruit"></i>Recruiting</button>
+      <button type="button" class="btn kind" data-k="plan" aria-pressed="true"><i class="dot plan"></i>Plan</button>
+    </div>
+    <div id="months"></div>
+    <p class="fine">Dates and titles only. Expected dates are estimates until the firm or the registrar confirms them.</p>
+  </div>
+</div>
+
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

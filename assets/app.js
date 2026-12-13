@@ -150,11 +150,12 @@
     }
     relearn();
 
-    var up = (D.dates || []).filter(function (x) { return x.d >= today; }).sort(function (a, b) { return a.d < b.d ? -1 : 1; }).slice(0, 5);
+    if (D.notice) { var nt = $("#notice"); nt.textContent = D.notice; nt.hidden = false; }
+    var up = (D.calendar || []).filter(function (x) { return (x.e || x.d) >= today; }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }).slice(0, 6);
     $("#dates").innerHTML = up.map(function (x, i) {
       var d = fromIso(x.d), days = Math.round((d - fromIso(today)) / 864e5);
-      var label = x.approx || short(d);
-      var inTxt = days === 0 ? "today" : days === 1 ? "tomorrow" : x.approx ? (days < 45 ? "in about " + Math.max(1, Math.round(days / 7)) + " weeks" : "in about " + Math.round(days / 30) + " months") : days < 60 ? "in " + days + " days" : "in about " + Math.round(days / 30) + " months";
+      var label = x.approx || (x.e ? d.getDate() + " " + MONTHS[d.getMonth()] + " to " + fromIso(x.e).getDate() + " " + MONTHS[fromIso(x.e).getMonth()] : short(d));
+      var inTxt = days < 0 ? "under way" : days === 0 ? "today" : days === 1 ? "tomorrow" : x.approx ? (days < 45 ? "in about " + Math.max(1, Math.round(days / 7)) + " weeks" : "in about " + Math.round(days / 30) + " months") : days < 60 ? "in " + days + " days" : "in about " + Math.round(days / 30) + " months";
       return '<li' + (i === 0 ? ' class="next"' : "") + '><time datetime="' + x.d + '">' + esc(label) + '</time><span>' + esc(x.t) + '<span class="in">' + inTxt + "</span></span></li>";
     }).join("") || '<li><span>No dates set.</span></li>';
 
@@ -346,8 +347,70 @@
     if (document.readyState === "complete") tex(); else window.addEventListener("load", tex);
   }
 
+
+  // ================================================================ Calendar
+  function renderCalendar() {
+    var KIND = { school: "School", recruit: "Recruiting", plan: "Plan" };
+    var first = new Date(2026, 11, 1), count = 9, ev = (D.calendar || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+    var show = { school: true, recruit: true, plan: true };
+    var WD = ["S", "M", "T", "W", "T", "F", "S"], FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var months = []; for (var m = 0; m < count; m++) months.push(new Date(first.getFullYear(), first.getMonth() + m, 1));
+    var spanStart = iso(first), spanEnd = iso(new Date(2027, 8, 0)), spanDays = (fromIso(spanEnd) - first) / 864e5 + 1;
+    function pct(s) { return Math.max(0, Math.min(100, 100 * ((fromIso(s) - first) / 864e5) / spanDays)); }
+
+    // phases across the nine months
+    var g = '<div class="gm">' + months.map(function (d) { return '<span' + (iso(d).slice(0, 7) === today.slice(0, 7) ? ' class="cur"' : "") + ">" + MONTHS[d.getMonth()] + "</span>"; }).join("") + "</div>";
+    (D.phaseSpans || []).forEach(function (p) {
+      var l = pct(p.d), r = pct(iso(new Date(fromIso(p.e).getTime() + 864e5)));
+      var cls = today > p.e ? " past" : today >= p.d ? " now" : "";
+      g += '<div class="gr"><span class="gb' + cls + '" style="left:' + l.toFixed(2) + "%;width:" + (r - l).toFixed(2) + '%">' + esc(p.n) + '<span class="gn">: ' + esc(p.name) + "</span></span>" + (today >= spanStart && today <= spanEnd ? '<i class="gt" style="left:' + pct(today).toFixed(2) + '%"></i>' : "") + "</div>";
+    });
+    $("#gantt").innerHTML = g;
+
+    $("#cal-toc").innerHTML = months.map(function (d) { return '<a href="#m-' + iso(d).slice(0, 7) + '">' + FULL[d.getMonth()] + " " + d.getFullYear() + "</a>"; }).join("");
+
+    function draw() {
+      var nextMarked = false;
+      $("#months").innerHTML = months.map(function (d) {
+        var y = d.getFullYear(), mo = d.getMonth(), key = iso(d).slice(0, 7), last = new Date(y, mo + 1, 0), mStart = iso(d), mEnd = iso(last);
+        var list = ev.filter(function (x) { return show[x.k] && x.d <= mEnd && (x.e || x.d) >= mStart; });
+        var cells = WD.map(function (w) { return '<span class="wd">' + w + "</span>"; }).join("");
+        for (var b = 0; b < d.getDay(); b++) cells += '<span class="dy out"></span>';
+        for (var n = 1; n <= last.getDate(); n++) {
+          var ds = key + "-" + String(n).padStart(2, "0"), cls = "dy", pips = "", seen = {};
+          if (ds < today) cls += " old"; if (ds === today) cls += " today";
+          list.forEach(function (x) {
+            if (x.approx) return;
+            if (x.e) { if (ds >= x.d && ds <= x.e && (x.k === "school" || x.k === "recruit") && cls.indexOf(" r-") < 0) cls += " r-" + x.k; }
+            else if (x.d === ds && !seen[x.k]) { seen[x.k] = 1; pips += '<i class="' + x.k + '"></i>'; }
+          });
+          cells += '<span class="' + cls + '">' + n + (pips ? '<span class="pips">' + pips + "</span>" : "") + "</span>";
+        }
+        var items = list.map(function (x) {
+          var a = fromIso(x.d), z = x.e ? fromIso(x.e) : null, when;
+          if (x.approx) when = x.approx;
+          else if (z) when = (x.d < mStart ? MONTHS[a.getMonth()] + " " : "") + a.getDate() + " to " + (x.e > mEnd ? MONTHS[z.getMonth()] + " " : "") + z.getDate();
+          else when = DAYS[a.getDay()].slice(0, 3) + " " + a.getDate();
+          var old = (x.e || x.d) < today, cls = old ? "old" : "";
+          if (!old && !nextMarked) { cls = "next"; nextMarked = true; }
+          return '<li class="' + cls + '"><span class="when">' + esc(when) + '</span><span class="what">' + esc(x.t) + '</span><span class="kind"><i class="dot ' + x.k + '"></i>' + KIND[x.k] + "</span></li>";
+        }).join("") || '<li><span class="none">Nothing dated yet.</span></li>';
+        return '<section class="month' + (mEnd < today ? " past" : "") + '" id="m-' + key + '"><div><h2>' + FULL[mo] + " " + y + '</h2><div class="grid" aria-hidden="true">' + cells + '</div></div><ul class="evs">' + items + "</ul></section>";
+      }).join("");
+    }
+    draw();
+    $$(".btn.kind").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); show[b.dataset.k] = on; draw();
+      });
+    });
+    var cur = document.getElementById("m-" + today.slice(0, 7));
+    if (cur && !location.hash && cur.previousElementSibling) cur.scrollIntoView();
+  }
+
   // ---------------------------------------------------------------- start
   if (page === "today") renderToday();
+  if (page === "calendar") renderCalendar();
   if (page === "plan") renderPlan();
   if (page === "log") renderLog();
   if (page === "know") renderKnow();

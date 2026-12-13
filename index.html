@@ -14,7 +14,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="brand" href="index.html">Recruiting tracker</a>
-  <nav aria-label="Pages"><a href="index.html" aria-current="page">Today</a><a href="plan.html">Plan</a><a href="know.html">Know cold</a><a href="log.html">Log</a></nav>
+  <nav aria-label="Pages"><a href="index.html" aria-current="page">Today</a><a href="calendar.html">Calendar</a><a href="plan.html">Plan</a><a href="know.html">Know cold</a><a href="log.html">Log</a></nav>
   <span class="stamp">Updated 13 Dec 2026</span>
 </header>
 <main id="main">
@@ -23,6 +23,7 @@
   <div class="col">
     <section aria-labelledby="h-daily">
       <div class="head"><h1 id="h-daily">Today</h1><p class="sub" id="today-date"></p></div>
+      <p class="notice" id="notice" hidden></p>
       <ul class="checks" id="daily"></ul>
       <p class="meter" id="daily-meter" aria-live="polite"></p>
     </section>
@@ -37,7 +38,7 @@
   </div>
   <aside class="col side">
     <section aria-labelledby="h-dates">
-      <h2 id="h-dates">Coming up</h2>
+      <div class="head"><h2 id="h-dates">Coming up</h2><p class="sub"><a href="calendar.html">Calendar</a></p></div>
       <ol class="dates" id="dates"></ol>
     </section>
     <section aria-labelledby="h-stand">

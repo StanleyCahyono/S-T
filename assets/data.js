@@ -49,40 +49,171 @@ window.TRACKER = {
    "min": "15 min"
   }
  ],
- "dates": [
+ "notice": "Finals week until 17 Dec: keep this to the market note and one Zetamac run, about 20 minutes.",
+ "phaseSpans": [
+  {
+   "n": "Phase 1",
+   "name": "Foundations",
+   "d": "2026-12-08",
+   "e": "2027-01-31"
+  },
+  {
+   "n": "Phase 2",
+   "name": "Macro and rates",
+   "d": "2027-02-01",
+   "e": "2027-04-30"
+  },
+  {
+   "n": "Phase 3",
+   "name": "Products and risk",
+   "d": "2027-04-01",
+   "e": "2027-05-31"
+  },
+  {
+   "n": "Phase 4",
+   "name": "Apply it",
+   "d": "2027-06-01",
+   "e": "2027-08-31"
+  }
+ ],
+ "calendar": [
+  {
+   "d": "2026-12-11",
+   "e": "2026-12-19",
+   "t": "Fall final exams",
+   "k": "school"
+  },
+  {
+   "d": "2026-12-13",
+   "t": "MATH 1110 final",
+   "k": "school"
+  },
+  {
+   "d": "2026-12-17",
+   "t": "ECON 1120 final",
+   "k": "school"
+  },
+  {
+   "d": "2027-01-04",
+   "e": "2027-01-22",
+   "t": "ECON 1110 winter session",
+   "k": "school"
+  },
+  {
+   "d": "2027-01-05",
+   "t": "Nomura Summit: Divisional Deep Dive",
+   "k": "recruit"
+  },
+  {
+   "d": "2027-01-06",
+   "t": "Nomura Summit: Culture and Day in the Life",
+   "k": "recruit"
+  },
+  {
+   "d": "2027-01-13",
+   "t": "ECON 1110 midterm",
+   "k": "school"
+  },
+  {
+   "d": "2027-01-22",
+   "t": "ECON 1110 final",
+   "k": "school"
+  },
+  {
+   "d": "2027-01-25",
+   "t": "Spring classes begin",
+   "k": "school"
+  },
   {
    "d": "2027-01-31",
-   "t": "Decide the summer 2027 role"
+   "t": "Decide the summer 2027 role",
+   "k": "plan"
   },
   {
    "d": "2027-02-01",
    "t": "Monthly coffee chats begin",
-   "approx": "February 2027"
+   "k": "recruit",
+   "approx": "February"
+  },
+  {
+   "d": "2027-02-08",
+   "t": "Last day to add spring classes",
+   "k": "school"
+  },
+  {
+   "d": "2027-02-13",
+   "e": "2027-02-16",
+   "t": "February break",
+   "k": "school"
   },
   {
    "d": "2027-02-15",
    "t": "Goldman Sachs Possibilities Series expected to open",
-   "approx": "February 2027"
+   "k": "recruit",
+   "approx": "February"
   },
   {
    "d": "2027-03-25",
    "t": "Citi Freshman Discovery expected to open",
-   "approx": "Late March 2027"
+   "k": "recruit",
+   "approx": "Late March"
+  },
+  {
+   "d": "2027-03-27",
+   "e": "2027-04-04",
+   "t": "Spring break",
+   "k": "school"
   },
   {
    "d": "2027-04-30",
    "t": "Choose a home asset class",
-   "approx": "End of April 2027"
+   "k": "plan"
+  },
+  {
+   "d": "2027-05-11",
+   "t": "Last day of spring classes",
+   "k": "school"
+  },
+  {
+   "d": "2027-05-12",
+   "e": "2027-05-14",
+   "t": "Study period",
+   "k": "school"
+  },
+  {
+   "d": "2027-05-15",
+   "e": "2027-05-22",
+   "t": "Spring final exams",
+   "k": "school"
+  },
+  {
+   "d": "2027-05-20",
+   "t": "Citi Freshman Discovery, three days, virtual",
+   "k": "recruit",
+   "approx": "May"
+  },
+  {
+   "d": "2027-06-01",
+   "e": "2027-07-09",
+   "t": "Practice coffee chats with middle-market banks",
+   "k": "recruit"
+  },
+  {
+   "d": "2027-07-10",
+   "e": "2027-08-31",
+   "t": "Coffee chats with target banks",
+   "k": "recruit"
+  },
+  {
+   "d": "2027-08-15",
+   "t": "Bridgewater conversations",
+   "k": "recruit",
+   "approx": "August"
   },
   {
    "d": "2027-08-31",
    "t": "Preparation complete, including the Indonesia research piece",
-   "approx": "August 2027"
-  },
-  {
-   "d": "2027-11-15",
-   "t": "Summer 2029 applications expected to open",
-   "approx": "November 2027"
+   "k": "plan"
   }
  ],
  "aims": {
