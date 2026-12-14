@@ -636,6 +636,11 @@ a.btn{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}
 .pside{display:grid;gap:16px}
 .pfact h3{margin:0 0 .4rem;font-size:.875rem;color:var(--muted)}
 .pfact p{margin:0;max-width:62ch}
+.pl{list-style:none;margin:0;padding:0;max-width:none}
+.pl li{position:relative;margin:.4rem 0 0;padding-left:1rem;line-height:1.45}
+.pl li:first-child{margin-top:0}
+.pl li::before{content:"";position:absolute;left:.1rem;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--mark)}
+.pmiss{margin:0;padding:0 .3rem;font-size:.8125rem;color:var(--muted)}
 .profile .none{color:var(--muted);margin:0}
 .tl{list-style:none;margin:0;padding:0;max-width:none}
 .tl li{position:relative;display:grid;grid-template-columns:8.6rem minmax(0,1fr);gap:0 1.9rem;margin:0;padding:0 0 1.5rem}
