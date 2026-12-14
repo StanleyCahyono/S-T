@@ -666,3 +666,6 @@ a.btn{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}
   .tl li::before{left:5px}
   .tl li::after{left:0}
 }
+
+/* seven pages in the phone tab bar: tighten the labels on narrow screens */
+@media (max-width:430px){.rail nav{gap:0}.rail nav a{font-size:.625rem;letter-spacing:-.01em}}
