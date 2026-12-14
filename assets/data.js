@@ -784,5 +784,84 @@ window.TRACKER = {
     "opens": "Apply from September 2028"
    }
   ]
- }
+ },
+ "skills": [
+  {
+   "n": "1",
+   "name": "Market structure",
+   "a": "k-1-market-structure-and-the-trading-floor",
+   "lo": 3,
+   "hi": 3
+  },
+  {
+   "n": "3",
+   "name": "Macro and central banks",
+   "a": "k-3-macro-data-and-central-banks",
+   "lo": 2,
+   "hi": 3
+  },
+  {
+   "n": "4",
+   "name": "Rates and fixed income",
+   "a": "k-4-rates-and-fixed-income",
+   "lo": 3,
+   "hi": 4,
+   "part": true
+  },
+  {
+   "n": "5",
+   "name": "FX",
+   "a": "k-5-fx"
+  },
+  {
+   "n": "6",
+   "name": "Credit",
+   "a": "k-6-credit"
+  },
+  {
+   "n": "7",
+   "name": "Options and derivatives",
+   "a": "k-7-options-and-derivatives",
+   "lo": 2,
+   "hi": 3
+  },
+  {
+   "n": "8",
+   "name": "Structured products",
+   "a": "k-8-structuring-and-securitized-products"
+  },
+  {
+   "n": "9",
+   "name": "Market making",
+   "a": "k-9-market-making"
+  },
+  {
+   "n": "10",
+   "name": "Risk management",
+   "a": "k-10-risk-management",
+   "lo": 3,
+   "hi": 3,
+   "part": true
+  },
+  {
+   "n": "11",
+   "name": "Probability and decisions",
+   "a": "k-11-probability-and-decision-making"
+  },
+  {
+   "n": "12–13",
+   "name": "Trade ideas and clients",
+   "a": "k-12-and-13-trade-ideas-and-client-communication"
+  },
+  {
+   "n": "14–16",
+   "name": "Cause and effect, views, debate",
+   "a": "k-14-to-16-economic-cause-and-effect-written-views-and-debate"
+  },
+  {
+   "n": "17",
+   "name": "Python and data",
+   "a": "k-17-python-and-data"
+  }
+ ]
 };
