@@ -575,6 +575,24 @@ window.TRACKER = {
    "score": 66,
    "note": "Third attempt; first day with every run at 65 or above",
    "run": 3
+  },
+  {
+   "day": "14 Dec",
+   "score": 67,
+   "note": "First attempt",
+   "run": 1
+  },
+  {
+   "day": "14 Dec",
+   "score": 68,
+   "note": "Second attempt",
+   "run": 2
+  },
+  {
+   "day": "14 Dec",
+   "score": 70,
+   "note": "Third attempt; rose on every run, and the first day with every run at 67 or above",
+   "run": 3
   }
  ],
  "eighty": [
