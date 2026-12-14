@@ -548,6 +548,47 @@
     $("#note-list").innerHTML = D.notes.map(function (n) {
       return '<details class="note"><summary><span class="nd">' + esc(n.date) + "</span><span>" + esc(n.title) + '</span></summary><div class="nb">' + n.html + "</div></details>";
     }).join("");
+    renderNetwork();
+  }
+
+  // people met and the follow-ups owed to each; names stay out of the published data
+  function renderNetwork() {
+    var N = D.networking, ul = $("#nw-people"); if (!N || !ul) return;
+    var people = N.people || [], wins = N.windows || [];
+    function stepDone(p, s) { var o = load("nw", {}), k = p.id + ":" + s.id; return k in o ? o[k] : !!s.d; }
+    function dueHtml(s, done) {
+      if (done || !s.due) return "";
+      var k = dayIso(s.due), late = k && k < today;
+      return '<span class="min' + (late ? " late" : "") + '">' + (k ? (late ? "Was due " : "By ") : "") + esc(s.due) + "</span>";
+    }
+    function sub() {
+      var open = 0; people.forEach(function (p) { (p.steps || []).forEach(function (s) { if (!stepDone(p, s)) open++; }); });
+      $("#nw-sub").textContent = people.length + (people.length === 1 ? " person" : " people") + " · " + (open ? open + (open === 1 ? " follow-up open" : " follow-ups open") : "no follow-ups open");
+    }
+    ul.innerHTML = people.length ? "" : '<li class="empty">Nobody logged yet. People you meet are added from the roadmap\'s networking table.</li>';
+    people.forEach(function (p) {
+      var li = document.createElement("li");
+      li.innerHTML = '<div class="who"><b>' + esc(p.firm) + (p.role ? ' <span class="tag">' + esc(p.role) + "</span>" : "") + "</b><span>Met " + esc(p.met) + (p.where ? " · " + esc(p.where) : "") + '</span></div><ul class="checks plain" aria-label="Follow-ups"></ul>';
+      var cl = $(".checks", li);
+      (p.steps || []).forEach(function (s) {
+        var done = stepDone(p, s);
+        var row = checkRow(esc(s.t), done, function (v) {
+          var o = load("nw", {}); o[p.id + ":" + s.id] = v; save("nw", o);
+          var m = $(".min", row); if (m) m.remove(); if (!v) row.insertAdjacentHTML("beforeend", dueHtml(s, false));
+          sub();
+        }, dueHtml(s, done));
+        cl.appendChild(row);
+      });
+      ul.appendChild(li);
+    });
+    sub();
+    var held = 0, plan = 0; wins.forEach(function (w) { held += w.held || 0; plan += w.n || 0; });
+    $("#nw-held").textContent = held + " of " + plan + " held";
+    $("#nw-windows").innerHTML = wins.map(function (w) {
+      var h = w.held || 0;
+      return '<li><span class="when">' + esc(w.when) + '</span><span class="whom">' + esc(w.who) + "</span>" + pctBar(h, w.n, "aqua", h + " of " + w.n + " coffee chats held, " + w.when) + '<span class="v">' + h + " of " + w.n + "</span></li>";
+    }).join("");
+    $("#nw-rule").textContent = (N.rule ? N.rule + " " : "") + "Names and chat notes stay in the roadmap.";
   }
 
   // =============================================================== Know cold

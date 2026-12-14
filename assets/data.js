@@ -983,5 +983,80 @@ window.TRACKER = {
   "level": 1,
   "sessions": [],
   "weaknesses": []
+ },
+ "networking": {
+  "rule": "Thank-you within 24 hours, then a check-in every two to three months.",
+  "people": [
+   {
+    "id": "p1",
+    "met": "9 Dec 2026",
+    "firm": "Bank of America",
+    "role": "",
+    "where": "BofA exclusive session",
+    "steps": [
+     {
+      "id": "ty",
+      "t": "Thank-you email",
+      "due": "10 Dec 2026",
+      "d": true
+     },
+     {
+      "id": "cc",
+      "t": "Coffee chat request",
+      "due": "Late Jan 2027"
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "met": "9 Dec 2026",
+    "firm": "Bank of America",
+    "role": "Analyst",
+    "where": "BofA exclusive session",
+    "steps": [
+     {
+      "id": "ty",
+      "t": "Thank-you email",
+      "due": "10 Dec 2026",
+      "d": true
+     },
+     {
+      "id": "cc",
+      "t": "Coffee chat request",
+      "due": "Late Jan 2027"
+     }
+    ]
+   }
+  ],
+  "windows": [
+   {
+    "id": "w1",
+    "when": "Feb to May 2027",
+    "who": "Bank of America follow-ups and Cornell upperclassmen who interned on a desk",
+    "n": 4,
+    "held": 0
+   },
+   {
+    "id": "w2",
+    "when": "Jun to early Jul 2027",
+    "who": "Middle-market banks, as practice",
+    "n": 4,
+    "held": 0
+   },
+   {
+    "id": "w3",
+    "when": "Jul to Aug 2027",
+    "who": "Target banks",
+    "n": 4,
+    "held": 0
+   },
+   {
+    "id": "w4",
+    "when": "Aug 2027",
+    "who": "Bridgewater alumni and former interns",
+    "n": 2,
+    "held": 0
+   }
+  ]
  }
 };

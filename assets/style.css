@@ -553,3 +553,29 @@ p.big{margin:0 0 .55rem;max-width:none}
 .legend i.l2{border-top:1.5px solid var(--ink)}
 .legend i.l3{border-top:1.5px dashed var(--muted)}
 @media (max-width:420px){.rail nav a{font-size:.625rem}}
+
+/* ---------- networking: people met with their follow-ups, and coffee chats held per window */
+.people,.wins{list-style:none;margin:0;padding:0;max-width:none}
+.people>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:.3rem 1.6rem;align-items:center;margin:0;padding:.85rem 0;border-top:1px solid var(--rule)}
+.people>li:first-child{border-top:0;padding-top:.1rem}
+.people>li.empty{display:block;color:var(--muted)}
+.people .who{min-width:0}
+.people .who b{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;font-weight:700;line-height:1.3}
+.people .who>span{display:block;margin-top:.15rem;font-size:.8125rem;color:var(--muted)}
+.people .checks li,.people .checks li:first-child,.people .checks li:last-child{align-items:center;padding:.32rem 0;border-top:0}
+.people .checks label{align-items:center}
+.people .checks .t{font-weight:600}
+.people .checks input[type=checkbox]{margin:0}
+.checks .min.late{color:var(--orangei);font-weight:700}
+.people>li:last-child{padding-bottom:.2rem}
+.head.mid{margin:1rem 0 .5rem;padding-top:1.1rem;border-top:1px solid var(--rule)}
+.wins li{display:grid;grid-template-columns:10.5rem minmax(0,1fr) 110px 3.4rem;align-items:center;gap:.25rem .9rem;margin:0;padding:.45rem 0}
+.wins .when{font-weight:700;font-size:.875rem}
+.wins .whom{font-size:.875rem;color:var(--muted);min-width:0}
+.wins .v{text-align:right;font-weight:700;font-size:.8125rem;white-space:nowrap}
+@media (max-width:760px){
+  .people>li{grid-template-columns:minmax(0,1fr)}
+  .wins li{grid-template-columns:minmax(0,1fr) 3.4rem;padding:.6rem 0}
+  .wins .when{grid-column:1;grid-row:1}.wins .v{grid-column:2;grid-row:1}
+  .wins .whom{grid-column:1/-1;grid-row:2}.wins .bar{grid-column:1/-1;grid-row:3;margin-top:.2rem}
+}
