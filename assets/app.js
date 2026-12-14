@@ -588,7 +588,7 @@
       var h = w.held || 0;
       return '<li><span class="when">' + esc(w.when) + '</span><span class="whom">' + esc(w.who) + "</span>" + pctBar(h, w.n, "aqua", h + " of " + w.n + " coffee chats held, " + w.when) + '<span class="v">' + h + " of " + w.n + "</span></li>";
     }).join("");
-    $("#nw-rule").textContent = (N.rule ? N.rule + " " : "") + "Names and chat notes stay in the roadmap.";
+    $("#nw-rule").textContent = N.rule || "";
   }
 
   // =============================================================== Know cold
@@ -717,7 +717,7 @@
   }
   function reasonSummary(st) {
     var lv = st.level, h = '<p class="big">' + st.n + "<small>of " + st.target + " sessions</small></p>" + pctBar(st.n, st.target, "", st.n + " of " + st.target + " sessions");
-    h += '<dl class="facts"><div><dt>Level</dt><dd>' + lv + " of 4</dd></div><div><dt>Average, last five</dt><dd>" + (st.avg5 == null ? "No sessions yet" : one(st.avg5) + " of 10") + "</dd></div><div><dt>Mark to reach</dt><dd>7 at Level 4</dd></div></dl>";
+    h += '<dl class="pfacts"><div><dt>Level</dt><dd>' + lv + " of 4</dd></div><div><dt>Average, last five</dt><dd>" + (st.avg5 == null ? "No sessions yet" : one(st.avg5) + " of 10") + "</dd></div><div><dt>Mark to reach</dt><dd>7 at Level 4</dd></div></dl>";
     return h;
   }
   function trendChart(el, st) {
@@ -854,6 +854,182 @@
     if (cur && !location.hash && cur.previousElementSibling) cur.scrollIntoView();
   }
 
+  // =============================================================== Dossier
+  // Profiles are sealed to a public key before they reach this site. The matching private key is kept in the
+  // repository only in wrapped form, locked by a passphrase that is typed on the device and never sent anywhere.
+  var RAWBASE = "https://raw.githubusercontent.com/" + GH.owner + "/" + GH.repo + "/" + GH.branch + "/";
+  var SUB = window.crypto && window.crypto.subtle, CURVE = { name: "ECDH", namedCurve: "P-256" }, KDF_ITER = 600000;
+  var V = { rec: null, sha: null, key: null, kept: false, timer: null };
+  function b64(buf) { var s = "", u = new Uint8Array(buf); for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+  function unb64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+  function utf8(s) { return new TextEncoder().encode(s); }
+  function vaultPull() {
+    return fetch(API + "/contents/vault.json?ref=" + GH.branch + "&t=" + Date.now(), { headers: heads(), cache: "no-store" }).then(function (r) {
+      if (r.status === 404) return null;
+      if (!r.ok) throw new Error("api");
+      return r.json().then(function (j) { V.sha = j.sha; return JSON.parse(dec(j.content)); });
+    }).catch(function () {
+      return fetch(RAWBASE + "vault.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (r.status === 404) return null; if (!r.ok) throw new Error("raw"); return r.json(); });
+    });
+  }
+  function vaultPut(rec, retried) {
+    return ensureBranch().then(function () {
+      var body = { message: "Vault key", content: enc(JSON.stringify(rec)), branch: GH.branch };
+      if (V.sha) body.sha = V.sha;
+      return fetch(API + "/contents/vault.json", { method: "PUT", headers: heads(true), body: JSON.stringify(body) });
+    }).then(function (r) {
+      if ((r.status === 409 || r.status === 422) && !retried) {
+        // an older record is in the way and its version was not known: look it up, then replace it
+        return fetch(API + "/contents/vault.json?ref=" + GH.branch + "&t=" + Date.now(), { headers: heads(), cache: "no-store" }).then(function (g) { return g.json(); })
+          .then(function (j) { V.sha = j.sha; return vaultPut(rec, true); });
+      }
+      if (!r.ok) throw new Error("save " + r.status);
+      return r.json().then(function (j) { V.sha = j.content.sha; });
+    });
+  }
+  function passKey(pass, salt, iter) {
+    iter = Math.max(100000, Math.min(5000000, +iter || KDF_ITER));
+    return SUB.importKey("raw", utf8(pass.normalize("NFKC")), "PBKDF2", false, ["deriveKey"]).then(function (k) {
+      return SUB.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: salt, iterations: iter }, k, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    });
+  }
+  function vaultCreate(pass) {
+    var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), pair, pub, id;
+    return SUB.generateKey(CURVE, true, ["deriveBits"]).then(function (p) { pair = p; return SUB.exportKey("raw", p.publicKey); })
+      .then(function (raw) { pub = raw; return SUB.digest("SHA-256", raw); })
+      .then(function (h) { id = b64(h).slice(0, 16); return Promise.all([passKey(pass, salt, KDF_ITER), SUB.exportKey("pkcs8", pair.privateKey)]); })
+      .then(function (r) { return SUB.encrypt({ name: "AES-GCM", iv: iv, additionalData: utf8(id) }, r[0], r[1]); })
+      .then(function (ct) { return { v: 1, id: id, made: today, kdf: { name: "PBKDF2", hash: "SHA-256", iter: KDF_ITER, salt: b64(salt) }, pub: b64(pub), wrapped: { iv: b64(iv), ct: b64(ct) } }; });
+  }
+  function vaultOpen(rec, pass) {
+    return passKey(pass, unb64(rec.kdf.salt), rec.kdf.iter).then(function (k) {
+      return SUB.decrypt({ name: "AES-GCM", iv: unb64(rec.wrapped.iv), additionalData: utf8(rec.id) }, k, unb64(rec.wrapped.ct));
+    }).then(function (pk) { return SUB.importKey("pkcs8", pk, CURVE, false, ["deriveBits"]); });
+  }
+  function unseal(box, priv) {
+    return SUB.importKey("raw", unb64(box.epk), CURVE, false, []).then(function (epk) { return SUB.deriveBits({ name: "ECDH", public: epk }, priv, 256); })
+      .then(function (bits) { return SUB.importKey("raw", bits, "HKDF", false, ["deriveKey"]); })
+      .then(function (hk) { return SUB.deriveKey({ name: "HKDF", hash: "SHA-256", salt: unb64(box.salt), info: utf8("s-t dossier v1") }, hk, { name: "AES-GCM", length: 256 }, false, ["decrypt"]); })
+      .then(function (k) { return SUB.decrypt({ name: "AES-GCM", iv: unb64(box.iv), additionalData: utf8(box.for + "|" + box.rev) }, k, unb64(box.ct)); })
+      .then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); });
+  }
+  // an unlocked key can be kept on the device; it is stored as a handle the browser will use but never hand back
+  function keyStore(op, id, key) {
+    return new Promise(function (done) {
+      try {
+        var rq = indexedDB.open("st-vault", 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore("k"); };
+        rq.onerror = function () { done(null); };
+        rq.onsuccess = function () {
+          var db = rq.result, tx = db.transaction("k", op === "get" ? "readonly" : "readwrite"), st = tx.objectStore("k");
+          var r = op === "get" ? st.get(id) : op === "put" ? st.put(key, id) : st.clear();
+          tx.oncomplete = function () { db.close(); done(op === "get" ? r.result || null : true); };
+          tx.onerror = tx.onabort = function () { db.close(); done(null); };
+        };
+      } catch (e) { done(null); }
+    });
+  }
+  function makePass() {
+    var abc = "abcdefghjkmnpqrstuvwxyz23456789", out = [], buf = new Uint8Array(1);
+    while (out.length < 20) { crypto.getRandomValues(buf); if (buf[0] < 248) out.push(abc[buf[0] % 31]); }
+    return [0, 5, 10, 15].map(function (i) { return out.slice(i, i + 5).join(""); }).join("-");
+  }
+  function renderDossier() {
+    var root = $("#dossier"); if (!root) return;
+    function card(html, tag) { tag = tag || "div"; root.innerHTML = "<" + tag + ' class="card vault">' + html + "</" + tag + ">"; return root.firstChild; }
+    function say(el, text, cls) { var m = $(".msg", el); m.className = "msg" + (cls ? " " + cls : ""); m.textContent = text; }
+    function arm() { clearTimeout(V.timer); if (V.key && !V.kept) V.timer = setTimeout(lock, 10 * 60 * 1000); }
+    function lock() { V.key = null; V.kept = false; clearTimeout(V.timer); keyStore("clear").then(locked); }
+    function lockBtn() { var b = $("#v-lock"); if (b) b.addEventListener("click", lock); }
+    ["pointerdown", "keydown"].forEach(function (ev) { document.addEventListener(ev, arm, { passive: true }); });
+
+    function setup(reset) {
+      var f = card("<h2>" + (reset ? "Set a new passphrase" : "Set a passphrase") + "</h2>" +
+        "<p>Profiles are stored encrypted, and only this passphrase opens them. It is never sent anywhere, so nobody can reset it. If you lose it, set a new one here and the profiles are sealed again from the roadmap.</p>" +
+        (canWrite() ? "" : '<p class="warn">This device is not connected to GitHub, so it cannot save the vault by itself. <button type="button" class="link" id="v-conn">Connect it first</button>, or carry on and send Claude the code you get at the end.</p>') +
+        '<label for="v-p1">Passphrase</label><div class="field"><input type="password" id="v-p1" autocomplete="new-password" autocapitalize="off" spellcheck="false" required><button type="button" class="btn" id="v-show" aria-pressed="false">Show</button></div>' +
+        '<label for="v-p2">Type it again</label><div class="field"><input type="password" id="v-p2" autocomplete="new-password" autocapitalize="off" spellcheck="false" required></div>' +
+        '<p class="fine">At least 14 characters. <button type="button" class="link" id="v-gen">Generate one</button> and keep it in your password manager.</p>' +
+        '<p class="msg" role="status"></p><div class="row">' + (reset ? '<button type="button" class="btn" id="v-back">Back</button>' : "") + '<button class="btn pri" type="submit">Create vault</button></div>', "form");
+      var p1 = $("#v-p1"), p2 = $("#v-p2"), show = $("#v-show"), go = $("button[type=submit]", f);
+      function reveal(on) { p1.type = p2.type = on ? "text" : "password"; show.setAttribute("aria-pressed", on ? "true" : "false"); show.textContent = on ? "Hide" : "Show"; }
+      show.addEventListener("click", function () { reveal(p1.type === "password"); });
+      $("#v-gen").addEventListener("click", function () { p1.value = p2.value = makePass(); reveal(true); say(f, "Save this passphrase before you create the vault."); });
+      if ($("#v-conn")) $("#v-conn").addEventListener("click", openSync);
+      if ($("#v-back")) $("#v-back").addEventListener("click", locked);
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var pass = p1.value;
+        if (pass.length < 14) return say(f, "Use at least 14 characters.", "bad");
+        if (pass !== p2.value) return say(f, "The two entries do not match.", "bad");
+        go.disabled = true; say(f, "Creating the vault");
+        vaultCreate(pass).then(function (rec) {
+          if (!canWrite()) return code(rec);
+          return vaultPut(rec).then(function () { V.rec = rec; return vaultOpen(rec, pass); }).then(function (k) { V.key = k; V.kept = false; arm(); people(true); });
+        }).catch(function () { go.disabled = false; say(f, "The vault was not saved. Check the connection and that this device can save ticks, then try again.", "bad"); });
+      });
+    }
+    function code(rec) {
+      var el = card('<h2>Send this code to Claude</h2><p>Paste it in chat and Claude saves it to the site. It holds no passphrase, and the key inside it stays locked by yours, so it is safe to share.</p><label class="vh" for="v-code">Vault code</label><textarea id="v-code" readonly rows="7"></textarea><p class="msg" role="status"></p><div class="row"><button type="button" class="btn pri" id="v-copy">Copy the code</button></div>');
+      var ta = $("#v-code"); ta.value = JSON.stringify(rec);
+      $("#v-copy").addEventListener("click", function () {
+        var done = function () { say(el, "Copied.", "good"); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); say(el, "Select the code and copy it."); });
+        else { ta.select(); try { document.execCommand("copy"); done(); } catch (e) { say(el, "Select the code and copy it."); } }
+      });
+    }
+    function locked() {
+      var f = card('<h2>Unlock the dossier</h2><label for="v-p">Passphrase</label><div class="field"><input type="password" id="v-p" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><button class="btn pri" type="submit">Unlock</button></div>' +
+        '<label class="checks keep" for="v-keep"><input type="checkbox" id="v-keep"><span>Keep unlocked on this device</span></label><p class="msg" role="status"></p>' +
+        '<p class="fine"><button type="button" class="link" id="v-forgot">Forgot the passphrase</button></p>', "form");
+      var p = $("#v-p"), go = $("button[type=submit]", f);
+      $("#v-forgot").addEventListener("click", function () { setup(true); });
+      f.addEventListener("submit", function (e) {
+        e.preventDefault(); go.disabled = true; say(f, "Unlocking");
+        var keep = $("#v-keep").checked;
+        vaultOpen(V.rec, p.value).then(function (k) {
+          V.key = k; V.kept = keep; arm();
+          return (keep ? keyStore("put", V.rec.id, k) : Promise.resolve()).then(function () { people(); });
+        }, function () { go.disabled = false; say(f, "That passphrase does not open the vault.", "bad"); p.select(); });
+      });
+    }
+    function people(fresh) {
+      card('<p class="sub">Opening the profiles</p>');
+      fetch("assets/dossier.enc.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (r.status === 404) return null; if (!r.ok) throw new Error("load"); return r.json(); })
+        .then(function (box) {
+          if (!box || box.for !== V.rec.id) {
+            card("<h2>" + (fresh ? "Vault created" : "No profiles here yet") + '</h2><p>Profiles are sealed for this vault at the next site update, which runs every morning, or sooner if you tell Claude the vault is ready.</p><div class="row"><button type="button" class="btn" id="v-lock">Lock</button></div>');
+            return lockBtn();
+          }
+          return unseal(box, V.key).then(draw);
+        }).catch(function () {
+          card('<h2>The profiles could not be opened</h2><p>The file did not load, or it was not sealed for this vault. Reload to try again.</p><div class="row"><button type="button" class="btn" id="v-lock">Lock</button></div>'); lockBtn();
+        });
+    }
+    function person(p) {
+      var ini = String(p.name || "?").split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0); }).slice(0, 2).join("").toUpperCase();
+      var link = /^https:\/\//.test(p.profile || "") ? '<a class="btn" href="' + esc(p.profile) + '" target="_blank" rel="noopener noreferrer">Profile' + ARROW + "</a>" : "";
+      var facts = (p.fields || []).map(function (f) {
+        var none = !f[1] || /^(not found|not recorded|to add)\b/i.test(f[1]);
+        return "<div><dt>" + esc(f[0]) + "</dt><dd" + (none ? ' class="none"' : "") + ">" + esc(f[1] || "Not recorded") + "</dd></div>";
+      }).join("");
+      return '<article class="card person"><header><span class="mono" aria-hidden="true">' + esc(ini) + "</span><div><h2>" + esc(p.name || "") + '</h2><p class="sub">' + esc([p.firm, p.role].filter(Boolean).join(" · ")) + "</p></div>" + link + "</header>" +
+        (p.met ? '<p class="met">Met ' + esc(p.met) + (p.where ? " · " + esc(p.where) : "") + "</p>" : "") + '<dl class="pfacts">' + facts + "</dl></article>";
+    }
+    function draw(d) {
+      var ps = d.people || [];
+      root.innerHTML = '<div class="dos-bar"><p class="sub">' + ps.length + (ps.length === 1 ? " profile" : " profiles") + (d.updated ? " · updated " + esc(d.updated) : "") + (V.kept ? " · kept unlocked on this device" : "") + '</p><button type="button" class="btn" id="v-lock">Lock</button></div>' + ps.map(person).join("");
+      lockBtn();
+    }
+
+    if (!SUB || !window.TextEncoder) { card("<h2>This browser cannot open the dossier</h2><p>It needs a current browser and a secure connection.</p>"); return; }
+    card('<p class="sub">Checking the vault</p>');
+    vaultPull().then(function (rec) {
+      V.rec = rec; if (!rec) return setup(false);
+      return keyStore("get", rec.id).then(function (k) { if (k) { V.key = k; V.kept = true; people(); } else locked(); });
+    }).catch(function () { card("<h2>Could not reach the vault</h2><p>GitHub did not answer. Check the connection, then reload.</p>"); });
+  }
+
   // ---------------------------------------------------------------- start
   function start() {
     var main = $("#main"); if (main) main.removeAttribute("aria-busy");
@@ -865,6 +1041,7 @@
     if (page === "log") renderLog();
     if (page === "know") renderKnow();
     if (page === "reasoning") renderReasoning();
+    if (page === "dossier") renderDossier();
     dressTables(document);
     spy(); openHash();
   }
