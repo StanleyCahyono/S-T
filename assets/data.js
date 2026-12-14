@@ -716,7 +716,8 @@ window.TRACKER = {
    "t": "The Bank of Japan's policy rate is at or above 2%",
    "p": "60%",
    "resolves": "30 Sep 2027",
-   "outcome": "Open"
+   "outcome": "Open",
+   "updates": []
   }
  ],
  "programs": {

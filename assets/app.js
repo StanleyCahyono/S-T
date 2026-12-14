@@ -295,7 +295,7 @@
 
     var f = D.forecasts || [];
     $("#forecast-table").innerHTML = f.length
-      ? table(["Made", "Forecast", "Probability", "Resolves", "Outcome"], f.map(function (x) { return [esc(x.made), esc(x.t), esc(x.p), esc(x.resolves), esc(x.outcome || "")]; }))
+      ? table(["Made", "Forecast", "Probability", "Resolves", "Outcome", "Updates"], f.map(function (x) { return [esc(x.made), esc(x.t), esc(x.p), esc(x.resolves), esc(x.outcome || ""), (x.updates || []).map(esc).join("<br>") || "None yet"]; }))
       : '<p class="fine" style="padding:.8rem .9rem;margin:0">No forecasts yet. Each market note adds one, with a probability and a date.</p>';
     $("#note-list").innerHTML = D.notes.map(function (n) {
       return '<details class="note"><summary><span class="nd">' + esc(n.date) + "</span>" + esc(n.title) + '</summary><div class="nb">' + n.html + "</div></details>";
