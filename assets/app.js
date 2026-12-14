@@ -939,7 +939,7 @@
     function card(html, tag) { tag = tag || "div"; root.innerHTML = "<" + tag + ' class="card vault">' + html + "</" + tag + ">"; return root.firstChild; }
     function say(el, text, cls) { var m = $(".msg", el); m.className = "msg" + (cls ? " " + cls : ""); m.textContent = text; }
     function arm() { clearTimeout(V.timer); if (V.key && !V.kept) V.timer = setTimeout(lock, 10 * 60 * 1000); }
-    function lock() { V.key = null; V.kept = false; clearTimeout(V.timer); keyStore("clear").then(locked); }
+    function lock() { V.key = null; V.kept = false; DATA = null; PHOTOS = {}; clearTimeout(V.timer); keyStore("clear").then(locked); }
     function lockBtn() { var b = $("#v-lock"); if (b) b.addEventListener("click", lock); }
     ["pointerdown", "keydown"].forEach(function (ev) { document.addEventListener(ev, arm, { passive: true }); });
 
@@ -1012,22 +1012,53 @@
           card('<h2>The profiles could not be opened</h2><p>The file did not load, or it was not sealed for this vault. Reload to try again.</p><div class="row"><button type="button" class="btn" id="v-lock">Lock</button></div>'); lockBtn();
         });
     }
-    function person(p, photos) {
-      var src = photos[p.name], pic = src && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(src);
+    // one line per person in the list; the full profile opens as its own view at #/<id>
+    var DATA = null, PHOTOS = {};
+    var BACK = '<svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M7.5 2 3.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var NEXT = '<svg class="chev" aria-hidden="true" viewBox="0 0 12 12" width="14" height="14"><path d="M4.5 2 8.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function pid(p) { return "p" + hash(String(p.name || "") + "|" + String(p.met || "")); }
+    function face(p, cls, px) {
+      var src = PHOTOS[p.name], ok = src && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(src);
       var ini = String(p.name || "?").split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0); }).slice(0, 2).join("").toUpperCase();
-      var link = /^https:\/\//.test(p.profile || "") ? '<a class="btn" href="' + esc(p.profile) + '" target="_blank" rel="noopener noreferrer">Profile' + ARROW + "</a>" : "";
-      var facts = (p.fields || []).map(function (f) {
-        var none = !f[1] || /^(not found|not recorded|to add)\b/i.test(f[1]);
-        return "<div><dt>" + esc(f[0]) + "</dt><dd" + (none ? ' class="none"' : "") + ">" + esc(f[1] || "Not recorded") + "</dd></div>";
-      }).join("");
-      return '<article class="card person"><header>' + (pic ? '<img class="mono" src="' + src + '" alt="" width="56" height="56">' : '<span class="mono" aria-hidden="true">' + esc(ini) + "</span>") + "<div><h2>" + esc(p.name || "") + '</h2><p class="sub">' + esc([p.firm, p.role].filter(Boolean).join(" · ")) + "</p></div>" + link + "</header>" +
-        (p.met ? '<p class="met">Met ' + esc(p.met) + (p.where ? " · " + esc(p.where) : "") + "</p>" : "") + '<dl class="pfacts">' + facts + "</dl></article>";
+      return ok ? '<img class="face ' + cls + '" src="' + src + '" alt="" width="' + px + '" height="' + px + '">' : '<span class="face ' + cls + '" aria-hidden="true">' + esc(ini) + "</span>";
     }
-    function draw(d, photos) {
-      var ps = d.people || [];
-      root.innerHTML = '<div class="dos-bar"><p class="sub">' + ps.length + (ps.length === 1 ? " profile" : " profiles") + (d.updated ? " · updated " + esc(d.updated) : "") + (V.kept ? " · kept unlocked on this device" : "") + '</p><button type="button" class="btn" id="v-lock">Lock</button></div>' + ps.map(function (p) { return person(p, photos || {}); }).join("");
+    function metLine(p) { return p.met ? "Met " + esc(p.met) + (p.where ? " · " + esc(p.where) : "") : ""; }
+    function bar(left) { return '<div class="dos-bar">' + left + '<button type="button" class="btn" id="v-lock">Lock</button></div>'; }
+    function list() {
+      var ps = DATA.people || [];
+      root.innerHTML = bar('<p class="sub">' + ps.length + (ps.length === 1 ? " profile" : " profiles") + (DATA.updated ? " · updated " + esc(DATA.updated) : "") + (V.kept ? " · kept unlocked on this device" : "") + "</p>") +
+        (ps.length ? '<ul class="people-list">' + ps.map(function (p) {
+          return '<li><a class="card prow" href="#/' + pid(p) + '">' + face(p, "sm", 56) + '<span class="pwho"><b>' + esc(p.name || "") + "</b><span>" + esc([p.firm, p.role].filter(Boolean).join(" · ")) + '</span><span class="met">' + metLine(p) + "</span></span>" + NEXT + "</a></li>";
+        }).join("") + "</ul>" : '<div class="card vault"><p class="sub">No profiles yet.</p></div>');
       lockBtn();
     }
+    function detail(p) {
+      var link = /^https:\/\//.test(p.profile || "") ? '<a class="btn" href="' + esc(p.profile) + '" target="_blank" rel="noopener noreferrer">' + (/linkedin\.com/.test(p.profile) ? "LinkedIn" : "Profile") + ARROW + "</a>" : "";
+      var tl = (p.timeline || []).map(function (t) {
+        var edu = /^edu/i.test(t.kind || "");
+        return '<li class="' + (edu ? "edu" : "work") + '"><span class="when">' + esc(t.when || "") + '</span><div class="what"><b>' + esc(t.what || "") + "</b>" + (edu ? '<span class="tag">Education</span>' : "") +
+          (t.org ? '<span class="org">' + esc(t.org) + "</span>" : "") + (t.detail ? '<span class="det">' + esc(t.detail) + "</span>" : "") + "</div></li>";
+      }).join("");
+      var facts = (p.fields || []).filter(function (f) { return f[1]; }).map(function (f) {
+        var none = /^(not found|not recorded|not listed|to add)\b/i.test(f[1]);
+        return '<section class="card pfact"><h3>' + esc(f[0]) + "</h3><p" + (none ? ' class="none"' : "") + ">" + esc(f[1]) + "</p></section>";
+      }).join("");
+      root.innerHTML = bar('<a class="back" href="#/">' + BACK + "All profiles</a>") +
+        '<article class="profile"><header class="card phero">' + face(p, "lg", 136) + '<div class="pmain"><h2>' + esc(p.name || "") + "</h2>" +
+        (p.role ? '<p class="prole">' + esc(p.role) + "</p>" : "") + '<p class="pfirm">' + esc([p.firm, p.location].filter(Boolean).join(" · ")) + "</p>" +
+        (p.met ? '<p class="met">' + metLine(p) + "</p>" : "") + "</div>" + link + "</header>" +
+        '<div class="pgrid"><section class="card"><h3>Career and education</h3>' + (tl ? '<ol class="tl">' + tl + "</ol>" : '<p class="none">Nothing recorded yet.</p>') + "</section>" +
+        '<div class="pside">' + facts + "</div></div></article>";
+      lockBtn();
+    }
+    function route() {
+      if (!DATA || !V.key) return;
+      var m = /^#\/(p[a-z0-9]+)$/.exec(location.hash), p = m && (DATA.people || []).filter(function (x) { return pid(x) === m[1]; })[0];
+      if (p) detail(p); else list();
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", route);
+    function draw(d, photos) { DATA = d; PHOTOS = photos || {}; route(); }
 
     if (!SUB || !window.TextEncoder) { card("<h2>This browser cannot open the dossier</h2><p>It needs a current browser and a secure connection.</p>"); return; }
     card('<p class="sub">Checking the vault</p>');
