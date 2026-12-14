@@ -1085,6 +1085,38 @@
     }).catch(function () { card("<h2>Could not reach the vault</h2><p>GitHub did not answer. Check the connection, then reload.</p>"); });
   }
 
+  // ---------------------------------------------------------------- theme
+  // "auto" follows the device. Light or dark is remembered on this device only, and is applied before
+  // first paint by a small script in the page head.
+  var THEME_ICON = {
+    auto: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg>',
+    light: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+    dark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'
+  };
+  function themeGet() { try { var t = localStorage.getItem("st:theme"); return t === "light" || t === "dark" ? t : "auto"; } catch (e) { return "auto"; } }
+  function themeShow(t) {
+    var el = document.documentElement;
+    if (t === "auto") el.removeAttribute("data-theme"); else el.setAttribute("data-theme", t);
+    $$("[data-theme-set]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-theme-set") === t ? "true" : "false"); });
+    $$("[data-theme-cycle]").forEach(function (b) { b.innerHTML = THEME_ICON[t]; b.setAttribute("aria-label", "Theme: " + t + ". Tap to change."); b.title = "Theme: " + t; });
+    // the browser's own bars take the page colour
+    var metas = $$('meta[name="theme-color"]');
+    if (metas.length === 2) {
+      metas[0].content = t === "dark" ? "#0C111B" : "#F1F4F9";
+      metas[1].content = t === "light" ? "#F1F4F9" : "#0C111B";
+    }
+  }
+  function themeSet(t) {
+    try { if (t === "auto") localStorage.removeItem("st:theme"); else localStorage.setItem("st:theme", t); } catch (e) {}
+    themeShow(t);
+  }
+  function themeWire() {
+    $$("[data-theme-set]").forEach(function (b) { b.addEventListener("click", function () { themeSet(b.getAttribute("data-theme-set")); }); });
+    $$("[data-theme-cycle]").forEach(function (b) { b.addEventListener("click", function () { var order = ["auto", "light", "dark"]; themeSet(order[(order.indexOf(themeGet()) + 1) % 3]); }); });
+    themeShow(themeGet());
+  }
+  themeWire();
+
   // ---------------------------------------------------------------- start
   function start() {
     var main = $("#main"); if (main) main.removeAttribute("aria-busy");

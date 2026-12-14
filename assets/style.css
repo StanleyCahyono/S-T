@@ -17,7 +17,7 @@
   --r:16px;--rs:10px;--rail:236px;
   color-scheme:light dark;
 }
-@media (prefers-color-scheme:dark){:root{
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0C111B;--panel:#141B29;--ink:#EDF1F7;--muted:#A2AEC3;--rule:#253046;--soft:#1B2436;--mark:#5E6B84;
   --pri:#7FB0F8;--prit:#172A4C;--blue:#338CED;
   --aqua:#00A888;--aquat:#0D3A33;--aquai:#56D9BF;
@@ -30,6 +30,21 @@
   --h0:#202A3D;--h1:#1E4278;--h2:#2D6FC6;--h3:#7FB0F8;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 28px -16px rgba(0,0,0,.6);
 }}
+:root[data-theme="dark"]{
+  --bg:#0C111B;--panel:#141B29;--ink:#EDF1F7;--muted:#A2AEC3;--rule:#253046;--soft:#1B2436;--mark:#5E6B84;
+  --pri:#7FB0F8;--prit:#172A4C;--blue:#338CED;
+  --aqua:#00A888;--aquat:#0D3A33;--aquai:#56D9BF;
+  --orange:#E76624;--oranget:#40230F;--orangei:#F6A273;
+  --violet:#9887EF;--violett:#2A2456;--violeti:#B9ADF6;
+  --pink:#E24D8B;--pinkt:#451A2D;--pinki:#F291B7;
+  --amber:#D28E05;--ambert:#3B2C08;--amberi:#F0C257;
+  --ok:#4FD6A5;--okt:#10362B;--box:#77839A;
+  --hero1:#12204F;--hero2:#1E3F9E;--herosub:#B9C8F2;
+  --h0:#202A3D;--h1:#1E4278;--h2:#2D6FC6;--h3:#7FB0F8;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 28px -16px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px;scrollbar-color:var(--mark) transparent;scrollbar-width:thin}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 .9375rem/1.55 var(--font);-webkit-text-size-adjust:100%;caret-color:var(--pri);font-variant-numeric:tabular-nums}
@@ -501,7 +516,8 @@ dialog input[type=password]:focus{outline:3px solid var(--prit);border-color:var
 dialog .msg{min-height:1.4em;font-size:.875rem;font-weight:600;margin:0 0 .6rem}
 dialog .msg.bad{color:#C7281C}
 dialog .msg.good{color:var(--ok)}
-@media (prefers-color-scheme:dark){dialog .msg.bad{color:#FF8A80}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) dialog .msg.bad{color:#FF8A80}}
+:root[data-theme="dark"] dialog .msg.bad{color:#FF8A80}
 dialog .row{display:flex;justify-content:flex-end;gap:.5rem;flex-wrap:wrap}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -599,7 +615,8 @@ a.btn{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}
 .vault .msg{min-height:1.4em;font-size:.875rem;font-weight:600;margin:0 0 .6rem}
 .vault .msg.bad{color:#C7281C}
 .vault .msg.good{color:var(--ok)}
-@media (prefers-color-scheme:dark){.vault .msg.bad{color:#FF8A80}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vault .msg.bad{color:#FF8A80}}
+:root[data-theme="dark"] .vault .msg.bad{color:#FF8A80}
 .vault .row{display:flex;justify-content:flex-end;gap:.5rem;flex-wrap:wrap}
 .vault .fine{margin:0 0 .6rem}
 .vault .fine:last-child,.vault .row:last-child{margin-bottom:0}
@@ -669,3 +686,13 @@ a.btn{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}
 
 /* seven pages in the phone tab bar: tighten the labels on narrow screens */
 @media (max-width:430px){.rail nav{gap:0}.rail nav a{font-size:.625rem;letter-spacing:-.01em}}
+
+/* ---------- theme setting: follow the device, or hold light or dark on this device */
+.theme{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;border-radius:var(--rs);background:var(--soft)}
+.theme button{appearance:none;-webkit-appearance:none;border:0;background:none;min-height:32px;border-radius:8px;font:inherit;font-size:.8125rem;font-weight:600;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.theme button:hover{color:var(--ink)}
+.theme button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.top-tools{display:inline-flex;align-items:center;gap:.5rem}
+.theme-cycle{appearance:none;-webkit-appearance:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:var(--rs);border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+.theme-cycle:hover{border-color:var(--mark)}
+.theme-cycle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
