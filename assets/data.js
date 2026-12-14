@@ -23,6 +23,11 @@ window.TRACKER = {
  ],
  "weekly": [
   {
+   "id": "debate",
+   "t": "Three debates with Claude as interviewer",
+   "min": "20 to 30 min each"
+  },
+  {
    "id": "review",
    "t": "Technical review: one Know cold section",
    "min": "30 min",
@@ -261,6 +266,10 @@ window.TRACKER = {
     {
      "t": "Decide the summer 2027 role by 31 Jan 2027",
      "d": false
+    },
+    {
+     "t": "Hold the first debate session by 18 Dec 2026 and reach 12 sessions by 31 Jan 2027",
+     "d": false
     }
    ]
   },
@@ -297,6 +306,10 @@ window.TRACKER = {
     {
      "t": "Enter Bridgewater's Metaculus forecasting competition when it opens (Bridgewater track)",
      "d": false
+    },
+    {
+     "t": "Reach 36 debate sessions by 30 Apr 2027, with every domain covered at least twice",
+     "d": false
     }
    ]
   },
@@ -320,6 +333,10 @@ window.TRACKER = {
     },
     {
      "t": "Finish Big Debt Crises; explain one debt cycle with the cause-and-effect template (Bridgewater track)",
+     "d": false
+    },
+    {
+     "t": "Explain all eighteen toolkit frameworks from memory, each with your own example",
      "d": false
     }
    ]
@@ -377,6 +394,10 @@ window.TRACKER = {
     {
      "t": "One original research piece on Indonesia by August 2027, starting with when rupiah depreciation outweighs cheaper oil for Indonesian fuel distributors. It can double as one of the two written macro views",
      "d": false
+    },
+    {
+     "t": "Complete 60 debate sessions by 31 Aug 2027, the last twelve at Level 4 with no thinking time",
+     "d": false
     }
    ]
   },
@@ -412,6 +433,10 @@ window.TRACKER = {
     },
     {
      "t": "One-evening desk prep before every superday",
+     "d": false
+    },
+    {
+     "t": "Keep one debate a week through recruiting, and hold two live mock debates before any Bridgewater interview",
      "d": false
     }
    ]
