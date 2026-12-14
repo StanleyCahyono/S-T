@@ -1001,24 +1001,31 @@
             card("<h2>" + (fresh ? "Vault created" : "No profiles here yet") + '</h2><p>Profiles are sealed for this vault at the next site update, which runs every morning, or sooner if you tell Claude the vault is ready.</p><div class="row"><button type="button" class="btn" id="v-lock">Lock</button></div>');
             return lockBtn();
           }
-          return unseal(box, V.key).then(draw);
+          return unseal(box, V.key).then(function (d) {
+            // photos travel in their own sealed file, so the daily text update never has to handle them
+            return fetch("assets/dossier-photos.enc.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (pb) { return pb && pb.for === V.rec.id ? unseal(pb, V.key) : null; })
+              .then(function (ph) { return (ph && ph.photos) || {}; }, function () { return {}; })
+              .then(function (photos) { draw(d, photos); });
+          });
         }).catch(function () {
           card('<h2>The profiles could not be opened</h2><p>The file did not load, or it was not sealed for this vault. Reload to try again.</p><div class="row"><button type="button" class="btn" id="v-lock">Lock</button></div>'); lockBtn();
         });
     }
-    function person(p) {
+    function person(p, photos) {
+      var src = photos[p.name], pic = src && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(src);
       var ini = String(p.name || "?").split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0); }).slice(0, 2).join("").toUpperCase();
       var link = /^https:\/\//.test(p.profile || "") ? '<a class="btn" href="' + esc(p.profile) + '" target="_blank" rel="noopener noreferrer">Profile' + ARROW + "</a>" : "";
       var facts = (p.fields || []).map(function (f) {
         var none = !f[1] || /^(not found|not recorded|to add)\b/i.test(f[1]);
         return "<div><dt>" + esc(f[0]) + "</dt><dd" + (none ? ' class="none"' : "") + ">" + esc(f[1] || "Not recorded") + "</dd></div>";
       }).join("");
-      return '<article class="card person"><header><span class="mono" aria-hidden="true">' + esc(ini) + "</span><div><h2>" + esc(p.name || "") + '</h2><p class="sub">' + esc([p.firm, p.role].filter(Boolean).join(" · ")) + "</p></div>" + link + "</header>" +
+      return '<article class="card person"><header>' + (pic ? '<img class="mono" src="' + src + '" alt="" width="56" height="56">' : '<span class="mono" aria-hidden="true">' + esc(ini) + "</span>") + "<div><h2>" + esc(p.name || "") + '</h2><p class="sub">' + esc([p.firm, p.role].filter(Boolean).join(" · ")) + "</p></div>" + link + "</header>" +
         (p.met ? '<p class="met">Met ' + esc(p.met) + (p.where ? " · " + esc(p.where) : "") + "</p>" : "") + '<dl class="pfacts">' + facts + "</dl></article>";
     }
-    function draw(d) {
+    function draw(d, photos) {
       var ps = d.people || [];
-      root.innerHTML = '<div class="dos-bar"><p class="sub">' + ps.length + (ps.length === 1 ? " profile" : " profiles") + (d.updated ? " · updated " + esc(d.updated) : "") + (V.kept ? " · kept unlocked on this device" : "") + '</p><button type="button" class="btn" id="v-lock">Lock</button></div>' + ps.map(person).join("");
+      root.innerHTML = '<div class="dos-bar"><p class="sub">' + ps.length + (ps.length === 1 ? " profile" : " profiles") + (d.updated ? " · updated " + esc(d.updated) : "") + (V.kept ? " · kept unlocked on this device" : "") + '</p><button type="button" class="btn" id="v-lock">Lock</button></div>' + ps.map(function (p) { return person(p, photos || {}); }).join("");
       lockBtn();
     }
 

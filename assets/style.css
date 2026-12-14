@@ -611,6 +611,7 @@ a.btn{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}
 .person h2{margin:0;font-size:1.125rem}
 .person header .sub{margin:0}
 .person .mono{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--prit);color:var(--pri);font-weight:800;letter-spacing:-.02em}
+.person img.mono{width:56px;height:56px;object-fit:cover;background:var(--soft)}
 .person .met{font-size:.8125rem;color:var(--muted);margin:.7rem 0 .2rem}
 .pfacts{margin:.6rem 0 0}
 .pfacts>div{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:.15rem 1rem;padding:.6rem 0;border-top:1px solid var(--rule)}
