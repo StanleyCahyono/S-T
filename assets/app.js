@@ -364,6 +364,9 @@
     tiles();
 
     drawSkills($("#skills"));
+    var dst = debateStats();
+    radar($("#radar-mini"), dst, true);
+    if ($("#reason-sum")) $("#reason-sum").innerHTML = reasonSummary(dst) + (dst.n ? "" : '<p class="sub">Say "debate" in chat to run the first session.</p>');
 
     // coming up
     var up = (D.calendar || []).filter(function (x) { return (x.e || x.d) >= today; }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }).slice(0, 5);
@@ -626,6 +629,98 @@
     if (document.readyState === "complete") tex(); else window.addEventListener("load", tex);
   }
 
+  // =============================================================== Reasoning
+  var CRIT = [["Curiosity", "Intellectual curiosity"], ["Independence", "Independent thinking"], ["First principles", "First-principles reasoning"], ["Logic", "Logical rigor"], ["Causality", "Causal reasoning"], ["Flexibility", "Intellectual flexibility"], ["Honesty", "Intellectual honesty"], ["Originality", "Originality"], ["Precision", "Verbal precision"], ["Disagreement", "Performance under disagreement"]];
+  var DOMAINS = ["Economic and philosophical reasoning", "Human behavior and incentives", "Political economy and institutional design", "Technology, artificial intelligence and civilization", "Historical counterfactuals", "Ethics and moral dilemmas", "Geopolitics and international relations", "Probability and decisions under uncertainty", "Experimental design and causality", "Abstract and unconventional"];
+  function mean(a) { return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : null; }
+  function one(v) { return v == null ? "" : (Math.round(v * 10) / 10).toFixed(1); }
+  function debateStats() {
+    var B = D.debates || {}, S = (B.sessions || []).filter(function (x) { return x.scores && x.scores.length === CRIT.length; });
+    function per(list) { return CRIT.map(function (c, i) { return mean(list.map(function (x) { return x.scores[i]; })); }); }
+    var last5 = S.slice(-5);
+    return { S: S, n: S.length, target: B.target || 60, level: B.level || 1, weak: B.weaknesses || [],
+      last: S.length ? S[S.length - 1].scores : null, five: S.length ? per(last5) : null, all: S.length ? per(S) : null,
+      avg5: S.length ? mean(last5.map(function (x) { return mean(x.scores); })) : null,
+      sess: S.map(function (x) { return mean(x.scores); }) };
+  }
+  // ten-axis profile: the filled shape is the average of the last five sessions, the outline is the latest one
+  function radar(el, st, small) {
+    if (!el) return;
+    small = small || (el.clientWidth || 600) < 440;
+    var W = small ? 360 : 520, H = small ? 260 : 440, cx = W / 2, cy = H / 2 + (small ? 2 : 4), R = small ? 86 : 156, N = CRIT.length, TARGET = 7;
+    function pt(i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / N, r = R * v / 10; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+    function poly(vals) { return vals.map(function (v, i) { var p = pt(i, v); return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "); }
+    function ringPts(v) { return poly(CRIT.map(function () { return v; })); }
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + (st.n ? "Reasoning scores out of 10 on ten criteria. Average of the last five sessions and the latest session." : "Reasoning profile, empty until the first debate.") + '">';
+    [2, 4, 6, 8, 10].forEach(function (v) { s += '<polygon class="rg" points="' + ringPts(v) + '"/>'; });
+    CRIT.forEach(function (c, i) { var p = pt(i, 10); s += '<line class="rg" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>'; });
+    s += '<polygon class="rtarget" points="' + ringPts(TARGET) + '"/>';
+    if (!small) { (st.n ? [2, 4, 6, 8, 10] : [6, 8, 10]).forEach(function (v) { var p = pt(0, v); s += '<text class="rtick" x="' + (p[0] + 5).toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '">' + v + "</text>"; }); }
+    if (st.five) s += '<polygon class="rarea" points="' + poly(st.five) + '"/><polygon class="rline" points="' + poly(st.five) + '"/>';
+    if (st.last && st.n > 1) s += '<polygon class="rlast" points="' + poly(st.last) + '"/>';
+    var items = [];
+    CRIT.forEach(function (c, i) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / N, lx = cx + (R + (small ? 12 : 16)) * Math.cos(a), ly = cy + (R + (small ? 12 : 16)) * Math.sin(a);
+      var anchor = Math.abs(Math.cos(a)) < 0.2 ? "middle" : Math.cos(a) > 0 ? "start" : "end", dy = Math.sin(a) < -0.5 ? -4 : Math.sin(a) > 0.5 ? 12 : 4;
+      s += '<text class="rlab" x="' + lx.toFixed(1) + '" y="' + (ly + dy).toFixed(1) + '" text-anchor="' + anchor + '">' + esc(c[0]) + (st.five && !small ? '<tspan class="rval" dx="5">' + one(st.five[i]) + "</tspan>" : "") + "</text>";
+      if (st.five) {
+        var p = pt(i, st.five[i]);
+        s += '<g tabindex="0" data-i="' + i + '"><circle class="rdot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (small ? 3.5 : 4.5) + '"/><circle class="hit" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="14"/></g>';
+        items.push({ x: p[0], y: p[1], html: "<b>" + esc(c[1]) + "</b><br>Last five " + one(st.five[i]) + " · latest " + one(st.last[i]) + " · all " + one(st.all[i]) });
+      }
+    });
+    if (!st.n) s += '<text class="rempty" x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle">No sessions yet</text><text class="rtick" x="' + cx + '" y="' + (cy + 15) + '" text-anchor="middle">The first debate fills this in</text>';
+    s += "</svg>";
+    el.innerHTML = s + '<div class="tip" role="status"></div>';
+    if (items.length) tipFor(el, W, items);
+  }
+  function reasonSummary(st) {
+    var lv = st.level, h = '<p class="big">' + st.n + "<small>of " + st.target + " sessions</small></p>" + pctBar(st.n, st.target, "", st.n + " of " + st.target + " sessions");
+    h += '<dl class="facts"><div><dt>Level</dt><dd>' + lv + " of 4</dd></div><div><dt>Average, last five</dt><dd>" + (st.avg5 == null ? "No sessions yet" : one(st.avg5) + " of 10") + "</dd></div><div><dt>Mark to reach</dt><dd>7 at Level 4</dd></div></dl>";
+    return h;
+  }
+  function trendChart(el, st) {
+    if (!el) return;
+    if (st.n < 2) { el.innerHTML = '<p class="empty-note">' + (st.n ? "One session so far. The trend appears from the second." : "No sessions yet. Each debate adds a point here.") + "</p>"; return; }
+    var W = Math.max(280, Math.round(el.clientWidth || 560)), H = 230, L = 30, R = 20, T = 16, B = 30, n = st.n;
+    var x = function (i) { return L + (W - L - R) * (n === 1 ? .5 : i / (n - 1)); }, y = function (v) { return T + (H - T - B) * (1 - v / 10); };
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Average score by session, out of 10, against the mark of 7.">';
+    [0, 2, 4, 6, 8, 10].forEach(function (g) { s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + "</text>"; });
+    s += '<line class="ref" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(7) + '" y2="' + y(7) + '"/><text x="' + (L + 4) + '" y="' + (y(7) - 7) + '">Mark to reach 7</text>';
+    var pts = st.sess.map(function (v, i) { return { x: x(i), y: y(v), v: v, s: st.S[i] }; });
+    s += '<polyline class="tl" points="' + pts.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") + '"/>';
+    var every = Math.max(1, Math.ceil(n / 8));
+    pts.forEach(function (p, i) {
+      p.html = "<b>" + one(p.v) + "</b> · session " + (p.s.no || i + 1) + ", " + esc(p.s.date || "") + "<br>" + esc(p.s.topic || "");
+      s += '<g tabindex="0" data-i="' + i + '"><circle class="tp" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5"/><circle class="hit" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="14"/></g>';
+      if (i % every === 0 || i === n - 1) s += '<text x="' + p.x.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle">' + (p.s.no || i + 1) + "</text>";
+    });
+    var lp = pts[n - 1]; s += '<text class="v" x="' + lp.x.toFixed(1) + '" y="' + (lp.y - 11).toFixed(1) + '" text-anchor="middle">' + one(lp.v) + "</text></svg>";
+    el.innerHTML = s + '<div class="tip" role="status"></div>';
+    tipFor(el, W, pts);
+  }
+  function renderReasoning() {
+    var st = debateStats();
+    radar($("#radar"), st, false);
+    var rr; window.addEventListener("resize", function () { clearTimeout(rr); rr = setTimeout(function () { radar($("#radar"), st, false); }, 150); });
+    $("#reason-sum").innerHTML = reasonSummary(st);
+    var counts = {}; st.S.forEach(function (x) { counts[x.domain] = (counts[x.domain] || 0) + 1; });
+    var used = DOMAINS.filter(function (d) { return counts[d]; }).length;
+    $("#dom-sub").textContent = used + " of " + DOMAINS.length + " covered";
+    $("#domains").innerHTML = DOMAINS.map(function (d) { return '<li class="' + (counts[d] ? "on" : "") + '"><span>' + esc(d) + "</span><b>" + (counts[d] || 0) + "</b></li>"; }).join("");
+    trendChart($("#trend"), st);
+    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { trendChart($("#trend"), st); }, 150); });
+    $("#weak").innerHTML = st.weak.length ? st.weak.map(function (w) { return "<li><b>" + esc(w.t) + "</b>" + (w.seen ? '<span class="in">' + esc(w.seen) + "</span>" : "") + (w.fix ? "<span>" + esc(w.fix) + "</span>" : "") + "</li>"; }).join("") : '<li class="empty">None recorded. A weakness is listed once it shows up in two sessions.</li>';
+    var rows = CRIT.map(function (c, i) {
+      var v = st.five ? st.five[i] : null;
+      return "<tr><td>" + esc(c[1]) + '</td><td class="n">' + (st.last ? one(st.last[i]) : "") + '</td><td class="n">' + one(v) + '</td><td class="n">' + (st.all ? one(st.all[i]) : "") + '</td><td class="barcell">' + pctBar(v == null ? 0 : v * 10, 100, "", v == null ? "No score yet" : one(v) + " of 10") + "</td></tr>";
+    }).join("");
+    $("#crit-table").innerHTML = '<table><thead><tr><th>Criterion</th><th class="n">Latest</th><th class="n">Last five</th><th class="n">All</th><th>Last five, out of 10</th></tr></thead><tbody>' + rows + "</tbody></table>";
+    $("#crit-table").setAttribute("data-scroll", "");
+    var sl = $("#session-table"); sl.setAttribute("data-scroll", "");
+    sl.innerHTML = st.n ? table(["No.", "Date", "Topic", "Domain", "Level", "Average"], st.S.slice().reverse().map(function (x, i) { return [x.no || st.n - i, esc(x.date || ""), esc(x.topic || ""), esc(x.domain || ""), x.level || "", one(mean(x.scores))]; }), [1, 0, 0, 0, 1, 1]) : '<p class="empty-note">No sessions yet. Say "debate" in chat to run the first one.</p>';
+  }
+
   // ================================================================ Calendar
   function renderCalendar() {
     var KIND = { school: "School", recruit: "Recruiting", plan: "Plan" };
@@ -728,6 +823,7 @@
     if (page === "plan") renderPlan();
     if (page === "log") renderLog();
     if (page === "know") renderKnow();
+    if (page === "reasoning") renderReasoning();
     dressTables(document);
     spy(); openHash();
   }

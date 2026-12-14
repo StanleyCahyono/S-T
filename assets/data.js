@@ -888,5 +888,11 @@ window.TRACKER = {
    "name": "Python and data",
    "a": "k-17-python-and-data"
   }
- ]
+ ],
+ "debates": {
+  "target": 60,
+  "level": 1,
+  "sessions": [],
+  "weaknesses": []
+ }
 };
