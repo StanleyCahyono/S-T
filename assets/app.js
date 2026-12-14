@@ -121,6 +121,7 @@
     if (!dlg) return;
     var msg = $(".msg", dlg); msg.className = "msg"; msg.textContent = S.key ? "This device is connected." : S.badKey ? "The saved key was rejected. Paste a new one." : "";
     $("#sync-off").hidden = !S.key;
+    if ($("#sync-copy")) $("#sync-copy").hidden = !S.key;
     if (S.key && S.state === "error" && !S.writeDenied) { flush(); }
     if (S.writeDenied) { msg.className = "msg bad"; msg.textContent = "This key can read but cannot write. Give it Contents: Read and write on S-T."; }
     if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
@@ -129,6 +130,13 @@
   if (dlg) {
     $$(".sync").forEach(function (b) { b.addEventListener("click", openSync); });
     $("#sync-close").addEventListener("click", closeSync);
+    // the key can be carried to another device from one that already has it
+    if ($("#sync-copy")) $("#sync-copy").addEventListener("click", function () {
+      var msg = $(".msg", dlg), key = S.key || "", input = $("#sync-key");
+      var done = function () { msg.className = "msg good"; msg.textContent = "Key copied. Paste it into Connect on your other device."; };
+      var manual = function () { input.type = "text"; input.value = key; input.select(); msg.className = "msg"; msg.textContent = "Copy the key from the box, then close this."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(key).then(done, manual); else manual();
+    });
     $("#sync-off").addEventListener("click", function () { try { localStorage.removeItem("rt:key"); } catch (e) { /* gone already */ } location.reload(); });
     $("#sync-form").addEventListener("submit", function (e) {
       e.preventDefault();
