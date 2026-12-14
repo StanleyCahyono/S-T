@@ -220,7 +220,7 @@ window.TRACKER = {
   "zeta": "Steady weekly gains",
   "e80": "Hold 70, the simulator's competitive mark",
   "sections": "1, 3 and 7 in full; 4 and 10 in part",
-  "notes": 3,
+  "notes": 4,
   "forecasts": 0
  },
  "phases": [
@@ -689,6 +689,11 @@ window.TRACKER = {
   }
  ],
  "notes": [
+  {
+   "date": "13 Dec",
+   "title": "Week ahead: three more central banks",
+   "html": "<p><strong>Notes</strong></p><ul><li>Fed: raised rates a quarter point in the week of 7 December, to a range of 4.00% to 4.25%. 2s5s is inverted and 2s10s is flattening. The street expects cuts in the longer term.</li><li>This week: PPI on Tuesday is forecast to fall 0.2% month on month. On Thursday the Bank of England and the ECB are expected to hike, with the Bank of Japan's decision due Thursday night Eastern.</li><li>The Bank of Japan is the most interesting of the three, because the rate differential with the US could narrow.</li></ul><p><strong>Market angle:</strong> the Bank of Japan may keep hiking more than the Fed, to a terminal rate of about 2% to 2.25% by Q2 or Q3 2027, which is 75 to 100 bp above today's rate. The US is expected to hike only once or twice next year. A narrower differential raises the question of the yen carry trade. Traders have not fully priced in this effect. Leveraged yen carry positions could be affected, and risk assets could come under significant pressure.</p><p><strong>Open questions:</strong> what path for the Bank of Japan is the market pricing, and how far is it from 2% to 2.25%? If the Fed ends near 4.5% to 4.75%, the gap is still about 250 bp: is that narrow enough to unwind carry, or does it take a fast move in the yen, as in August 2024? What would prove this view wrong?</p><p><strong>Forecast:</strong> to be added, with a probability and a date.</p>"
+  },
   {
    "date": "11 Dec",
    "title": "Morning market check: risk-off on a hawkish Fed",
