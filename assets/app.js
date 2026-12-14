@@ -1030,13 +1030,19 @@
       var ini = String(p.name || "?").split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0); }).slice(0, 2).join("").toUpperCase();
       return ok ? '<img class="face ' + cls + '" src="' + src + '" alt="" width="' + px + '" height="' + px + '">' : '<span class="face ' + cls + '" aria-hidden="true">' + esc(ini) + "</span>";
     }
+    function isTag(f) { return /^tags?$/i.test(f[0] || ""); }
+    function tagsOf(p) {
+      var t = (p.tags || []).slice();
+      (p.fields || []).forEach(function (f) { if (isTag(f) && f[1]) String(f[1]).split(",").forEach(function (x) { x = x.trim(); if (x && t.indexOf(x) < 0) t.push(x); }); });
+      return t.map(function (x) { return '<span class="ptag">' + esc(x) + "</span>"; }).join("");
+    }
     function metLine(p) { return p.met ? "Met " + esc(p.met) + (p.where ? " · " + esc(p.where) : "") : ""; }
     function bar(left) { return '<div class="dos-bar">' + left + '<button type="button" class="btn" id="v-lock">Lock</button></div>'; }
     function list() {
       var ps = DATA.people || [];
       root.innerHTML = bar('<p class="sub">' + ps.length + (ps.length === 1 ? " profile" : " profiles") + (DATA.updated ? " · updated " + esc(DATA.updated) : "") + (V.kept ? " · kept unlocked on this device" : "") + "</p>") +
         (ps.length ? '<ul class="people-list">' + ps.map(function (p) {
-          return '<li><a class="card prow" href="#/' + pid(p) + '">' + face(p, "sm", 56) + '<span class="pwho"><b>' + esc(p.name || "") + "</b><span>" + esc([p.firm, p.role].filter(Boolean).join(" · ")) + '</span><span class="met">' + metLine(p) + "</span></span>" + NEXT + "</a></li>";
+          return '<li><a class="card prow" href="#/' + pid(p) + '">' + face(p, "sm", 56) + '<span class="pwho"><b>' + esc(p.name || "") + tagsOf(p) + "</b><span>" + esc([p.firm, p.role].filter(Boolean).join(" · ")) + '</span><span class="met">' + metLine(p) + "</span></span>" + NEXT + "</a></li>";
         }).join("") + "</ul>" : '<div class="card vault"><p class="sub">No profiles yet.</p></div>');
       lockBtn();
     }
@@ -1047,12 +1053,12 @@
         return '<li class="' + (edu ? "edu" : "work") + '"><span class="when">' + esc(t.when || "") + '</span><div class="what"><b>' + esc(t.what || "") + "</b>" + (edu ? '<span class="tag">Education</span>' : "") +
           (t.org ? '<span class="org">' + esc(t.org) + "</span>" : "") + (t.detail ? '<span class="det">' + esc(t.detail) + "</span>" : "") + "</div></li>";
       }).join("");
-      var facts = (p.fields || []).filter(function (f) { return f[1]; }).map(function (f) {
-        var none = /^(not found|not recorded|not listed|to add)\b/i.test(f[1]);
+      var facts = (p.fields || []).filter(function (f) { return f[1] && !isTag(f); }).map(function (f) {
+        var none = /^(not found|not recorded|not listed|not in|to add)\b/i.test(f[1]);
         return '<section class="card pfact"><h3>' + esc(f[0]) + "</h3><p" + (none ? ' class="none"' : "") + ">" + esc(f[1]) + "</p></section>";
       }).join("");
       root.innerHTML = bar('<a class="back" href="#/">' + BACK + "All profiles</a>") +
-        '<article class="profile"><header class="card phero">' + face(p, "lg", 136) + '<div class="pmain"><h2>' + esc(p.name || "") + "</h2>" +
+        '<article class="profile"><header class="card phero">' + face(p, "lg", 136) + '<div class="pmain"><h2>' + esc(p.name || "") + "</h2>" + (tagsOf(p) ? '<p class="ptags">' + tagsOf(p) + "</p>" : "") +
         (p.role ? '<p class="prole">' + esc(p.role) + "</p>" : "") + '<p class="pfirm">' + esc([p.firm, p.location].filter(Boolean).join(" · ")) + "</p>" +
         (p.met ? '<p class="met">' + metLine(p) + "</p>" : "") + "</div>" + link + "</header>" +
         '<div class="pgrid"><section class="card"><h3>Career and education</h3>' + (tl ? '<ol class="tl">' + tl + "</ol>" : '<p class="none">Nothing recorded yet.</p>') + "</section>" +
