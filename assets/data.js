@@ -221,7 +221,7 @@ window.TRACKER = {
   "e80": "Hold 70, the simulator's competitive mark",
   "sections": "1, 3 and 7 in full; 4 and 10 in part",
   "notes": 4,
-  "forecasts": 0
+  "forecasts": 1
  },
  "phases": [
   {
@@ -692,7 +692,7 @@ window.TRACKER = {
   {
    "date": "13 Dec",
    "title": "Week ahead: three more central banks",
-   "html": "<p><strong>Notes</strong></p><ul><li>Fed: raised rates a quarter point in the week of 7 December, to a range of 4.00% to 4.25%. 2s5s is inverted and 2s10s is flattening. The street expects cuts in the longer term.</li><li>This week: PPI on Tuesday is forecast to fall 0.2% month on month. On Thursday the Bank of England and the ECB are expected to hike, with the Bank of Japan's decision due Thursday night Eastern.</li><li>The Bank of Japan is the most interesting of the three, because the rate differential with the US could narrow.</li></ul><p><strong>Market angle:</strong> the Bank of Japan may keep hiking more than the Fed, to a terminal rate of about 2% to 2.25% by Q2 or Q3 2027, which is 75 to 100 bp above today's rate. The US is expected to hike only once or twice next year. A narrower differential raises the question of the yen carry trade. Traders have not fully priced in this effect. Leveraged yen carry positions could be affected, and risk assets could come under significant pressure.</p><p><strong>Open questions:</strong> what path for the Bank of Japan is the market pricing, and how far is it from 2% to 2.25%? If the Fed ends near 4.5% to 4.75%, the gap is still about 250 bp: is that narrow enough to unwind carry, or does it take a fast move in the yen, as in August 2024? What would prove this view wrong?</p><p><strong>Forecast:</strong> to be added, with a probability and a date.</p>"
+   "html": "<p><strong>Notes</strong></p><ul><li>Fed: raised rates a quarter point in the week of 7 December, to a range of 4.00% to 4.25%. 2s5s is inverted and 2s10s is flattening. The street expects cuts in the longer term.</li><li>This week: PPI on Tuesday is forecast to fall 0.2% month on month. On Thursday the Bank of England and the ECB are expected to hike, with the Bank of Japan's decision due Thursday night Eastern.</li><li>The Bank of Japan is the most interesting of the three, because the rate differential with the US could narrow.</li></ul><p><strong>Market angle:</strong> the Bank of Japan may keep hiking more than the Fed, to a terminal rate of about 2% to 2.25% by Q2 or Q3 2027, which is 75 to 100 bp above today's rate. The US is expected to hike only once or twice next year. A narrower differential raises the question of the yen carry trade. Traders have not fully priced in this effect. Leveraged yen carry positions could be affected, and risk assets could come under significant pressure.</p><p><strong>Open questions:</strong> what path for the Bank of Japan is the market pricing, and how far is it from 2% to 2.25%? If the Fed ends near 4.5% to 4.75%, the gap is still about 250 bp: is that narrow enough to unwind carry, or does it take a fast move in the yen, as in August 2024? What would prove this view wrong?</p><p><strong>Forecast:</strong> 60% that the Bank of Japan's policy rate is at or above 2% by 30 September 2027.</p>"
   },
   {
    "date": "11 Dec",
@@ -710,7 +710,15 @@ window.TRACKER = {
    "html": "<p><strong>Notes</strong></p>\n<ul>\n<li>The guest argued the public hearing was mostly political theater, with committee members aiming for the evening news. The closed-door questioning was a different tone, with more substance.</li>\n<li>Argument made: Democrats like Elizabeth Warren who go after Jensen Huang are working against their own constituents, because pension funds and 401(k)s are heavily exposed to NVDA and the AI buildout.</li>\n<li>From January 3, Republicans lose power in this arena; the guest suggested Trump sees them as losers.</li>\n<li>Possibility raised: Democrats could subpoena companies that donated to Trump projects such as the ballroom.</li>\n<li>Speculation raised: Trump could switch to the Democrats, since he cares little about issues like guns or healthcare beyond lower taxes. Traditional politicians call that naive, but the guest thinks they may be wrong.</li>\n<li>The Treasury market is not really pricing it in yet.</li>\n<li>A surprise loss of 6,000 jobs is a problem for Trump. Is the economy itself now in question?</li>\n<li>Sell-side research is not calling for a selloff, so there is still a hint of optimism.</li>\n<li>Risk of a government shutdown: what are the implications?</li>\n<li>How will the 120th Congress try to block Trump's ability to impose tariffs? Will there be a veto-proof majority, or gridlock?</li>\n<li>Will Trump be savvy enough to change policies, or will he stay on his path?</li>\n</ul>\n<p><strong>Market angle:</strong> low direct risk to NVDA from the hearing itself, but rising political scrutiny of AI is a headline risk that sits in most pension and 401(k) portfolios through NVDA's index weight. A weak jobs print usually pulls rate-cut expectations forward and pushes short-dated Treasury yields down; if yields barely moved, the market is treating the number as noise or expecting revisions. Divided government from January means more investigations and less legislation. A shutdown mainly delays data releases and dents growth slightly, and a veto override needs two-thirds of both chambers, so gridlock is the likelier outcome on tariffs.</p>\n<p><strong>Open questions:</strong> how did the 2-year Treasury yield and fed funds futures move on jobs day? Which legal authority are the current tariffs using, and can Congress block it with a simple majority? What is NVDA's current S&amp;P 500 weight, and how did the stock react to past tech hearings?</p>"
   }
  ],
- "forecasts": [],
+ "forecasts": [
+  {
+   "made": "13 Dec 2026",
+   "t": "The Bank of Japan's policy rate is at or above 2%",
+   "p": "60%",
+   "resolves": "30 Sep 2027",
+   "outcome": "Open"
+  }
+ ],
  "programs": {
   "soon": [
    {
