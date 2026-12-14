@@ -1,5 +1,5 @@
 window.TRACKER = {
- "updated": "13 Dec 2026",
+ "updated": "14 Dec 2026",
  "daily": [
   {
    "id": "note",
@@ -99,10 +99,28 @@ window.TRACKER = {
    "k": "school"
   },
   {
+   "d": "2026-12-23",
+   "t": "ECON 1110 course site opens",
+   "k": "school",
+   "src": "gcal"
+  },
+  {
+   "d": "2026-12-31",
+   "t": "ECON 1120 syllabus quiz due",
+   "k": "school",
+   "src": "gcal"
+  },
+  {
    "d": "2027-01-04",
    "e": "2027-01-22",
    "t": "ECON 1110 winter session",
    "k": "school"
+  },
+  {
+   "d": "2027-01-04",
+   "t": "Winter session: last day to request enrollment access",
+   "k": "school",
+   "src": "gcal"
   },
   {
    "d": "2027-01-05",
@@ -110,9 +128,21 @@ window.TRACKER = {
    "k": "recruit"
   },
   {
+   "d": "2027-01-05",
+   "t": "Winter session: last day to add or change credits",
+   "k": "school",
+   "src": "gcal"
+  },
+  {
    "d": "2027-01-06",
    "t": "Nomura Summit: Culture and Day in the Life",
    "k": "recruit"
+  },
+  {
+   "d": "2027-01-12",
+   "t": "Winter session: last day to drop without a W or change grading basis",
+   "k": "school",
+   "src": "gcal"
   },
   {
    "d": "2027-01-13",
@@ -120,14 +150,33 @@ window.TRACKER = {
    "k": "school"
   },
   {
+   "d": "2027-01-19",
+   "e": "2027-01-22",
+   "t": "ECON 1110 oral exam window",
+   "k": "school",
+   "src": "gcal"
+  },
+  {
    "d": "2027-01-22",
    "t": "ECON 1110 final",
    "k": "school"
   },
   {
+   "d": "2027-01-22",
+   "t": "Winter session: last day to withdraw, by petition",
+   "k": "school",
+   "src": "gcal"
+  },
+  {
    "d": "2027-01-25",
    "t": "Spring classes begin",
    "k": "school"
+  },
+  {
+   "d": "2027-01-29",
+   "t": "Winter session grades due from instructors",
+   "k": "school",
+   "src": "gcal"
   },
   {
    "d": "2027-01-31",
