@@ -274,7 +274,7 @@ window.TRACKER = {
   "zeta": "Steady weekly gains",
   "e80": "Hold 70, the simulator's competitive mark",
   "sections": "1, 3 and 7 in full; 4 and 10 in part",
-  "notes": 4,
+  "notes": 5,
   "forecasts": 1
  },
  "phases": [
@@ -796,6 +796,11 @@ window.TRACKER = {
   }
  ],
  "notes": [
+  {
+   "date": "14 Dec",
+   "title": "AI trade: Anthropic price targets and the G20 (first take)",
+   "html": "<p><strong>Notes</strong></p><ul><li>Street expectations for Anthropic are high, which shows the AI trade still has optimism behind it. Big banks have set price targets of around $155 to $175 by the end of the year.</li><li>Headwinds: rising GPU rental prices, slowing revenue, potential rate hikes, widening data-center credit spreads, escalating export controls and scrutiny of AI companies, and tighter reserve policy overall.</li><li>G20: watch the Xi and Trump meeting. Talks on rare earths could be crucial for chip manufacturers such as Micron and Intel, and so for the US AI boom.</li></ul><p><strong>Market angle:</strong> somewhat bearish. Those targets are not realistic; $120 to $130 this year is more likely. Much of the market sets its targets on revenue potential, but strong revenue growth looks unlikely in the short term given the headwinds above.</p><p><strong>Checked against sources:</strong> Anthropic closed at $116.20 on 10 December. Across 18 analysts the average target was $131 and the median $125, in a range of $90 to $300; Evercore's $160 is among the highest. Lock-up shares begin unlocking on 15 December. Silicon Data's B200 rental index was $6.94 an hour on 24 November, up 28% since late May, with the cause unsettled between demand and a credit squeeze. The Trump and Xi dinner is on Tuesday 15 December, with rare earths and the trade truce on the agenda and no announcements expected.</p><p><strong>Open questions:</strong> with a median target of $125, is $120 to $130 a bearish call or the consensus? Over what horizon does the view hold? What evidence shows revenue slowing? Are rising GPU rents a cost to Anthropic or a sign of demand for what it sells? How large is the lock-up supply against normal daily volume? How do rare earths reach Micron and Intel specifically?</p><p>Sources: <a href=\"https://www.tikr.com/blog/anthropic-is-9-below-its-high-evercore-sees-another-38\">TIKR, 10 Dec 2026</a> · <a href=\"https://www.geo.tv/latest/694882-trump-to-host-xi-for-dinner-at-end-of-g20-summit\">Reuters via Geo News, 12 Dec 2026</a> · <a href=\"https://www.silicondata.com/blog/gpu-rental-curves-credit-squeeze-b200-h100\">Silicon Data, 26 Nov 2026</a></p><p>A second entry follows once the G20 summit ends.</p>"
+  },
   {
    "date": "13 Dec",
    "title": "Week ahead: three more central banks",
