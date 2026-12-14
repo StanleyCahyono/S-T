@@ -580,32 +580,38 @@ window.TRACKER = {
    "section": "3. Macro data and central banks",
    "level": "3 of 5 on the Fed, market reactions and concepts; 2 of 5 on data releases and other central banks",
    "solid": "The mandate, CPI vs PCE and core, annualising a monthly print, QE, hawkish vs dovish, reading a cut probability from fed funds futures, the reaction to a hot CPI including the flatter curve, real yield, the base effect"
+  },
+  {
+   "date": "13 Dec",
+   "section": "Evening checks: the six open relearn items, four mixed questions and one interview question",
+   "level": "4 of 6 cleared: adverse selection, rate scare vs risk-off, hedging a long bond, what is left after a rate hedge. Still open: the overnight rates and interview answer order. Interview answer about 7 of 10 on the first take",
+   "solid": "Paying fixed to hedge a long bond, a short put's positive delta, the bull steepener, the stock and bond cushion failing in a rate scare. In the interview answer: the net loss of $1.05 million including the swap's loss, and checking margin before hedging"
   }
  ],
  "relearn": [
-  {
-   "t": "Section 1: who the informed seller is. A hedge fund, not an insurer; insurers mostly sell for rule-driven reasons (adverse selection). Not front-running, which is trading ahead of a client order you already know about",
-   "d": false
-  },
   {
    "t": "Section 3: the overnight rates. Fed funds is bank to bank and unsecured; SOFR is secured against Treasuries; IORB steers fed funds, the reverse repo rate is the floor and the discount rate is the ceiling",
    "d": false
   },
   {
-   "t": "Section 3: rate scare vs risk-off. A hot inflation print sells stocks and Treasuries together; a fear shock buys Treasuries, so yields fall, and lifts the dollar, yen and Swiss franc",
+   "t": "Interview answers: follow the order of the question. Position, what moved, effect on price and P&amp;L with a number, the hedge, what remains",
    "d": false
+  },
+  {
+   "t": "Section 1: who the informed seller is. A hedge fund, not an insurer; insurers mostly sell for rule-driven reasons (adverse selection). Not front-running, which is trading ahead of a client order you already know about",
+   "d": true
+  },
+  {
+   "t": "Section 3: rate scare vs risk-off. A hot inflation print sells stocks and Treasuries together; a fear shock buys Treasuries, so yields fall, and lifts the dollar, yen and Swiss franc",
+   "d": true
   },
   {
    "t": "Sections 4 and 10: hedging a long bond's rate risk. Sell Treasuries or futures, or pay fixed on a swap; receiving fixed doubles the position",
-   "d": false
+   "d": true
   },
   {
    "t": "Sections 6 and 10: what is left after a rate hedge. Credit spread risk, the spread widening without any default; hedging it with CDX instead of single-name CDS leaves basis risk",
-   "d": false
-  },
-  {
-   "t": "Interview answers: follow the order of the question. Position, what moved, effect on price and P&amp;L with a number, the hedge, what remains",
-   "d": false
+   "d": true
   },
   {
    "t": "Section 1: how each role is paid. An agent earns commission only; a principal earns the spread, not a profit from direction",
