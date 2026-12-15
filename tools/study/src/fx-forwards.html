@@ -1,0 +1,161 @@
+<section id="predict" data-nav="Before you calculate">
+<h2>Before you calculate</h2>
+<div class="ask">
+<p>Spot EUR/USD is <strong>1.0850</strong>. Three-month dollars earn <strong>4.10%</strong> a year and three-month euros earn <strong>2.00%</strong>. A dealer quotes the rate for exchanging euros into dollars in 90 days.</p>
+<p><strong>Decide first.</strong> Is the three-month forward above 1.0850, below it, or equal? Is the gap closer to 5 pips, 50 pips or 500 pips? And does the gap tell you what the market expects the euro to do?</p>
+</div>
+<p>{{CS:forwards}} built a forward interest rate from two spot rates by asking when two ways of investing pay the same. An FX forward is the same argument with two currencies instead of two maturities. Get it once and you can price every forward in the market, hedge an invoice, and see why a carry trade earns what it earns.</p>
+</section>
+
+<section id="need" data-nav="What you need first">
+<h2>What you need first</h2>
+<ol class="diag">
+<li>EUR/USD 1.0850: what does one euro cost, and which currency is the base?
+<details><summary>Check</summary><p>1.0850 dollars; the euro is the base. {{CS:fx-quotes}} covered this.</p></details></li>
+<li>What does $1,085,000 grow to in 90 days at 4.10%, using actual days over 360?
+<details><summary>Check</summary><p>1,085,000 × (1 + 0.0410 × 90 ÷ 360) = 1,085,000 × 1.01025 = $1,096,121.25. The day count came from {{S:overnight-rates}}.</p></details></li>
+</ol>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Term</th><th>Meaning</th><th>Units</th></tr></thead>
+<tbody>
+<tr><td>Outright forward</td><td>An agreed exchange rate for a date after spot</td><td>Same as spot, e.g. 1.0907</td></tr>
+<tr><td>Forward points</td><td>Forward minus spot</td><td>Pips, e.g. +57</td></tr>
+<tr><td>FX swap</td><td>A spot deal and the reverse forward deal, done together</td><td>Points</td></tr>
+<tr><td>Covered interest parity</td><td>The rule that sets forward points from the two interest rates</td><td></td></tr>
+</tbody></table></div>
+<p>One simplification throughout: both currencies use actual days over 360, and 90 days is a quarter. Real conventions differ by currency (sterling and several Asian currencies use 365), and a dealer's quote already includes them.</p>
+</section>
+
+<section id="two-routes" data-nav="Two routes to the same place">
+<h2>Two routes to the same place</h2>
+<p>You have $1,085,000 and want dollars in 90 days with no risk. Two routes:</p>
+<ol>
+<li><strong>Stay in dollars.</strong> Deposit at 4.10%. In 90 days you have 1,085,000 × 1.01025 = <strong>$1,096,121.25</strong>.</li>
+<li><strong>Go through euros.</strong> Buy €1,000,000 at spot 1.0850. Deposit them at 2.00%: in 90 days you have 1,000,000 × (1 + 0.0200 × 0.25) = <strong>€1,005,000</strong>. Today, also agree to sell those euros for dollars in 90 days at a forward rate F. You receive 1,005,000 × F dollars.</li>
+</ol>
+<p>Both routes are riskless and start with the same dollars. If one paid more, everyone would borrow on the other and lend on it, with no money of their own at risk, until the gap closed. So the forward must make them equal:</p>
+<div class="eq" data-tex="1{,}005{,}000 \times F = 1{,}096{,}121.25 \;\Rightarrow\; F = 1.090668">1,005,000 × F = 1,096,121.25, so F = 1.090668</div>
+<p>The three-month forward is <strong>1.0907</strong>, about <strong>57 pips above spot</strong>. The general rule, with the quote currency's rate on top:</p>
+<div class="eq" data-tex="F = S \times \frac{1 + r_{\text{quote}}\,T}{1 + r_{\text{base}}\,T}">F = S × (1 + r_quote × T) ÷ (1 + r_base × T)</div>
+<ol class="steps">
+<li><strong>Predict.</strong> Dollars earn more, so a dollar-holder must lose some of that edge on the exchange back. The euro is dearer in the forward: F above spot, by roughly the 2.1% gap for a quarter, about 0.5%, so about 55 pips.</li>
+<li><strong>Compute.</strong> 1.0850 × 1.01025 ÷ 1.00500 = <strong>1.090668</strong>.</li>
+<li><strong>Points.</strong> 1.090668 − 1.0850 = 0.005668 = <strong>+56.7 pips</strong>.</li>
+<li><strong>Check.</strong> A shortcut: points ≈ S × (r_quote − r_base) × T = 1.0850 × 0.021 × 0.25 = 0.00570, 57.0 pips. Close, because the euro rate is small.</li>
+<li><strong>Interpret.</strong> The higher-rate currency is cheaper in the forward. That is the whole rule, and it is arbitrage, not opinion.</li>
+</ol>
+</section>
+
+<section id="not-forecast" data-nav="Not a forecast">
+<h2>Why the forward is not a forecast</h2>
+<p>A forward above spot looks like the market "expects" the euro to rise 57 pips. It does not mean that. The forward was set by the deposit rates alone; nobody's view of the euro entered the calculation. If every trader in the world thought the euro would collapse tomorrow, the three-month forward would still be spot times the ratio of the two deposit growth factors, because otherwise the riskless routes above would pay differently.</p>
+<p>What a forward <em>is</em>: the price of moving money between currencies in time, with the interest differential paid in the exchange rate instead of as interest. A forecast would need the spot rate in 90 days to equal today's forward on average. That separate claim has a name, uncovered interest parity, and it fails often enough to support a whole strategy, which is {{S:fx-carry}}.</p>
+<div class="pair">
+<div class="bad"><h3>The tempting wrong answer</h3><p>"The forward is above spot, so the market is bullish the euro. Buy euros forward."</p><p>The first mistaken step is reading a price set by deposit rates as a view. Buying euros forward at 1.0907 makes money only if spot in 90 days is above 1.0907, which is not what the forward predicts; it is what you pay.</p></div>
+<div class="bad"><h3>The sign error</h3><p>"Dollars pay more, so the dollar is stronger in the forward: F below spot."</p><p>The first mistaken step is thinking the higher yield is a reward on top. The two routes must pay the same in total, so the higher-yielding currency must give back its extra interest through a worse exchange rate at the end.</p></div>
+</div>
+</section>
+
+<section id="arb" data-nav="When the forward is wrong">
+<h2>When a quoted forward is wrong</h2>
+<p>Suppose a dealer, by mistake, offers to buy euros forward at <strong>1.0920</strong>, above the 1.0907 that parity requires. Euros sell forward for too many dollars. Do the euro route and fund it in dollars:</p>
+<ol class="steps">
+<li>Borrow $1,085,000 for 90 days at 4.10%. You will owe <strong>$1,096,121.25</strong>.</li>
+<li>Buy €1,000,000 spot at 1.0850 and deposit them at 2.00%: <strong>€1,005,000</strong> in 90 days.</li>
+<li>Sell €1,005,000 forward at 1.0920: you will receive 1,005,000 × 1.0920 = <strong>$1,097,460.00</strong>.</li>
+<li>At maturity: 1,097,460.00 − 1,096,121.25 = <strong>$1,338.75</strong>, with none of your own money and no exposure to where the euro goes.</li>
+</ol>
+<p>Real prices sit inside such gaps once dealing costs and the cost of balance sheet are counted, which is why the rule is called covered interest parity: it holds once the exchange risk is covered by the forward. Since 2008 it has held a little less well than the formula says, in a way that has a name and a cause. That is {{S:fx-carry}}'s second half.</p>
+</section>
+
+<section id="hedged" data-nav="What a hedge earns">
+<h2>What a currency hedge earns or costs</h2>
+<p>A Japanese life insurer buys a ten-year US Treasury yielding 4.50%. It pays its policyholders in yen, so it hedges the dollars back to yen with three-month forwards, renewed each quarter. Three-month dollars earn 4.10% and yen 0.50%.</p>
+<p>Each hedge sells dollars forward at a USD/JPY rate below spot, because the dollar is the higher-rate currency. Over a year the insurer gives up roughly the rate gap, 4.10% − 0.50% = <strong>3.60%</strong>. Its hedged return is about 4.50% − 3.60% = <strong>0.90%</strong> a year.</p>
+<p>If a ten-year Japanese government bond yields 1.60%, the hedged Treasury pays less than the home bond, although its headline yield is almost three times higher. This is the calculation behind statements like "Japanese demand for Treasuries depends on hedging costs". It also shows the mirror case: a US investor who buys a 2.00% euro bond and hedges it into dollars earns about 2.00% + 2.10% = 4.10%, close to what a dollar deposit pays.</p>
+<p>The rule of thumb: <strong>a hedge earns the gap between your home short rate and the foreign short rate.</strong> Hedging from a high-rate home into a low-rate asset pays you; the reverse costs you. Each figure here is illustrative.</p>
+</section>
+
+<section id="quoting" data-nav="How forwards are quoted">
+<h2>How forwards are quoted and dealt</h2>
+<p>Dealers quote forward points, two-sided, not outright rates. Three-month EUR/USD might be <strong>+56.5/+57.5</strong> with spot at 1.0850/1.0852.</p>
+<ul>
+<li>A client <strong>buying euros forward</strong> pays the spot offer plus the points offer: 1.0852 + 0.00575 = <strong>1.09095</strong>.</li>
+<li>A client <strong>selling euros forward</strong> gets the spot bid plus the points bid: 1.0850 + 0.00565 = <strong>1.09065</strong>.</li>
+</ul>
+<p>When points are negative, as for USD/JPY, the bid points are the more negative number, so the same "add bid to bid" rule works.</p>
+<p>Most forward points trade inside an <strong>FX swap</strong>: buy euros spot and sell them back forward, or the reverse, in one deal. A swap moves no exchange risk, because the two legs cancel. It is a way to borrow one currency against another for a period, and banks use it to fund themselves in dollars. A company that just wants a rate for its invoice date deals an <strong>outright forward</strong>: one exchange, on one future date.</p>
+</section>
+
+<section id="vary" data-nav="Change one assumption">
+<h2>Change one assumption</h2>
+<h3>Euro rates rise to match dollars</h3>
+<p>If euros also paid 4.10%, the two routes would grow at the same rate and the forward would equal spot: zero points. The points are only the rate gap.</p>
+<h3>A longer date</h3>
+<p>Over a year the same gap gives about four times the points: 1.0850 × 1.0410 ÷ 1.0200 = 1.1073, or +223 pips. Over very long dates dealers use compounded rates, and the difference from the simple formula grows, but the sign does not change.</p>
+<h3>A pair where the dollar is the base</h3>
+<p>USD/JPY at 155.00, dollars 4.10%, yen 0.50%, 90 days. The quote currency is now yen: F = 155.00 × (1 + 0.0050 × 0.25) ÷ (1 + 0.0410 × 0.25) = <strong>153.62</strong>, points <strong>−138</strong>. The dollar, the higher-rate currency, is again cheaper in the forward; it just shows up as a lower number because the dollar is the base.</p>
+</section>
+
+<section id="turn" data-nav="Your turn">
+<h2>Your turn</h2>
+<div class="prob" id="p-fxf-1">
+<p class="q"><span class="pn">1</span>GBP/USD spot is 1.2700. Dollars earn 4.10% and sterling 3.75%, both on actual over 360 for this problem. Fill in the missing number: the 180-day forward, and its points.</p>
+<details class="sol"><summary>Full solution</summary>
+<p>F = 1.2700 × (1 + 0.0410 × 0.5) ÷ (1 + 0.0375 × 0.5) = 1.2700 × 1.020500 ÷ 1.018750 = <strong>1.27218</strong>.</p>
+<p>Points = <strong>+21.8 pips</strong>. Small, because the rate gap is only 0.35%.</p>
+</details>
+</div>
+<div class="prob" id="p-fxf-2">
+<p class="q"><span class="pn">2</span>USD/JPY spot is 155.00, dollars 4.10%, yen 0.50%. Without a calculator, say whether 90-day forward points are positive or negative, and roughly how many yen. Then compute.</p>
+<details class="hint"><summary>Hint</summary><p>Which currency pays more interest, and is it the base or the quote?</p></details>
+<details class="sol"><summary>Full solution</summary>
+<p>The dollar pays more and is the base, so it is cheaper forward: negative points. Size ≈ 155 × 0.036 × 0.25 = 1.40 yen.</p>
+<p>Exactly: F = 155.00 × 1.00125 ÷ 1.01025 = <strong>153.62</strong>, points <strong>−1.38 yen</strong>, which is −138 pips.</p>
+</details>
+</div>
+<div class="prob" id="p-fxf-3">
+<p class="q"><span class="pn">3</span>With EUR/USD spot 1.0850, dollars 4.10% and euros 2.00%, a dealer will sell you euros 90 days forward at 1.0880. Describe the riskless trade on a €1,000,000 deposit and compute its profit.</p>
+<details class="setup"><summary>Setup</summary><p>Parity says 1.0907. At 1.0880 the forward euro is cheap: buy euros forward. Fund it by borrowing euros today.</p></details>
+<details class="sol"><summary>Full solution</summary>
+<p>Borrow €1,000,000 at 2.00%: you will owe €1,005,000. Sell them spot for $1,085,000 and deposit at 4.10%: you will have $1,096,121.25.</p>
+<p>Buy €1,005,000 forward at 1.0880: it costs $1,093,440.00. Repay the euro loan with them.</p>
+<p>Profit = 1,096,121.25 − 1,093,440.00 = <strong>$2,681.25</strong>.</p>
+</details>
+</div>
+<div class="prob" id="p-fxf-4">
+<p class="q"><span class="pn">4</span>A US pension fund can buy a ten-year German bond at 2.60% or a ten-year Treasury at 4.50%. It will hedge any euros into dollars with rolling three-month forwards, with three-month rates of 4.10% in dollars and 2.00% in euros. Roughly what does the hedged German bond yield, and which is higher?</p>
+<details class="sol"><summary>Full solution</summary>
+<p>Hedging from euros into dollars earns about the short-rate gap: 4.10% − 2.00% = 2.10%. Hedged German yield ≈ 2.60% + 2.10% = <strong>4.70%</strong>, above the Treasury's 4.50%.</p>
+<p>This assumes the short-rate gap stays the same for ten years, which it will not. The hedge is renewed every quarter at whatever the gap is then.</p>
+</details>
+</div>
+</section>
+
+<section id="say" data-nav="Say it">
+<h2>Say it</h2>
+<h3>In 20 seconds</h3>
+<blockquote class="say"><p>A forward is spot adjusted for the interest gap: the higher-rate currency is cheaper forward by about the rate difference over the period. It comes from arbitrage between two riskless routes, so it is a price, not a forecast.</p></blockquote>
+<h3>In 60 seconds, on a desk</h3>
+<p>A client asks: "Why is your three-month euro forward higher than spot? Do you think the euro is going up?"</p>
+<blockquote class="say"><p>No view in it. Dollars pay about 4.1 and euros about 2, so over three months the dollar side earns roughly half a percent more. The forward gives that back through the rate, so the euro is about 57 pips dearer at three months. If I quoted you less, someone could borrow dollars, buy and deposit euros, sell them forward to me and lock in a profit. Whether the euro is actually higher in three months is a separate question.</p></blockquote>
+<h3>The objection</h3>
+<p>"Then forwards are useless for predicting anything."</p>
+<p>For the level of the exchange rate, mostly yes. But forward points are a clean readout of the interest gap the market expects, and a change in them tells you the market has repriced one of the two central banks. A credible alternative use: the forward is the right benchmark for a hedger, because it is the rate you can actually lock in. What would change your mind about using it as a forecast is evidence that high-rate currencies fall by the rate gap on average. They tend not to, which is why the next step on carry exists.</p>
+</section>
+
+<section id="close" data-nav="Close the loop">
+<h2>Close the loop</h2>
+<p><strong>From memory, in two sentences:</strong> which currency is cheaper in the forward, and why is that not a prediction about where spot will be?</p>
+<p><strong>Next problem.</strong> An Indonesian importer owes two million dollars in 90 days and has already set its rupiah prices. What it locks in by hedging, and what it gives up, is <a data-s-link href="?chapter=fx-invoice">{{S:fx-invoice}}</a>.</p>
+<p><strong>If something did not hold.</strong> For the "two routes pay the same" argument in rates, reread <a data-s-link href="?chapter=forwards">{{S:forwards}}</a>. For the day count, <a data-s-link href="?chapter=overnight-rates#arbitrage">{{S:overnight-rates}}</a>.</p>
+<h3>Where this sits on the site</h3>
+<ul>
+<li><a href="know.html#k-5-fx">Know cold, section 5: FX</a>, forwards and interest parity.</li>
+<li><a href="know.html#g-fx">Glossary: FX</a> for swap, NDF and basis.</li>
+</ul>
+<h3>Reading companions</h3>
+<ul class="src">
+<li>Every rate and quote in this chapter is illustrative, and both currencies use actual days over 360 to keep the arithmetic visible.</li>
+</ul>
+</section>

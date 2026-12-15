@@ -5,7 +5,7 @@ import re, json, html, math, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/study-preview/"
 OUT = os.path.join(ROOT, "assets/study/")
-VER = "20261214r"
+VER = "20261215a"
 
 # ------------------------------------------------------------------ bond arithmetic (used by the figures and the self-check)
 def price(c, y, n, f=1):
@@ -214,7 +214,21 @@ MATH = [
       question="A $20 million ten-year position: the price is down twelve ticks, then the yield is up six basis points. How many dollars is each, and why are the two sums different?",
       aliases=["mental math", "DV01 per million", "ticks to dollars", "basis points to ticks", "notional", "market value", "face value", "fast check", "order of magnitude", "sanity check", "risk per million", "how many ticks is a basis point"]),
 ]
-ALL = {c["id"]: c for c in MATH + RATES + MACRO + STRUCT}
+FX = [
+ dict(id="fx-quotes", n=0, kind="Chapter", title="Which way does a currency price run?",
+      question="A dealer shows EUR/USD 1.0850/52 and a client sells five million euros. Which number, how many dollars, and what does the round trip cost?",
+      aliases=["base currency", "quote currency", "terms currency", "pip", "pips", "big figure", "FX bid offer", "cross rate", "invert a quote", "EUR/JPY", "USD/IDR", "USD/SGD", "how to read an FX quote", "pip value", "currency pair", "yours mine FX"]),
+ dict(id="fx-forwards", n=0, kind="Chapter", title="Why is the euro dearer three months from now?",
+      question="Spot EUR/USD is 1.0850, dollars earn 4.10% and euros 2.00%. What is the three-month forward, and why is it not a forecast?",
+      aliases=["FX forward", "forward points", "covered interest parity", "CIP", "interest rate parity", "FX swap", "outright forward", "hedged yield", "hedging cost", "forward premium", "forward discount", "is a forward a forecast"]),
+ dict(id="fx-invoice", n=0, kind="Chapter", title="An importer owes $2 million in 90 days. Hedge it or not?",
+      question="An Indonesian importer has sold goods for Rp 37.8 billion and owes USD 2 million in 90 days. What does each choice cost if the rupiah moves?",
+      aliases=["USD/IDR hedge", "rupiah", "importer hedge", "exporter hedge", "break-even exchange rate", "NDF", "non-deliverable forward", "DNDF", "JISDOR", "hedge ratio", "currency option for a company", "roll a forward", "corporate FX hedging", "underlying document"]),
+ dict(id="fx-carry", n=0, kind="Chapter", title="What does a carry trade earn, and when does it pay it all back?",
+      question="Sell $10 million against rupiah three months forward at 17,884 with spot at 17,800. What do you earn if nothing moves, and how far can the rupiah fall?",
+      aliases=["carry trade", "yen carry trade", "uncovered interest parity", "UIP", "forward premium puzzle", "cross-currency basis", "dollar funding", "August 2024", "carry unwind", "intervention", "triple intervention", "FX reserves", "carry to volatility", "funding currency"]),
+]
+ALL = {c["id"]: c for c in MATH + RATES + MACRO + STRUCT + FX}
 # The reading path: one numbered sequence. Each step relies only on steps before it.
 PATH = [
  ("Numbers and quotes", "Start here. The units and price conventions every later step assumes.",
@@ -227,6 +241,8 @@ PATH = [
   ["overnight-rates", "forwards", "futures-probability", "cpi-case", "data-release", "reaction-functions"]),
  ("Holding, financing and hedging", "What a position costs to keep, other ways to shed rate risk, and where reserves come from.",
   ["carry-roll", "swaps-real", "balance-sheet"]),
+ ("Currencies", "How a pair is quoted, how a forward comes from two interest rates, and what a company or a carry trader does with both.",
+  ["fx-quotes", "fx-forwards", "fx-invoice", "fx-carry"]),
 ]
 assert sorted(i for _, _, ids in PATH for i in ids) == sorted(ALL), "every chapter must be on the path exactly once"
 STEP = {}
@@ -243,7 +259,7 @@ BOOK = [
  (2, "Mental math", ["@units", "@quotes", "@fast-checks"], None),
  (3, "Macroeconomics", ["@overnight-rates", "@balance-sheet", "@data-release", "@reaction-functions"], "k-3-macro-data-and-central-banks"),
  (4, "Rates and fixed income", ["@price-and-yield", "@dv01", "@curve-risk", "@forwards", "@futures-probability", "@cpi-case", "@carry-roll", "@swaps-real"], "k-4-rates-and-fixed-income"),
- (5, "FX", ["Base and quote, bid and offer from both sides", "Forward points and covered parity", "A USD/IDR invoice, hedged and unhedged", "Carry, basis and intervention"], "k-5-fx"),
+ (5, "FX", ["@fx-quotes", "@fx-forwards", "@fx-invoice", "@fx-carry"], "k-5-fx"),
  (6, "Credit", ["A bond's spread and what it pays for", "Default, recovery and the capital structure", "CDS, the basis and index hedges"], "k-6-credit"),
  (7, "Equities and derivatives", ["Earnings, multiples and discount rates", "Forwards, futures and option payoffs", "Parity, the Greeks and volatility", "A right call that loses after earnings"], "k-7-options-and-derivatives"),
  (8, "Structuring and securitized products", ["A note as a bond plus an option", "Pools, waterfalls and subordination", "Prepayment, extension and negative convexity"], "k-8-structuring-and-securitized-products"),
