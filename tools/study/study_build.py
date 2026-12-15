@@ -5,7 +5,7 @@ import re, json, html, math, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/study-preview/"
 OUT = os.path.join(ROOT, "assets/study/")
-VER = "20261214n"
+VER = "20261214p"
 
 # ------------------------------------------------------------------ bond arithmetic (used by the figures and the self-check)
 def price(c, y, n, f=1):
@@ -189,14 +189,29 @@ MACRO = [
       question="Payrolls beat the forecast by 30,000 and the two-year yield fell. Which number was the market actually reading?",
       aliases=["payrolls", "nonfarm payrolls", "jobs report", "consensus", "revisions", "event sheet", "economic calendar", "surprise", "base effect", "annualized", "month on month", "year on year", "unemployment rate", "PMI", "PCE", "how to read a data release"]),
 ]
+MACRO.append(dict(id="reaction-functions", n=3, kind="Chapter", title="Why do central banks react differently to the same news?",
+      question="Oil rises 20% and the dollar gains 3%. Which central bank does nothing, which defends its currency, and which sets no interest rate at all?",
+      aliases=["reaction function", "Taylor rule", "real rate", "mandate", "dual mandate", "Bank Indonesia", "MAS", "Monetary Authority of Singapore", "S$NEER", "basket band crawl", "Bank of Japan", "ECB", "pass-through", "imported inflation", "look through", "emerging market central bank", "rupiah"]))
+STRUCT = [
+ dict(id="order-to-settlement", n=1, kind="Chapter", title="What happens between \"done\" and owning the bond?",
+      question="A client sells $50 million of bonds to a dealer at 10:02. What has the dealer made, when does the cash move, and what can still go wrong?",
+      aliases=["trade lifecycle", "settlement", "T+1", "clearing", "clearing house", "delivery versus payment", "fail", "32nds", "thirty-seconds", "sales and trading roles", "principal", "edge", "bid offer", "middle office", "confirmation", "what does a trader do"]),
+ dict(id="venues", n=2, kind="Chapter", title="Who sees your order before it trades?",
+      question="You buy 5,000 shares at the market with the offer at 100.02 and pay 100.032 on average. Why, and what would five dealers have learned instead?",
+      aliases=["order book", "limit order", "market order", "RFQ", "request for quote", "agency", "principal", "broker", "price time priority", "queue", "market impact", "information leakage", "winner's curse", "iceberg", "implementation shortfall", "walking the book"]),
+ dict(id="dealer-pnl", n=3, kind="Chapter", title="How does a dealer earn the spread and still lose money?",
+      question="Five client trades, each at the dealer's own bid or offer, and a loss of $17,000 at the close. What happened?",
+      aliases=["adverse selection", "inventory risk", "spread", "bid-ask spread", "market maker P&L", "informed trader", "toxic flow", "front running", "skew", "why are spreads wide", "blotter", "edge", "round trip", "high yield spread"]),
+]
 GROUPS = [("Rates and the yield curve", "Read in order. Each chapter uses the one before it.", RATES),
-          ("Macroeconomics", "How central banks and the data they watch move the front of the curve. Read the overnight rates primer first.", MACRO)]
+          ("Macroeconomics", "How central banks and the data they watch move the front of the curve. Read the overnight rates primer first.", MACRO),
+          ("Market structure", "How a trade gets done, who sees it, and what a dealer is paid for. No prerequisites beyond the first rates chapter.", STRUCT)]
 
 
 BOOK = [
- (1, "Market structure", ["Follow one customer order from sales to settlement", "Agency or principal, order book or request for quote", "How a dealer earns the spread and still loses on the day"], "k-1-market-structure-and-the-trading-floor"),
+ (1, "Market structure", ["@order-to-settlement", "@venues", "@dealer-pnl"], "k-1-market-structure-and-the-trading-floor"),
  (2, "Mental math", ["Decimals, percents and basis points", "Points, 32nds and FX pips", "Notional against market value, and fast checks"], None),
- (3, "Macroeconomics", ["@overnight-rates", "@balance-sheet", "@data-release", "How different central banks react"], "k-3-macro-data-and-central-banks"),
+ (3, "Macroeconomics", ["@overnight-rates", "@balance-sheet", "@data-release", "@reaction-functions"], "k-3-macro-data-and-central-banks"),
  (4, "Rates and fixed income", ["@price-and-yield", "@dv01", "@curve-risk", "@forwards", "@futures-probability", "@cpi-case", "@carry-roll", "@swaps-real"], "k-4-rates-and-fixed-income"),
  (5, "FX", ["Base and quote, bid and offer from both sides", "Forward points and covered parity", "A USD/IDR invoice, hedged and unhedged", "Carry, basis and intervention"], "k-5-fx"),
  (6, "Credit", ["A bond's spread and what it pays for", "Default, recovery and the capital structure", "CDS, the basis and index hedges"], "k-6-credit"),

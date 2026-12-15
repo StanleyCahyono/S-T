@@ -13,7 +13,7 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function store() { try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && v.v === 1 ? v : { v: 1 }; } catch (e) { return { v: 1 }; } }
   function keep(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private mode: reading still works */ } }
-  var SHORT = { "Rates and the yield curve": "Rates", "Macroeconomics": "Macro" };
+  var SHORT = { "Rates and the yield curve": "Rates", "Macroeconomics": "Macro" };  // other groups show their full name
   function label(c) { return (SHORT[c.group] || c.group) + " · " + (c.kind === "Primer" ? "Primer" : c.kind + " " + c.n); }
 
   // ------------------------------------------------------------ route: study.html?chapter=<id>#<section>
