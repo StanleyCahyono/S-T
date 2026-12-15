@@ -750,12 +750,18 @@ window.TRACKER = {
    "section": "Evening checks: the six open relearn items, four mixed questions and one interview question",
    "level": "4 of 6 cleared: adverse selection, rate scare vs risk-off, hedging a long bond, what is left after a rate hedge. Still open: the overnight rates and interview answer order. Interview answer about 7 of 10 on the first take",
    "solid": "Paying fixed to hedge a long bond, a short put's positive delta, the bull steepener, the stock and bond cushion failing in a rate scare. In the interview answer: the net loss of $1.05 million including the swap's loss, and checking margin before hedging"
+  },
+  {
+   "date": "15 Dec",
+   "section": "Full review: the 2 open relearn items, then sections 1, 3, 4, 7 and clearing (20 questions)",
+   "level": "Section 1: 5 of 5 questions. Section 3: data releases and other central banks up from 2 to 3 of 5. Section 4: price and yield, STRIPS and clearing up from 3 to 4 of 5. Section 7: greeks, volatility and forwards vs futures up to 4 of 5; put-call parity on a second go. Relearn: the overnight rates cleared; answer order still open",
+   "solid": "Principal inventory and its risks, T+1 and T+2 dates, stop vs stop-limit vs a put, \"yours\", payrolls and core CPI and PCE against consensus, ECB deposit rate, yield above coupon below par, DV01 P&L and the 2s10s hedge leaving curve risk, STRIPS duration, initial vs variation margin, a forward over a future for one payment, a short call's delta and short gamma unprompted, the long straddle and the vol crush. Missed first time: bull vs bear on a weak jobs report, the dollar's direction, the MAS slope, the legs of a parity arbitrage, why fed funds trades below IORB"
   }
  ],
  "relearn": [
   {
    "t": "Section 3: the overnight rates. Fed funds is bank to bank and unsecured; SOFR is secured against Treasuries; IORB steers fed funds, the reverse repo rate is the floor and the discount rate is the ceiling",
-   "d": false
+   "d": true
   },
   {
    "t": "Interview answers: follow the order of the question. Position, what moved, effect on price and P&amp;L with a number, the hedge, what remains",
@@ -856,6 +862,26 @@ window.TRACKER = {
   {
    "t": "Section 3: Bank Indonesia and MAS. The BI-Rate (renamed from the 7-day reverse repo rate in December 2023), with rupiah stability as the second goal; MAS steers the exchange rate, not an interest rate",
    "d": true
+  },
+  {
+   "t": "Section 3: why fed funds trades below IORB. The Federal Home Loan Banks hold cash but cannot earn IORB, so they lend in fed funds above the ON RRP floor; banks borrow from them and park the cash at IORB",
+   "d": false
+  },
+  {
+   "t": "Section 3: bull or bear. Yields down means prices up, a bull move. A weak payrolls print is a bull steepener (the 2-year falls most), and the dollar falls because US rates drop against everyone else's",
+   "d": false
+  },
+  {
+   "t": "Section 3: MAS tightens with the slope of the Singapore dollar band, or by re-centring its level higher. The width only sets how far the currency can swing",
+   "d": false
+  },
+  {
+   "t": "Section 7: put-call parity arbitrage. Put too rich: sell the put, buy the call, short the stock (a reversal), locking in the gap. The mirror, when the call is rich, is a conversion",
+   "d": false
+  },
+  {
+   "t": "Interview language: \"buy protection\" means buying a CDS. A rates hedge sells DV01 (short futures or pay fixed), sized in DV01, not face amount",
+   "d": false
   }
  ],
  "notes": [
