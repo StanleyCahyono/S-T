@@ -1,0 +1,163 @@
+<section id="predict" data-nav="Before you read">
+<h2>Before you read</h2>
+<div class="ask">
+<p>Two things happen to a $20 million holding of a ten-year bond in one morning. First you are told "the price is down twelve ticks". Later you are told "the yield is up six basis points".</p>
+<p><strong>Decide first.</strong> You have ten seconds for each. Roughly how many dollars is each move? Are they about the same size, or is one much larger? And do you use the same calculation for both?</p>
+</div>
+<p>This step adds nothing new. It takes the quoting conventions of {{S:quotes}} and the risk numbers of {{S:dv01}} and drills them until the dollar size of a move is something you see and not something you work out. It is short, it is mostly practice, and it exists because the next steps assume the conversions cost you no attention.</p>
+</section>
+
+<section id="need" data-nav="What you need first">
+<h2>What you need first</h2>
+<ol class="diag">
+<li>What is one thirty-second worth on $1 million of face?
+<details><summary>Check</summary><p>$312.50. A point is $10,000 and there are 32 thirty-seconds in a point. From <a data-s-link href="?chapter=quotes#32nds">{{S:quotes}}</a>.</p></details></li>
+<li>What is the DV01 of $1 million of a ten-year bond near a 4% yield?
+<details><summary>Check</summary><p>About $820: the position gains or loses roughly $820 when the yield moves one basis point. From <a data-s-link href="?chapter=dv01#vary">{{S:dv01}}</a>.</p></details></li>
+</ol>
+</section>
+
+<section id="two-questions" data-nav="Two different questions">
+<h2>A price move and a yield move are different questions</h2>
+<p>The opening gave the same event in two languages. They need different arithmetic, and mixing them is the commonest slip of all.</p>
+<p><strong>A price move</strong> is already in units of value. Twelve thirty-seconds is twelve thirty-seconds of a point on any bond, whatever its maturity. To get dollars you need only the face amount.</p>
+<ol class="steps">
+<li>One thirty-second on $20 million: 20 × 312.50 = $6,250.</li>
+<li>Twelve of them: <strong>$75,000</strong>.</li>
+</ol>
+<p><strong>A yield move</strong> is not in units of value. Six basis points means very different things for a two-year bond and a thirty-year one. To get dollars you need the bond's sensitivity, its DV01.</p>
+<ol class="steps">
+<li>DV01 on $20 million of the ten-year: 20 × 820 = $16,400 per basis point.</li>
+<li>Six basis points: <strong>$98,400</strong>.</li>
+</ol>
+<p>So the two moves are similar in size but not the same, and the second is larger. They would be the same event only if six basis points on this bond happened to equal twelve ticks. It does not: it equals nearly sixteen, as the next section shows.</p>
+<div class="pair">
+<div class="bad"><h3>The tempting wrong answer</h3><p>"The yield rose 6 basis points, so the price fell 0.06 points: $12,000 on $20 million."</p><p>The first mistaken step is treating a basis point of yield as a hundredth of a point of price. For a ten-year bond one basis point of yield is about eight hundredths of a point. The answer is eight times too small.</p></div>
+</div>
+</section>
+
+<section id="table" data-nav="Four numbers to know">
+<h2>Four numbers to know</h2>
+<p>For bonds priced near 100 and yields near 4%, the sensitivities per $1 million of face are roughly these. They are rounded for mental use, and they shrink a little as yields rise.</p>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Maturity</th><th class="n">DV01 per $1 million</th><th class="n">One basis point in price points</th><th class="n">One basis point in thirty-seconds</th></tr></thead>
+<tbody>
+<tr><td>Two years</td><td class="n">$190</td><td class="n">0.019</td><td class="n">0.6</td></tr>
+<tr><td>Five years</td><td class="n">$450</td><td class="n">0.045</td><td class="n">1.4</td></tr>
+<tr><td>Ten years</td><td class="n">$820</td><td class="n">0.082</td><td class="n">2.6</td></tr>
+<tr><td>Thirty years</td><td class="n">$1,740</td><td class="n">0.174</td><td class="n">5.6</td></tr>
+</tbody></table></div>
+<p>The second column follows from the first. A point on $1 million is $10,000, so $820 is 0.082 of a point. The third column multiplies by 32. Read across the ten-year row: one basis point of yield is about two and a half ticks of price. Six basis points is about sixteen ticks, which is why the yield move in the opening was larger than the twelve-tick price move.</p>
+<p>The pattern down the first column is also worth holding: the DV01 per million is a little less than $100 times the maturity for short bonds, and falls further behind for long ones, because long bonds return much of their value through coupons before maturity. That gives you a check on any number someone quotes you: a "five-year DV01 of $4,500 per million" is ten times too large on sight.</p>
+</section>
+
+<section id="method" data-nav="The ten-second method">
+<h2>The ten-second method</h2>
+<p>Every conversion in this step is two multiplications. Say them aloud in the same order each time.</p>
+<ol>
+<li><strong>The value of one unit on your size.</strong> For a price move, $312.50 per tick per million, or $10,000 per point per million. For a yield move, the DV01 per million from the table.</li>
+<li><strong>Times the number of units.</strong> Ticks, points or basis points.</li>
+</ol>
+<p>Then one check: is the sign right? You are long, so a lower price or a higher yield is a loss.</p>
+<p>Worked aloud: "Seventy-five million fives, yield up four." One basis point: 75 × 450. Do 75 × 400 = 30,000 and 75 × 50 = 3,750, so $33,750. Times four: <strong>$135,000</strong>, a loss if long. Check through price: four basis points is 4 × 0.045 = 0.18 points, and a point on $75 million is $750,000, so 0.18 × 750,000 = $135,000.</p>
+<p>Rounding is allowed and encouraged. "About 34 thousand a basis point, so about 135" is a better answer in a conversation than silence followed by $135,000.00.</p>
+</section>
+
+<section id="mv" data-nav="Face or market value">
+<h2>Face or market value?</h2>
+<p>The table assumed prices near 100. When a bond trades far from 100, two amounts that were equal come apart, and you have to know which one a calculation wants.</p>
+<ul>
+<li><strong>A price move in points or ticks</strong> applies to <em>face</em>. A thirty-second on $40 million of face is $12,500 whether the bond is at 85 or at 115.</li>
+<li><strong>A percentage change in value</strong> applies to <em>market value</em>. A bond at 85 with $40 million of face is worth $34 million, and 1% of that is $340,000, not $400,000.</li>
+<li><strong>DV01 from a duration</strong> applies to <em>market value</em>, as {{S:dv01}} showed. With a modified duration of 6: 6 × 34,000,000 × 0.0001 = $20,400 per basis point. Using face would give $24,000, an overstatement of nearly a fifth.</li>
+</ul>
+<p>The per-million numbers in the table already have this built in for bonds near par, which is why they are convenient and why they must not be used for a bond at 85 without adjustment.</p>
+</section>
+
+<section id="vary" data-nav="Change one assumption">
+<h2>Change one assumption</h2>
+<h3>A different maturity, the same yield move</h3>
+<p>Fifteen basis points on $30 million of two-years: 30 × 190 × 15 = $85,500. Two basis points on $150 million of thirty-years: 150 × 1,740 × 2 = $522,000. The second move is a seventh of the size in yield and six times the size in dollars. The number of basis points tells you almost nothing until you know the maturity and the amount.</p>
+<h3>A percentage instead of dollars</h3>
+<p>Modified duration gives the percentage directly: a ten-year bond with a duration of about 8.2 loses about 8.2 × 0.25 = 2% of its value when yields rise 25 basis points. That is the quick answer to "how much does a ten-year fall if yields go up a quarter point?" when no position size is given.</p>
+<h3>A large move</h3>
+<p>For a move of 100 basis points the straight-line answer overstates a loss and understates a gain, as the table in {{S:dv01}} showed. Mental arithmetic gives the first-order number. For a large move, say "roughly, before convexity".</p>
+<h3>The obvious trade that loses</h3>
+<p>A junior is asked for the risk on a new $50 million ten-year position and answers "$820". That is the figure per million, and the position's risk is $41,000 per basis point. The desk sizes its hedge on the number it is given. An answer without its scale attached is the most expensive kind of small mistake.</p>
+</section>
+
+<section id="turn" data-nav="Your turn">
+<h2>Your turn</h2>
+<p>Ten seconds each, aloud, then check. You are long in every case.</p>
+<div class="prob" id="p-fc-1">
+<p class="q"><span class="pn">1</span>$80 million of bonds, price down three ticks. Then: $15 million of bonds, price down half a point. Which is the larger loss?</p>
+<details class="sol"><summary>Full solution</summary>
+<p>Three ticks on $80 million: 80 × 312.50 = $25,000 a tick, so <strong>$75,000</strong>.</p>
+<p>Half a point on $15 million: a point is $150,000, so <strong>$75,000</strong>.</p>
+<p>They are the same. No maturity was needed for either, because both moves were stated in price.</p>
+</details>
+</div>
+<div class="prob" id="p-fc-2">
+<p class="q"><span class="pn">2</span>$30 million of the two-year, yield up 15 basis points. $20 million of the ten-year, yield up 6. $10 million of the thirty-year, yield up 4. Give the three losses.</p>
+<details class="sol"><summary>Full solution</summary>
+<p>Two-year: 30 × 190 = $5,700 a basis point; × 15 = <strong>$85,500</strong>.</p>
+<p>Ten-year: 20 × 820 = $16,400; × 6 = <strong>$98,400</strong>.</p>
+<p>Thirty-year: 10 × 1,740 = $17,400; × 4 = <strong>$69,600</strong>.</p>
+<p>The largest yield move produced the middle loss, and the smallest position in dollars of face has the largest risk per basis point.</p>
+</details>
+</div>
+<div class="prob" id="p-fc-3">
+<p class="q"><span class="pn">3</span>A ten-year bond's yield rises 5 basis points. About how many ticks does its price fall? A two-year's yield rises 5 basis points. About how many ticks?</p>
+<details class="hint"><summary>Hint</summary><p>Use the last column of the table.</p></details>
+<details class="sol"><summary>Full solution</summary>
+<p>Ten-year: 5 × 2.6 = <strong>about 13 ticks</strong>.</p>
+<p>Two-year: 5 × 0.6 = <strong>about 3 ticks</strong>.</p>
+<p>The same move in yield is four times the move in price for the longer bond. This is why short bonds are often quoted to a quarter of a thirty-second: a whole tick is a large move for them.</p>
+</details>
+</div>
+<div class="prob" id="p-fc-4">
+<p class="q"><span class="pn">4</span>You hold $40 million face of a bond priced at 85 with a modified duration of 6. The bond matures in eight years and pays a 2% coupon. Its yield rises 10 basis points. Estimate the loss. Then say what the loss would be if the price simply fell four ticks.</p>
+<details class="sol"><summary>Full solution</summary>
+<p>Market value: 40,000,000 × 0.85 = $34 million. DV01 = 6 × 34,000,000 × 0.0001 = $20,400.</p>
+<p>Ten basis points: <strong>$204,000</strong>.</p>
+<p>Four ticks: a tick on $40 million of face is $12,500, so <strong>$50,000</strong>. Ticks apply to face, and the price level does not enter.</p>
+<p>The maturity and coupon were not needed once the duration was given. If you answered $240,000 for the first part, you used face where market value belongs.</p>
+</details>
+</div>
+<div class="prob" id="p-fc-5">
+<p class="q"><span class="pn">5</span>Three statements arrive from a colleague. One is impossible on sight. Which, and why? (a) "DV01 on our $25 million of fives is about eleven thousand." (b) "Tens fell a point, so we are down eight hundred thousand on our $80 million." (c) "The two-year yield rose 10 basis points, so our $10 million lost about nineteen thousand dollars a basis point."</p>
+<details class="sol"><summary>Full solution</summary>
+<p>(a) 25 × 450 = $11,250. Plausible.</p>
+<p>(b) A point on $80 million is $800,000. Correct.</p>
+<p>(c) <strong>Impossible.</strong> $10 million of two-years carries about 10 × 190 = $1,900 per basis point, not $19,000. The total loss for 10 basis points is about $19,000; the colleague has attached "a basis point" to the total, a factor of ten out. A hedge sized on that sentence would be ten times too large.</p>
+</details>
+</div>
+</section>
+
+<section id="say" data-nav="Say it">
+<h2>Say it</h2>
+<h3>In 20 seconds</h3>
+<blockquote class="say"><p>A price move needs only the face amount: $312.50 a tick per million. A yield move needs the bond's DV01: about 190, 450, 820 and 1,740 per million for twos, fives, tens and thirties. On a ten-year, one basis point is about two and a half ticks.</p></blockquote>
+<h3>In 60 seconds, in an interview</h3>
+<p>You are asked: "You are long fifty million ten-years and yields back up eight. Where are you?"</p>
+<blockquote class="say"><p>Ten-years are about 820 a basis point per million, so 41 thousand a basis point on fifty million. Eight basis points is about 328 thousand, a loss because I am long and yields rose. In price that is roughly 21 ticks, about two thirds of a point, and two thirds of 500 thousand is about 330, which agrees. That is a first-order number; for eight basis points convexity is negligible.</p></blockquote>
+<h3>The objection</h3>
+<p>"These are rounded numbers for one yield level. They will be wrong on the day."</p>
+<p>They will be slightly wrong, and that is the right amount of wrong for their purpose. The exact DV01 comes from the risk system for the specific bond and date. The memorised figure is there to tell you within a second whether the system's number, or a colleague's, is in the right place. A fair refinement is to remember that the figures fall as yields rise and rise as yields fall: at a 5% yield the ten-year is closer to $780 per million than $820. What would make you update them is a large move in the level of rates.</p>
+</section>
+
+<section id="close" data-nav="Close the loop">
+<h2>Close the loop</h2>
+<p><strong>From memory:</strong> the four DV01 figures per million, and how many ticks one basis point is on a ten-year.</p>
+<p><strong>Next problem.</strong> You are long $10 million of the ten-year and want to remove the rate risk using the two-year. The table in this step already tells you roughly how much to sell. Can the hedged book still lose money when both yields fall? That is <a data-s-link href="?chapter=curve-risk">{{S:curve-risk}}</a>.</p>
+<h3>Where this sits on the site</h3>
+<ul>
+<li><a href="know.html#k-4-rates-and-fixed-income">Know cold, section 4: rates and fixed income</a>, where the per-million figures are listed.</li>
+<li><a href="plan.html#modules">Plan: topic 2, mental math</a>.</li>
+<li><a href="log.html#scores">Log: scores</a>, for the daily speed runs.</li>
+</ul>
+<h3>A note on the numbers</h3>
+<ul class="src">
+<li>The DV01 figures are rounded values for bonds priced near 100 at yields near 4%, consistent with the exact calculations in the earlier steps. For any real bond and date they should be recomputed.</li>
+</ul>
+</section>

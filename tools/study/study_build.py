@@ -5,7 +5,7 @@ import re, json, html, math, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/study-preview/"
 OUT = os.path.join(ROOT, "assets/study/")
-VER = "20261214q"
+VER = "20261214r"
 
 # ------------------------------------------------------------------ bond arithmetic (used by the figures and the self-check)
 def price(c, y, n, f=1):
@@ -203,11 +203,24 @@ STRUCT = [
       question="Five client trades, each at the dealer's own bid or offer, and a loss of $17,000 at the close. What happened?",
       aliases=["adverse selection", "inventory risk", "spread", "bid-ask spread", "market maker P&L", "informed trader", "toxic flow", "front running", "skew", "why are spreads wide", "blotter", "edge", "round trip", "high yield spread"]),
 ]
-ALL = {c["id"]: c for c in RATES + MACRO + STRUCT}
+MATH = [
+ dict(id="units", n=0, kind="Chapter", title="How big is one basis point?",
+      question="A rate goes from 4.00% to 4.25%. Is that a quarter of a percent, 25 basis points or more than six percent, and what is it worth on $10 million?",
+      aliases=["basis point", "bp", "percent", "percentage point", "decimal", "day count", "360", "compounding", "rule of 72", "mental math", "units", "annualized", "percent change", "how much is a basis point worth"]),
+ dict(id="quotes", n=0, kind="Chapter", title="How do you read a price on a screen?",
+      question="Three screens show 99-16+, 1.0850 and 95.875. Which is a bond, which a currency and which a rate, and what is the smallest move on each worth?",
+      aliases=["32nds", "thirty-seconds", "tick", "point", "pip", "base currency", "quote currency", "bid", "offer", "spread", "EUR/USD", "USD/JPY", "USD/IDR", "face value", "price per 100", "how to read a bond price", "100 minus rate"]),
+ dict(id="fast-checks", n=0, kind="Drill", title="Can you size a move in ten seconds?",
+      question="A $20 million ten-year position: the price is down twelve ticks, then the yield is up six basis points. How many dollars is each, and why are the two sums different?",
+      aliases=["mental math", "DV01 per million", "ticks to dollars", "basis points to ticks", "notional", "market value", "face value", "fast check", "order of magnitude", "sanity check", "risk per million", "how many ticks is a basis point"]),
+]
+ALL = {c["id"]: c for c in MATH + RATES + MACRO + STRUCT}
 # The reading path: one numbered sequence. Each step relies only on steps before it.
 PATH = [
- ("Bonds and rate risk", "Start here. What a bond is worth, how much it moves, and what a hedge leaves behind.",
-  ["price-and-yield", "dv01", "curve-risk"]),
+ ("Numbers and quotes", "Start here. The units and price conventions every later step assumes.",
+  ["units", "quotes"]),
+ ("Bonds and rate risk", "What a bond is worth, how much it moves, and what a hedge leaves behind.",
+  ["price-and-yield", "dv01", "fast-checks", "curve-risk"]),
  ("How a trade gets done", "Who is on the other side of a trade, who sees it, and what a dealer is paid for.",
   ["order-to-settlement", "venues", "dealer-pnl"]),
  ("Central banks and what the curve prices", "From the overnight rate to forwards, the next meeting, and how to read the data that moves them.",
@@ -227,7 +240,7 @@ def steps(src):
 
 BOOK = [
  (1, "Market structure", ["@order-to-settlement", "@venues", "@dealer-pnl"], "k-1-market-structure-and-the-trading-floor"),
- (2, "Mental math", ["Decimals, percents and basis points", "Points, 32nds and FX pips", "Notional against market value, and fast checks"], None),
+ (2, "Mental math", ["@units", "@quotes", "@fast-checks"], None),
  (3, "Macroeconomics", ["@overnight-rates", "@balance-sheet", "@data-release", "@reaction-functions"], "k-3-macro-data-and-central-banks"),
  (4, "Rates and fixed income", ["@price-and-yield", "@dv01", "@curve-risk", "@forwards", "@futures-probability", "@cpi-case", "@carry-roll", "@swaps-real"], "k-4-rates-and-fixed-income"),
  (5, "FX", ["Base and quote, bid and offer from both sides", "Forward points and covered parity", "A USD/IDR invoice, hedged and unhedged", "Carry, basis and intervention"], "k-5-fx"),
