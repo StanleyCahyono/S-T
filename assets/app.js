@@ -1117,6 +1117,21 @@
   }
   themeWire();
 
+  // ---- phone tab bar: it scrolls sideways, so bring the current page into view and fade the edge that has more
+  (function () {
+    var nav = $(".rail nav"); if (!nav) return;
+    var cur = $('a[aria-current="page"]', nav);
+    function edges() {
+      var max = nav.scrollWidth - nav.clientWidth;
+      nav.classList.toggle("more-l", nav.scrollLeft > 4);
+      nav.classList.toggle("more-r", max - nav.scrollLeft > 4);
+    }
+    function place() { if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2; edges(); }
+    nav.addEventListener("scroll", edges, { passive: true });
+    window.addEventListener("resize", place);
+    place();
+  })();
+
   // ---------------------------------------------------------------- start
   function start() {
     var main = $("#main"); if (main) main.removeAttribute("aria-busy");
