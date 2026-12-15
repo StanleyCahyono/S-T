@@ -344,8 +344,8 @@
     function tiles() {
       var z = zetaStats(), e = (D.eighty || []).slice().reverse(), s = relearnSplit(), f = (D.forecasts || []), h = "";
       if (z) {
-        var zs = D.zeta.map(function (r) { return r.score; });
-        h += '<a class="card tile s3" href="log.html#scores"><span class="tile-h"><span class="chip violet">' + ICON.bolt + '</span>Zetamac</span><span class="big">' + z.best + "<small>best</small></span><p class=\"sub\">" + esc(z.lastDay) + ": " + z.last.join(", ") + "</p>" + spark(zs, "var(--violet)", null, "Zetamac scores, run by run") + "</a>";
+        var zs = zetaDays().map(function (d) { return d.avg; });
+        h += '<a class="card tile s3" href="log.html#scores"><span class="tile-h"><span class="chip violet">' + ICON.bolt + '</span>Zetamac</span><span class="big">' + z.best + "<small>best</small></span><p class=\"sub\">" + esc(z.lastDay) + ": " + z.last.join(", ") + "</p>" + spark(zs, "var(--violet)", null, "Zetamac daily average") + "</a>";
       }
       if (e.length) {
         var es = e.map(function (r) { return r.net; }), ebest = Math.max.apply(null, es);
@@ -467,38 +467,58 @@
       g.addEventListener("mouseleave", function () { tip.classList.remove("on"); }); g.addEventListener("blur", function () { tip.classList.remove("on"); });
     });
   }
+  function zetaDays() {
+    var out = [];
+    (D.zeta || []).forEach(function (r) {
+      var d = out.length && out[out.length - 1].day === r.day ? out[out.length - 1] : null;
+      if (!d) { d = { day: r.day, runs: [] }; out.push(d); }
+      d.runs.push(r.score);
+    });
+    out.forEach(function (d) {
+      d.lo = Math.min.apply(null, d.runs); d.hi = Math.max.apply(null, d.runs);
+      d.avg = d.runs.reduce(function (a, b) { return a + b; }, 0) / d.runs.length;
+    });
+    return out;
+  }
   function zetaChart() {
     var plot = $("#zeta-plot");
-    var z = D.zeta, st = zetaStats(), W = Math.max(300, Math.round(plot.clientWidth || 760)), H = W < 520 ? 220 : 250, L = 34, R = 18, T = 22, B = 34;
-    var narrow = W < 520;
-    $("#zeta-title").textContent = "Zetamac best is " + st.best + "; " + st.lastDay + " averaged " + st.avg;
-    $("#zeta-sub").textContent = "Default settings, 120 seconds · " + st.n + " runs";
-    var lo = Math.floor((Math.min.apply(null, z.map(function (r) { return r.score; })) - 3) / 10) * 10;
-    var hi = Math.ceil((st.best + 3) / 10) * 10;
+    var z = D.zeta, st = zetaStats(), all = zetaDays(), MAXD = 14, days = all.slice(-MAXD), n = days.length, last = days[n - 1];
+    var W = Math.max(300, Math.round(plot.clientWidth || 760)), H = W < 520 ? 220 : 250, L = 34, R = 18, T = 26, B = 34;
+    var narrow = W < 520, padL = narrow ? 34 : 42, padR = narrow ? 34 : 40;
+    $("#zeta-title").textContent = "Zetamac averaged " + one(last.avg) + " on " + last.day + "; best run is " + st.best;
+    $("#zeta-sub").textContent = "Dot is the day's average, the bar its lowest to highest run · " + (all.length > MAXD ? "last " + MAXD + " days of " + all.length : st.n + " runs of 120 seconds");
+    var lo = Math.floor((Math.min.apply(null, days.map(function (d) { return d.lo; })) - 3) / 10) * 10;
+    var hi = Math.ceil((Math.max.apply(null, days.map(function (d) { return d.hi; })) + 3) / 10) * 10;
     var y = function (v) { return T + (H - T - B) * (1 - (v - lo) / (hi - lo)); };
-    var days = []; z.forEach(function (r) { if (days.indexOf(r.day) < 0) days.push(r.day); });
-    var step = (W - L - R - 24) / (z.length - 1 + (days.length - 1) * 0.6);
-    var pts = z.map(function (r, i) { return { r: r, x: L + 14 + i * step + days.indexOf(r.day) * step * 0.6, y: y(r.score) }; });
-    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Zetamac scores by run, grouped by day. Best ' + st.best + '.">';
+    var x0 = L + padL, x1 = W - R - padR, gap = n > 1 ? (x1 - x0) / (n - 1) : 0;
+    var x = function (i) { return n > 1 ? x0 + i * gap : (x0 + x1) / 2; };
+    var rad = n > 1 ? Math.max(3, Math.min(narrow ? 4.5 : 5.5, gap / 3)) : 5.5, cap = Math.max(3, Math.min(5, gap / 4 || 5));
+    var every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor((x1 - x0) / (narrow ? 40 : 52)))));
+    var bestIdx = -1; days.forEach(function (d, i) { if (d.hi === st.best) bestIdx = i; });
+    var pts = days.map(function (d, i) {
+      return { d: d, x: x(i), y: y(d.avg), html: "<b>" + one(d.avg) + " average</b> · " + esc(d.day) + "<br>" + (d.runs.length > 1 ? d.runs.length + " runs: " + d.runs.join(", ") : "1 run: " + d.runs[0]) };
+    });
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Zetamac daily average, with each day\'s lowest and highest run. Latest average ' + one(last.avg) + "; best run " + st.best + '.">';
     for (var g = lo; g <= hi; g += 10) s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + "</text>";
-    var base = z[0].score;
-    s += '<line class="ref" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(base) + '" y2="' + y(base) + '"/>';
-    days.forEach(function (d) {
-      var dp = pts.filter(function (p) { return p.r.day === d; });
-      s += '<polyline class="ln" points="' + dp.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") + '"/>';
-      var mid = dp.reduce(function (a, p) { return a + p.x; }, 0) / dp.length;
-      s += '<text x="' + mid.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + esc(narrow ? d.split(" ")[0] : d) + "</text>";
-    });
-    var bestIdx = -1; pts.forEach(function (p, i) { if (p.r.score === st.best) bestIdx = i; });
+    var shownMonth = "";
+    var wk = 'stroke="var(--violet)" stroke-width="2" stroke-linecap="round" opacity=".4"';
     pts.forEach(function (p, i) {
-      var hiP = i === bestIdx || i === pts.length - 1;
-      p.html = "<b>" + p.r.score + "</b> · " + esc(p.r.day) + ", run " + p.r.run;
-      s += '<g tabindex="0" data-i="' + i + '"><circle class="pt' + (hiP ? " hi" : "") + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (narrow ? 4.5 : 5.5) + '"/><circle class="hit" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="15"/></g>';
-      if (hiP || i === 0) s += '<text class="v" x="' + p.x.toFixed(1) + '" y="' + (p.y - 12).toFixed(1) + '" text-anchor="middle">' + p.r.score + "</text>";
+      var d = p.d, X = p.x.toFixed(1);
+      if (d.hi > d.lo) s += "<line " + wk + ' x1="' + X + '" x2="' + X + '" y1="' + y(d.hi).toFixed(1) + '" y2="' + y(d.lo).toFixed(1) + '"/><line ' + wk + ' x1="' + (p.x - cap).toFixed(1) + '" x2="' + (p.x + cap).toFixed(1) + '" y1="' + y(d.hi).toFixed(1) + '" y2="' + y(d.hi).toFixed(1) + '"/><line ' + wk + ' x1="' + (p.x - cap).toFixed(1) + '" x2="' + (p.x + cap).toFixed(1) + '" y1="' + y(d.lo).toFixed(1) + '" y2="' + y(d.lo).toFixed(1) + '"/>';
+      if (i % every === (n - 1) % every) {
+        var mo = d.day.split(" ")[1], firstOfMonth = mo !== shownMonth; shownMonth = mo;
+        s += '<text x="' + X + '" y="' + (H - 10) + '" text-anchor="middle">' + esc(narrow && !firstOfMonth ? d.day.split(" ")[0] : d.day) + "</text>";
+      }
     });
-    s += '<text x="' + (L + 4) + '" y="' + (y(base) + 15) + '">Baseline ' + base + "</text></svg>";
-    if (narrow) s = s.replace("</svg>", '<text x="2" y="' + (H - 10) + '">Dec</text></svg>');
-    plot.innerHTML = s + '<div class="tip" role="status"></div>';
+    if (n > 1) s += '<polyline class="ln" style="opacity:1" points="' + pts.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") + '"/>';
+    var slot = n > 1 ? gap : x1 - x0;
+    pts.forEach(function (p, i) {
+      s += '<g tabindex="0" data-i="' + i + '"><circle class="pt' + (i === n - 1 ? " hi" : "") + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + rad.toFixed(1) + '"/><rect class="hit" x="' + (p.x - slot / 2).toFixed(1) + '" y="' + T + '" width="' + slot.toFixed(1) + '" height="' + (H - T - B) + '"/></g>';
+    });
+    if (n > 1) s += '<text class="v" x="' + (pts[0].x - rad - 5).toFixed(1) + '" y="' + (pts[0].y + 4).toFixed(1) + '" text-anchor="end">' + one(days[0].avg) + "</text>";
+    s += '<text class="v" x="' + (pts[n - 1].x + rad + 5).toFixed(1) + '" y="' + (pts[n - 1].y + 4).toFixed(1) + '">' + one(last.avg) + "</text>";
+    if (bestIdx >= 0) s += '<text x="' + pts[bestIdx].x.toFixed(1) + '" y="' + (y(st.best) - 8).toFixed(1) + '" text-anchor="middle">Best ' + st.best + "</text>";
+    plot.innerHTML = s + '</svg><div class="tip" role="status"></div>';
     tipFor(plot, W, pts);
   }
   function eightyChart() {
