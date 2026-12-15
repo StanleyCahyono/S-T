@@ -37,7 +37,7 @@
 <li><strong>The middle office and operations.</strong> They check that both sides recorded the same trade, compute the cash due, and instruct the movement of bonds and money.</li>
 <li><strong>The clearing house and the custodians</strong>, which stand between the two firms and move the bond and the cash.</li>
 </ul>
-<p>The bank here is acting as <em>principal</em>: it buys the bond itself, at its own risk, and hopes to sell it later at a higher price. The alternative, acting as <em>agent</em> and finding another buyer for a commission, is the subject of the next chapter.</p>
+<p>The bank here is acting as <em>principal</em>: it buys the bond itself, at its own risk, and hopes to sell it later at a higher price. The alternative, acting as <em>agent</em> and finding another buyer for a commission, is the subject of {{S:venues}}.</p>
 </section>
 
 <section id="trade" data-nav="The trade">
@@ -53,7 +53,7 @@
 <div class="pair">
 <div class="bad"><h3>The tempting wrong answer</h3><p>"The bank bought at 99-16 and the offer is 99-18, so it has made two thirty-seconds: $31,250."</p><p>The first mistaken step is valuing the position at the price the bank would like to sell at. Nobody has agreed to pay 99-18. Positions are marked at the mid, and even that is a convention, not a bid.</p></div>
 </div>
-<p>The trader is now long $50 million of a ten-year bond. From chapter 2 of the rates sequence, that is roughly 50 × $820 = $41,000 per basis point. One basis point on a ten-year is worth about 2.6 thirty-seconds, so the entire edge is gone if yields rise by less than half a basis point. This is why what happens in the next few minutes matters more than the price of the trade.</p>
+<p>The trader is now long $50 million of a ten-year bond. From {{S:dv01}}, that is roughly 50 × $820 = $41,000 per basis point. One basis point on a ten-year is worth about 2.6 thirty-seconds, so the entire edge is gone if yields rise by less than half a basis point. This is why what happens in the next few minutes matters more than the price of the trade.</p>
 </section>
 
 <section id="hedge" data-nav="The next ten minutes">
@@ -61,7 +61,7 @@
 <p>The trader has three choices, usually used in combination.</p>
 <ul>
 <li><strong>Sell the bond on.</strong> Another client may want to buy; the salesperson starts calling. This keeps the edge and may earn the other half of the spread.</li>
-<li><strong>Hedge with something liquid.</strong> Sell ten-year futures, or another government bond, with the same sensitivity. This takes seconds, costs little, and removes most of the exposure to the level of yields. It leaves the residual risks that chapter 3 of the rates sequence named: this bond can move differently from the hedge.</li>
+<li><strong>Hedge with something liquid.</strong> Sell ten-year futures, or another government bond, with the same sensitivity. This takes seconds, costs little, and removes most of the exposure to the level of yields. It leaves the residual risks that {{S:curve-risk}} named: this bond can move differently from the hedge.</li>
 <li><strong>Hold it.</strong> If the desk was short the bond, or the trader expects yields to fall, the position may be welcome. That is now a view, with a limit set by the desk's risk manager.</li>
 </ul>
 <p>Suppose the trader hesitates and the market falls three thirty-seconds before any hedge is in place. The position, marked at the new mid of 99-14, is worth 3 × 15,625 = $46,875 less. Against an edge of $15,625, the trade is $31,250 under water, ten minutes old. Nothing was wrong with the price. The loss came from holding $41,000 per basis point with no hedge.</p>
@@ -76,7 +76,7 @@
 <li><strong>Confirmation.</strong> The bank and the client compare records. If they disagree, it is called a break, and it has to be resolved before settlement.</li>
 <li><strong>Amounts.</strong> Operations computes the cash. At a price of 99.50 the principal is 50,000,000 × 99.50 ÷ 100 = $49,750,000. To this is added the interest the bond has earned since its last coupon, the <em>accrued interest</em>, because the buyer will receive the whole of the next coupon.</li>
 <li><strong>Clearing.</strong> For many markets a clearing house steps between the two firms and becomes the buyer to the seller and the seller to the buyer. Each firm now faces the clearing house, which collects collateral from both, and the failure of one firm does not leave the other unpaid.</li>
-<li><strong>Financing.</strong> The bank has to pay $49.75 million tomorrow. The desk borrows it in the repo market against the bond itself, as in <a data-s-link href="?chapter=carry-roll#repo">chapter 7 of the rates sequence</a>.</li>
+<li><strong>Financing.</strong> The bank has to pay $49.75 million tomorrow. The desk borrows it in the repo market against the bond itself, which <a data-s-link href="?chapter=carry-roll#repo">{{S:carry-roll}}</a> explains.</li>
 </ol>
 </section>
 
@@ -92,7 +92,7 @@
 <h3>The trade is large for the market</h3>
 <p>Replace the government bond with $50 million of a corporate bond that trades a few times a day. There are no futures on it, other dealers may show no bid at all, and selling it on could take weeks. The trader will quote a much wider price, because the inventory risk lasts longer and cannot be hedged well. Spread is the price of the dealer's risk, and it widens with size, with illiquidity and with uncertainty.</p>
 <h3>The client knows something</h3>
-<p>Suppose the pension fund sold because it had worked out, before the market did, that a large auction of the same bond would go badly. The trader bought at 99-16, the news arrived, and the price fell half a point. The edge of one thirty-second was never going to cover that. Trading against a better-informed client is called adverse selection, and it has a chapter of its own.</p>
+<p>Suppose the pension fund sold because it had worked out, before the market did, that a large auction of the same bond would go badly. The trader bought at 99-16, the news arrived, and the price fell half a point. The edge of one thirty-second was never going to cover that. Trading against a better-informed client is called adverse selection, and {{S:dealer-pnl}} measures it.</p>
 <h3>Settlement is longer</h3>
 <p>Many markets outside the United States settle two days after the trade, and some loans take weeks. The longer the gap, the more exposure each side has to the other, and the more collateral a clearing house asks for. Shorter settlement cuts that risk and leaves less time to fix errors.</p>
 <h3>The obvious trade that loses</h3>
@@ -146,13 +146,13 @@
 <blockquote class="say"><p>Sales takes the request and the trader makes a bid, say 99-16 against a 16 to 18 market. Once the client says done, we are long fifty million, about 41 thousand dollars a basis point, with an edge of one thirty-second against mid, roughly 15 thousand. The trader either sells it to another client, or hedges with futures and works out of the bond over time. Meanwhile the trade is booked, confirmed with the client and sent to clearing, and we finance the purchase in repo. It settles T plus one, delivery versus payment. The main risks are the market moving before we hedge, the hedge not tracking the bond, and operational errors or a fail at settlement.</p></blockquote>
 <h3>The objection</h3>
 <p>"With electronic trading, the salesperson and the phone call are obsolete."</p>
-<p>For small trades in liquid bonds, largely yes: clients request prices from several dealers on a screen and algorithms answer. For large or awkward trades the conversation still matters, because the client wants to control who learns about the order and the dealer wants to know how much more is coming. A fair statement is that technology has taken over the trades where information is unimportant and left people with the ones where it is. What would change that: tools that let a client show a large order to many dealers without revealing it, which is the problem the next chapter is about.</p>
+<p>For small trades in liquid bonds, largely yes: clients request prices from several dealers on a screen and algorithms answer. For large or awkward trades the conversation still matters, because the client wants to control who learns about the order and the dealer wants to know how much more is coming. A fair statement is that technology has taken over the trades where information is unimportant and left people with the ones where it is. What would change that: tools that let a client show a large order to many dealers without revealing it, which is the problem {{S:venues}} is about.</p>
 </section>
 
 <section id="close" data-nav="Close the loop">
 <h2>Close the loop</h2>
 <p><strong>From memory, in two sentences:</strong> at what moment does risk pass from client to dealer, and why is the dealer's edge not yet a profit?</p>
-<p><strong>Next problem.</strong> The pension fund could have sold another way: by asking five dealers at once, or by working the order through an exchange a little at a time. Which is cheaper, and what does each reveal? That is <a data-s-link href="?chapter=venues">the next chapter</a>.</p>
+<p><strong>Next problem.</strong> The pension fund could have sold another way: by asking five dealers at once, or by working the order through an exchange a little at a time. Which is cheaper, and what does each reveal? That is <a data-s-link href="?chapter=venues">{{S:venues}}</a>.</p>
 <h3>Where this sits on the site</h3>
 <ul>
 <li><a href="know.html#k-1-market-structure-and-the-trading-floor">Know cold, section 1: market structure and the trading floor</a>, for clients, order types, settlement and floor language.</li>

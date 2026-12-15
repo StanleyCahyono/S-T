@@ -1,19 +1,19 @@
 <section id="predict" data-nav="Before you calculate">
 <h2>Before you calculate</h2>
 <div class="ask">
-<p>You hold the matched book from chapter 3: long $10 million of the ten-year at a 4.50% yield, short $43.158 million of the two-year at 4.20%, $8,200 per basis point on each side. You borrow the cash for the long and lend out the cash from the short overnight at 4.10%. A month goes by and <em>nothing moves</em>. Every yield ends exactly where it started.</p>
+<p>You hold the matched book from {{S:curve-risk}}: long $10 million of the ten-year at a 4.50% yield, short $43.158 million of the two-year at 4.20%, $8,200 per basis point on each side. You borrow the cash for the long and lend out the cash from the short overnight at 4.10%. A month goes by and <em>nothing moves</em>. Every yield ends exactly where it started.</p>
 <p><strong>Decide first.</strong> Did the book make money, lose money or break even over the month? Is the amount closer to $300, $8,000 or $80,000?</p>
 </div>
-<p>Three chapters have now set something aside. Chapter 2 separated a change in value today from the return over a holding period. Chapter 3 listed carry and financing among the things its table left out. Chapter 4 noticed that a bond on a rising curve earns more than its yield just by getting shorter. This chapter collects those pieces. It answers a question every position has to face: what does it earn or cost to do nothing?</p>
+<p>Three earlier steps set something aside. {{CS:dv01}} separated a change in value today from the return over a holding period. {{CS:curve-risk}} listed carry and financing among the things its table left out. {{CS:forwards}} noticed that a bond on a rising curve earns more than its yield just by getting shorter. This chapter collects those pieces. It answers a question every position has to face: what does it earn or cost to do nothing?</p>
 </section>
 
 <section id="need" data-nav="What you need first">
 <h2>What you need first</h2>
 <ol class="diag">
 <li>What does a borrower pay on $100 million overnight at 4.10%?
-<details><summary>Check</summary><p>100,000,000 × 0.0410 × 1 ÷ 360 = $11,388.89. Money market interest uses actual days over 360. The primer worked through this in <a data-s-link href="?chapter=overnight-rates#arbitrage">the trade that holds it together</a>.</p></details></li>
+<details><summary>Check</summary><p>100,000,000 × 0.0410 × 1 ÷ 360 = $11,388.89. Money market interest uses actual days over 360. {{CS:overnight-rates}} worked through this in <a data-s-link href="?chapter=overnight-rates#arbitrage">the trade that holds it together</a>.</p></details></li>
 <li>On an upward-sloping curve, what return does a two-year single-payment bond earn over a year if no rate changes?
-<details><summary>Check</summary><p>More than its own yield: it earns the forward rate for its second year, because after a year it is valued at the lower one-year rate. That was the top row of <a data-s-link href="?chapter=forwards#break-even">the hurdle table in chapter 4</a>.</p></details></li>
+<details><summary>Check</summary><p>More than its own yield: it earns the forward rate for its second year, because after a year it is valued at the lower one-year rate. That was the top row of <a data-s-link href="?chapter=forwards#break-even">the hurdle table in {{S:forwards}}</a>.</p></details></li>
 </ol>
 <div class="tw" data-scroll><table>
 <thead><tr><th>Term</th><th>Meaning</th><th>Units</th></tr></thead>
@@ -81,12 +81,12 @@
 <tr><td>Total</td><td class="n">+$7,433</td><td class="n">−$15,896</td><td class="n">−$8,463</td></tr>
 </tbody></table></div>
 <p>The book loses about $8,463 in a month in which nothing happened. Divide by its sensitivity to the slope, $8,200 per basis point of flattening, and the cost is about <strong>one basis point a month</strong>. That is the book's break-even: the gap between the ten-year and two-year yields has to narrow by roughly a basis point every month just to pay for holding the position.</p>
-<p>Two cautions. Roll-down is a calculation under the assumption that the curve stays put, which it will not. And the pieces here were measured with constant sensitivities, so they are estimates in the same sense as chapter 2's straight line. The value of the exercise is the sign and the size.</p>
+<p>Two cautions. Roll-down is a calculation under the assumption that the curve stays put, which it will not. And the pieces here were measured with constant sensitivities, so they are estimates in the same sense as {{S:dv01}}'s straight line. The value of the exercise is the sign and the size.</p>
 </section>
 
 <section id="forward" data-nav="The same thing as a forward">
 <h2>This is the forward again</h2>
-<p>Chapter 4 showed that a forward rate is the future rate at which two choices pay the same. Carry and roll-down are that idea measured in dollars for an actual position. A bond's carry and roll over a month add up to the amount by which its yield can rise before you would have done better holding cash. Put the other way round, the market's forward yield for that bond one month ahead is higher than today's by about that amount.</p>
+<p>{{CS:forwards}} showed that a forward rate is the future rate at which two choices pay the same. Carry and roll-down are that idea measured in dollars for an actual position. A bond's carry and roll over a month add up to the amount by which its yield can rise before you would have done better holding cash. Put the other way round, the market's forward yield for that bond one month ahead is higher than today's by about that amount.</p>
 <p>So when the flattener costs a basis point a month, the curve is saying: the forward gap between tens and twos, one month ahead, is about a basis point narrower than today's. Putting on a flattener is not a bet that the curve will flatten. It is a bet that it will flatten by <em>more than the forwards already have it flattening</em>. The reversed book, a steepener, is paid about $8,463 a month to wait, and loses only if the curve flattens faster than that.</p>
 <p>This is the single most common error in talking about curve trades, so here it is as the obvious trade that loses. "The central bank is about to cut, so the curve will steepen; put on a steepener." Often right, and often already in the price. If the forwards have the curve steepening 20 basis points over the next six months and it steepens 12, the steepener loses, and the trader who said "steeper" was correct.</p>
 </section>
@@ -160,8 +160,8 @@
 <section id="close" data-nav="Close the loop">
 <h2>Close the loop</h2>
 <p><strong>From memory, in two sentences:</strong> why does a short position have negative carry when the bond yields more than the repo rate, and why does a flattener on an upward-sloping curve usually cost money to hold?</p>
-<p><strong>Next problem.</strong> A company has a loan whose interest rate resets every three months and wants to know its cost for the next two years. A fund wants to remove the rate risk of a ten-year bond without selling it or shorting another bond. Both use the same instrument. That is <a data-s-link href="?chapter=swaps-real">chapter 8</a>.</p>
-<p><strong>If something did not hold.</strong> For the day count, reread <a data-s-link href="?chapter=overnight-rates#arbitrage">the primer</a>. For the link to forwards, reread <a data-s-link href="?chapter=forwards#break-even">the hurdle in chapter 4</a>. For the book's signs, <a data-s-link href="?chapter=curve-risk#matched-hedge">chapter 3</a>.</p>
+<p><strong>Next problem.</strong> A company has a loan whose interest rate resets every three months and wants to know its cost for the next two years. A fund wants to remove the rate risk of a ten-year bond without selling it or shorting another bond. Both use the same instrument. That is <a data-s-link href="?chapter=swaps-real">{{S:swaps-real}}</a>.</p>
+<p><strong>If something did not hold.</strong> For the day count, reread <a data-s-link href="?chapter=overnight-rates#arbitrage">{{S:overnight-rates}}</a>. For the link to forwards, reread <a data-s-link href="?chapter=forwards#break-even">the hurdle in {{S:forwards}}</a>. For the book's signs, <a data-s-link href="?chapter=curve-risk#matched-hedge">{{S:curve-risk}}</a>.</p>
 <h3>Where this sits on the site</h3>
 <ul>
 <li><a href="know.html#k-4-rates-and-fixed-income">Know cold, section 4: rates and fixed income</a>.</li>

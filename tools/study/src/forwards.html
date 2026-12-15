@@ -4,16 +4,16 @@
 <p>Money lent for one year earns 4.00%. Money lent for two years earns 4.50% a year. Both are rates on a single payment at the end, compounded once a year. A colleague looks at the two numbers and says: "So the market expects one-year rates to be about 4.5% next year."</p>
 <p><strong>Decide first.</strong> There is a one-year rate, starting one year from now, that you can lock in today using only those two loans. Is it closest to 4.5%, 5.0% or 5.5%? And is "the market expects" the right verb for it?</p>
 </div>
-<p>Chapter 3 ended with a curve that steepened by 15 basis points and a question it could not answer: did the market change its mind about the central bank, or about the reward for holding long bonds? To take that apart you first need to read what a curve already contains. This chapter derives the rates that are implied for the future, shows that they are prices and not forecasts, and names the piece that sits between the two.</p>
+<p>{{CS:curve-risk}} ended with a curve that steepened by 15 basis points and a question it could not answer: did the market change its mind about the central bank, or about the reward for holding long bonds? To take that apart you first need to read what a curve already contains. This chapter derives the rates that are implied for the future, shows that they are prices and not forecasts, and names the piece that sits between the two.</p>
 </section>
 
 <section id="need" data-nav="What you need first">
 <h2>What you need first</h2>
 <ol class="diag">
 <li>You invest $100 for two years at 4.50% a year, compounded annually, with nothing paid in between. What do you receive at the end?
-<details><summary>Check</summary><p>100 × 1.045 × 1.045 = $109.2025. If this was not immediate, reread <a data-s-link href="?chapter=price-and-yield#need">the opening of chapter 1</a>.</p></details></li>
+<details><summary>Check</summary><p>100 × 1.045 × 1.045 = $109.2025. If this was not immediate, reread <a data-s-link href="?chapter=price-and-yield#need">the opening of {{S:price-and-yield}}</a>.</p></details></li>
 <li>What is a spot rate?
-<details><summary>Check</summary><p>The rate, quoted per year, for a loan that starts today and repays in one payment on a single future date. Chapter 1 used two of them, 3.00% for one year and 4.0202% for two, to price a coupon bond payment by payment. A yield to maturity is a blend of spot rates; a spot rate belongs to one date.</p></details></li>
+<details><summary>Check</summary><p>The rate, quoted per year, for a loan that starts today and repays in one payment on a single future date. {{CS:price-and-yield}} used two of them, 3.00% for one year and 4.0202% for two, to price a coupon bond payment by payment. A yield to maturity is a blend of spot rates; a spot rate belongs to one date.</p></details></li>
 </ol>
 <div class="tw" data-scroll><table>
 <thead><tr><th>Symbol or term</th><th>Meaning</th><th>Units</th></tr></thead>
@@ -50,7 +50,7 @@
 <li><strong>What is left.</strong> You pay $104 one year from now and receive $109.2025 two years from now. That is a one-year loan, beginning in a year, at 109.2025 ÷ 104 − 1 = 5.0024%, and every term was fixed today.</li>
 </ol>
 <p>Follow both parties. You have an asset, the two-year loan, and a liability, the one-year borrowing. After the first year the liability is repaid and only the asset remains. Whoever took the other side of each trade simply has an ordinary one-year deposit and an ordinary two-year loan. Nobody needed a forecast for any of it.</p>
-<p>This is why it helps to separate three kinds of statement, as chapter 1 did:</p>
+<p>This is why it helps to separate three kinds of statement, as {{S:price-and-yield}} did:</p>
 <ul>
 <li><strong>Arithmetic.</strong> Given a one-year rate of 4.00% and a two-year rate of 4.50%, the forward is 5.0024%. Nobody can disagree; it is a rearrangement of two prices.</li>
 <li><strong>A pricing relationship.</strong> A forward contract quoted far from 5.0024% would let someone build the opposite position from the two loans and collect the difference without risk, so quotes stay close to it.</li>
@@ -75,7 +75,7 @@
 <tr><td>5.50%</td><td class="n">94.7867</td><td class="n">3.51%</td><td>Behind</td></tr>
 </tbody></table></div>
 <p>Three things to take from the table. First, the longer bond beats the short one exactly when the future rate comes in <em>below the forward</em>. The comparison that matters is not "will rates rise?" but "will they rise by more than is already built in?" In the second row rates rose by half a point and the long bond still won.</p>
-<p>Second, look at the top row. If nothing changes, the two-year bond earns 5.00%, not its own yield of 4.50%. A bond on an upward-sloping curve picks up extra return simply by getting shorter and being valued at a lower rate. Traders call this <em>rolling down the curve</em>, and it is one of the pieces of carry that chapter 3 set aside.</p>
+<p>Second, look at the top row. If nothing changes, the two-year bond earns 5.00%, not its own yield of 4.50%. A bond on an upward-sloping curve picks up extra return simply by getting shorter and being valued at a lower rate. Traders call this <em>rolling down the curve</em>, and it is one of the pieces of carry that {{S:curve-risk}} set aside.</p>
 <p>Third, this is the obvious trade that loses. "Rates are going up, so I will stay in the one-year." Rates do go up, from 4.00% to 4.50%, exactly as forecast. The cautious investor earned 4.00%. The one who bought the two-year earned 4.50%. Being right about the direction was not enough, because the curve had already charged for a larger rise.</p>
 </section>
 
@@ -102,12 +102,12 @@
 <ul>
 <li><strong>What forecasters say.</strong> Surveys of economists and of market participants ask directly for the expected policy rate. If the survey says 4.50% and the forward says 5.00%, the gap is a first estimate of the premium. Surveys are infrequent and the people surveyed are not necessarily the people setting prices.</li>
 <li><strong>What the central bank says.</strong> Published projections and speeches are evidence about the likely path. Investors may not believe them.</li>
-<li><strong>Short-dated contracts on the policy rate.</strong> For horizons of a few months, the premium is usually small, so futures on the overnight rate are read as close to expectations. The next chapter shows how, and where that reading fails.</li>
+<li><strong>Short-dated contracts on the policy rate.</strong> For horizons of a few months, the premium is usually small, so futures on the overnight rate are read as close to expectations. {{CS:futures-probability}} shows how, and where that reading fails.</li>
 <li><strong>Model estimates.</strong> Statistical models split each yield into an expected-rate part and a premium. The New York Fed publishes one widely used set of estimates for maturities from one to ten years. Different models give noticeably different answers for the same day, and estimates of the ten-year premium have been negative for long stretches. Treat a model's number as one witness, not as a measurement.</li>
 <li><strong>Which part of the curve moved, and when.</strong> A repricing of the policy path shows up mostly in the first two or three years and around data and policy announcements. A change in the premium shows up further out and around news about supply, such as the size of bond auctions, or about demand from large holders.</li>
 <li><strong>The record.</strong> Studies over long histories have generally found that forwards are biased predictors of where rates end up. That is what you would expect if a premium is present, and it is the main reason not to read the curve as a forecast.</li>
 </ul>
-<p>Return to chapter 3's unanswered question with this list in hand. The curve steepened 15 basis points. If the two-year fell and policy-rate contracts moved with it, expectations of cuts changed. If the ten-year rose while the two-year and the policy contracts stood still, the likelier story is that investors demanded more compensation for the long end. The matched book lost the same $123,000 either way. What differs is what you expect to happen next.</p>
+<p>Return to {{S:curve-risk}}'s unanswered question with this list in hand. The curve steepened 15 basis points. If the two-year fell and policy-rate contracts moved with it, expectations of cuts changed. If the ten-year rose while the two-year and the policy contracts stood still, the likelier story is that investors demanded more compensation for the long end. The matched book lost the same $123,000 either way. What differs is what you expect to happen next.</p>
 </section>
 
 <section id="vary" data-nav="Change one assumption">
@@ -125,7 +125,7 @@
 <section id="turn" data-nav="Your turn">
 <h2>Your turn</h2>
 <div class="prob" id="p-fw-1">
-<p class="q"><span class="pn">1</span>Chapter 1 used a one-year spot rate of 3.00% and a two-year spot rate of 4.0202%. $100 lent for two years grows to 108.2020. Fill in the two missing numbers: what $100 grows to after one year, and the forward rate for the second year.</p>
+<p class="q"><span class="pn">1</span>{{CS:price-and-yield}} used a one-year spot rate of 3.00% and a two-year spot rate of 4.0202%. $100 lent for two years grows to 108.2020. Fill in the two missing numbers: what $100 grows to after one year, and the forward rate for the second year.</p>
 <details class="sol"><summary>Full solution</summary>
 <p>After one year: 100 × 1.03 = <strong>103.00</strong>.</p>
 <p>Forward: 108.2020 ÷ 103.00 − 1 = <strong>5.05%</strong>.</p>
@@ -155,7 +155,7 @@
 </details>
 </div>
 <div class="prob" id="p-fw-4">
-<p class="q"><span class="pn">4</span>You run the matched book from chapter 3: long the ten-year, short the two-year, $8,200 per basis point on each leg. Over a week the ten-year yield rises 15 basis points. The two-year yield and the pricing of policy-rate contracts do not move. What is your profit or loss, and which of this chapter's two components is the more likely explanation?</p>
+<p class="q"><span class="pn">4</span>You run the matched book from {{S:curve-risk}}: long the ten-year, short the two-year, $8,200 per basis point on each leg. Over a week the ten-year yield rises 15 basis points. The two-year yield and the pricing of policy-rate contracts do not move. What is your profit or loss, and which of this chapter's two components is the more likely explanation?</p>
 <details class="sol"><summary>Full solution</summary>
 <p>Long ten-year, yield up 15: 15 × 8,200 = <strong>−$123,000</strong>. Short two-year, no move: 0. Total <strong>−$123,000</strong>. The curve steepened 15 basis points and the book is a flattener.</p>
 <p>The expected path of the policy rate, as far as the short end and the policy contracts show it, did not change. A rise confined to the long end with expectations steady points to a higher term premium. Evidence that would support it: news of heavier bond issuance, a weak auction, a rise in model estimates of the premium. Evidence against: a change in views about the policy rate several years out, which short contracts would not show.</p>
@@ -179,8 +179,8 @@
 <section id="close" data-nav="Close the loop">
 <h2>Close the loop</h2>
 <p><strong>From memory, in two sentences:</strong> how do you get a forward rate from two spot rates, and why is it not a forecast?</p>
-<p><strong>Next problem.</strong> For next month's policy meeting there is a contract whose price depends directly on the overnight rate. It trades at 95.90. What chance of a rate rise does that imply: 40% or 80%? That is <a data-s-link href="?chapter=futures-probability">chapter 5</a>.</p>
-<p><strong>If something did not hold.</strong> For compounding, return to <a data-s-link href="?chapter=price-and-yield#need">chapter 1</a>. For why the split matters to a position, reread <a data-s-link href="?chapter=curve-risk#five-moves">the five moves in chapter 3</a>.</p>
+<p><strong>Next problem.</strong> For next month's policy meeting there is a contract whose price depends directly on the overnight rate. It trades at 95.90. What chance of a rate rise does that imply: 40% or 80%? That is <a data-s-link href="?chapter=futures-probability">{{S:futures-probability}}</a>.</p>
+<p><strong>If something did not hold.</strong> For compounding, return to <a data-s-link href="?chapter=price-and-yield#need">{{S:price-and-yield}}</a>. For why the split matters to a position, reread <a data-s-link href="?chapter=curve-risk#five-moves">the five moves in {{S:curve-risk}}</a>.</p>
 <h3>Where this sits on the site</h3>
 <ul>
 <li><a href="know.html#k-4-rates-and-fixed-income">Know cold, section 4: rates and fixed income</a> for curve shapes in one line each.</li>

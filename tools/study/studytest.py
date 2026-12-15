@@ -46,8 +46,20 @@ async def main():
             # ---------------- home, laptop
             ctx, pg = await page_of(b, 1280, 900)
             await pg.goto(U + "study.html"); await pg.wait_for_selector(".s-home")
-            ok("home: Start here leads, no Continue card for a new reader", await pg.locator(".s-go h2").inner_text() == "Start here · How much can a bond lose?")
-            ok("home: quiet overnight-rates refresher link", await pg.locator(".s-quiet a").inner_text() == "Need an overnight rates refresher?")
+            ok("home: Start here · Step 1 leads, no Continue card for a new reader", await pg.locator(".s-go h2").inner_text() == "Start here · Step 1")
+            nums = await pg.locator(".s-list .s-n").all_inner_texts()
+            ok("home: steps are numbered 1 to N in one unbroken sequence across the parts", nums == [str(i) for i in range(1, len(CHS) + 1)], nums)
+            man = open(ROOT + "/assets/study/manifest.js", encoding="utf-8").read(); import json as _j
+            M = _j.loads(man[man.index("{"):man.rindex("}") + 1]); order = {c["id"]: c["n"] for c in M["chapters"]}
+            back = []
+            for c in M["chapters"]:
+                src = open(ROOT + "/assets/study/ch/" + c["id"] + ".js", encoding="utf-8").read()
+                if "{{" in src or re.search(r"[Cc]hapter [0-9]|the primer", src): back.append((c["id"], "stale reference"))
+                for sec in ("need",):
+                    m = re.search(r'<section id=\\"need\\".*?<\\/section>', src, flags=re.S)
+                    for c2 in re.findall(r'\?chapter=([\w-]+)', m.group(0) if m else ""):
+                        if order[c2] >= c["n"]: back.append((c["id"], "needs a later step", c2))
+            ok("path: no step lists a later step as something you need first, and no old chapter numbers remain", not back, back)
             N_RATES = len(CHS)
             ok("home: every rates entry is written and linked", await pg.locator(".s-list li").count() == N_RATES and await pg.locator(".s-list a.s-row").count() == N_RATES and await pg.locator(".s-list .todo").count() == 0)
             ok("home: the book map counts the written chapters and marks the rest as planned", " of 60 are written" in await pg.locator(".s-book > .sub").inner_text() and await pg.locator(".s-book li.done").count() == len(CHS))
@@ -98,7 +110,7 @@ async def main():
             await pg.go_back(); await pg.wait_for_selector(".s-head h1")
             ok("back button returns to chapter 1", "chapter=price-and-yield" in pg.url and "bond lose value" in await pg.locator(".s-head h1").inner_text())
             await pg.locator(".s-crumb a").click(); await pg.wait_for_selector(".s-home")
-            ok("home now leads with Continue reading and names the section", await pg.locator(".s-go h2").inner_text() == "Continue reading" and "Chapter" in await pg.locator(".s-go p").inner_text())
+            ok("home now leads with Continue reading and names the section", await pg.locator(".s-go h2").inner_text() == "Continue reading" and "Step 1" in await pg.locator(".s-go p").inner_text())
             await pg.screenshot(path=SH + "home-continue-laptop.png")
             ok("study pages: no script errors", not pg.errs, pg.errs[:3])
             ext = sorted(set(re.sub(r"^(https?://[^/]+).*", r"\1", r) for r in pg.reqs if not r.startswith(U)))

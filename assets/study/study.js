@@ -13,8 +13,7 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function store() { try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && v.v === 1 ? v : { v: 1 }; } catch (e) { return { v: 1 }; } }
   function keep(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private mode: reading still works */ } }
-  var SHORT = { "Rates and the yield curve": "Rates", "Macroeconomics": "Macro" };  // other groups show their full name
-  function label(c) { return (SHORT[c.group] || c.group) + " · " + (c.kind === "Primer" ? "Primer" : c.kind + " " + c.n); }
+  function label(c) { return "Step " + c.n; }
 
   // ------------------------------------------------------------ route: study.html?chapter=<id>#<section>
   var at = { chapter: null, hash: "" };
@@ -96,15 +95,14 @@
   function home() {
     document.title = "Study · Recruiting tracker";
     var st = store(), last = st.last && byId[st.last.c] && byId[st.last.c].written ? st.last : null;
-    var first = byId["price-and-yield"], h = '<div class="s-home">';
-    h += '<div class="pagehead"><h1>Study</h1></div><p class="s-lead">Textbook chapters. Each one builds an idea from a single example, derives the numbers, shows the answer that looks right and is wrong, and ends with problems that have complete solutions.</p>';
+    var first = written[0], h = '<div class="s-home">';
+    h += '<div class="pagehead"><h1>Study</h1></div><p class="s-lead">One path, in order. Each step is a textbook chapter that uses only the steps before it: an idea built from a single example, the numbers derived, the answer that looks right and is wrong, and problems with complete solutions.</p>';
     if (last) {
       var lc = byId[last.c], ls = (lc.sections.filter(function (s) { return s.id === last.s; })[0] || {}).t;
       h += '<div class="s-go"><div class="s-go-t"><h2>Continue reading</h2><p>' + esc(label(lc)) + " · " + esc(lc.title) + (ls ? " · " + esc(ls) : "") + '</p></div><a class="btn pri" data-go="' + lc.id + '" data-hash="' + esc(last.s || "") + '" href="' + chapHref(lc.id, last.s) + '">Continue</a></div>';
-      h += '<p class="s-quiet"><a data-go="' + first.id + '" href="' + chapHref(first.id) + '">Start from chapter 1</a> · <a data-go="overnight-rates" href="' + chapHref("overnight-rates") + '">Overnight rates refresher</a></p>';
+      h += '<p class="s-quiet"><a data-go="' + first.id + '" href="' + chapHref(first.id) + '">Start again from step 1</a></p>';
     } else {
-      h += '<div class="s-go"><div class="s-go-t"><h2>Start here · ' + esc(first.short || first.title) + '</h2><p>' + esc(first.question) + '</p></div><a class="btn pri" data-go="' + first.id + '" href="' + chapHref(first.id) + '">Start chapter 1</a></div>';
-      h += '<p class="s-quiet"><a data-go="overnight-rates" href="' + chapHref("overnight-rates") + '">Need an overnight rates refresher?</a></p>';
+      h += '<div class="s-go"><div class="s-go-t"><h2>Start here · Step 1</h2><p>' + esc(first.title) + " " + esc(first.question) + '</p></div><a class="btn pri" data-go="' + first.id + '" href="' + chapHref(first.id) + '">Start step 1</a></div>';
     }
     h += '<div class="s-search"><label class="search"><span class="vh">Search the chapters</span>' + ICON + '<input type="search" id="s-q" placeholder="Search: DV01, steepener, why did my hedge lose money?" autocomplete="off" spellcheck="false"></label><p class="s-count" id="s-count" role="status"></p><ul class="s-hits" id="s-hits"></ul></div>';
 
@@ -112,7 +110,7 @@
       var list = M.chapters.filter(function (c) { return c.group === g.name; }); if (!list.length) return;
       h += '<section class="s-block" aria-labelledby="s-h-g' + gi + '"><h2 id="s-h-g' + gi + '">' + esc(g.name) + '</h2><p class="sub">' + esc(g.sub) + '</p><ul class="s-list">';
       list.forEach(function (c) {
-        var n = c.kind === "Primer" ? "0" : String(c.n);
+        var n = String(c.n);
         if (c.written) h += '<li><a class="s-row" data-go="' + c.id + '" href="' + chapHref(c.id) + '"><span class="s-n">' + n + '</span><span class="s-t">' + esc(c.title) + '</span><span class="s-st">' + (c.kind === "Chapter" ? "" : c.kind + " · ") + "about " + c.minutes + " min · " + c.problems + ' problems</span><span class="s-d">' + esc(c.question) + "</span></a></li>";
         else h += '<li><div class="s-row todo"><span class="s-n">' + n + '</span><span class="s-t">' + esc(c.title) + '</span><span class="s-st">Not written yet</span><span class="s-d">' + esc(c.planned) + "</span></div></li>";
       });
@@ -120,12 +118,12 @@
     });
 
     var nW = written.length, nAll = 0; M.book.forEach(function (b) { nAll += b.chapters.length; });
-    h += '<section class="s-block s-book" aria-labelledby="s-h-book"><h2 id="s-h-book">The whole book</h2><p class="sub">The 17 topics on the <a href="plan.html#modules">Plan</a>, with the chapters each one needs. ' + nW + " of " + nAll + " are written. The rest are titles only until they are written in full.</p>";
+    h += '<section class="s-block s-book" aria-labelledby="s-h-book"><h2 id="s-h-book">By Plan topic</h2><p class="sub">The same chapters sorted by the 17 topics on the <a href="plan.html#modules">Plan</a>, with those still to be written. ' + nW + " of " + nAll + " are written. The rest are titles only until they are written in full and given a step number.</p>";
     M.book.forEach(function (b) {
       var done = b.chapters.filter(function (x) { return x.id; }).length;
       h += "<details" + (done ? " open" : "") + '><summary><span class="s-n">' + b.n + '</span><span class="s-t">' + esc(b.name) + '</span><span class="s-st' + (done ? " has" : "") + '">' + (done ? done + " of " + b.chapters.length + " written" : b.chapters.length + " planned") + "</span></summary><ul>";
       b.chapters.forEach(function (x) {
-        if (x.id) { var c = byId[x.id]; h += '<li class="done"><a data-go="' + c.id + '" href="' + chapHref(c.id) + '">' + esc(c.title) + '</a><span class="w">Written</span></li>'; }
+        if (x.id) { var c = byId[x.id]; h += '<li class="done"><a data-go="' + c.id + '" href="' + chapHref(c.id) + '">' + esc(c.title) + '</a><span class="w">Step ' + c.n + '</span></li>'; }
         else h += "<li><span>" + esc(x.t) + '</span><span class="w">Planned</span></li>';
       });
       h += "</ul>" + (b.know ? '<p class="s-links"><a href="' + b.know + '">Know cold: the short version</a></p>' : "") + "</details>";
@@ -168,14 +166,14 @@
       var i = written.indexOf(c), prev = written[i - 1], next = written[i + 1];
       var toc = "<ol>" + c.sections.map(function (s) { return '<li><a href="#' + s.id + '" data-sec="' + s.id + '">' + esc(s.t) + "</a></li>"; }).join("") + "</ol>";
       var h = '<nav class="s-crumb" aria-label="Breadcrumb"><a href="study.html" data-home>Study</a><span aria-hidden="true">›</span><span>' + esc(c.group) + "</span></nav>";
-      h += '<header class="s-head"><h1>' + esc(c.title) + "</h1>" + '<p class="s-q">' + esc(c.question) + '</p><p class="s-meta">' + esc(label(c)) + " · about " + c.minutes + " minutes of reading · " + c.problems + " problems with full solutions</p></header>";
+      h += '<header class="s-head"><h1>' + esc(c.title) + "</h1>" + '<p class="s-q">' + esc(c.question) + '</p><p class="s-meta">' + esc(label(c)) + " of " + written.length + " · about " + c.minutes + " minutes of reading · " + c.problems + " problems with full solutions</p></header>";
       h += '<details class="s-toc-m"><summary>Contents <span id="s-now"></span></summary>' + toc + "</details>";
       h += '<div class="s-layout"><article class="s-art" id="s-art">' + src + "</article>";
       h += '<aside class="s-toc" aria-label="In this chapter"><h2>In this chapter</h2>' + toc + '<div class="s-tools"><button type="button" data-print="all">Print with solutions</button><button type="button" data-print="problems">Print the problems only</button></div></aside></div>';
       h += '<div class="s-print"><button type="button" data-print="all">Print with solutions</button><button type="button" data-print="problems">Print the problems only</button><p class="msg" id="s-pmsg" role="status"></p></div>';
       h += '<nav class="s-pn" aria-label="Chapters">' +
-        (prev ? '<a class="pv" data-go="' + prev.id + '" href="' + chapHref(prev.id) + '"><span>Previous</span><b>' + esc(prev.title) + "</b></a>" : '<a class="none" aria-hidden="true" tabindex="-1"></a>') +
-        (next ? '<a class="nx" data-go="' + next.id + '" href="' + chapHref(next.id) + '"><span>Next</span><b>' + esc(next.title) + "</b></a>" : '<a class="nx" data-home href="study.html"><span>End of the written chapters</span><b>Back to the Study contents</b></a>') + "</nav>";
+        (prev ? '<a class="pv" data-go="' + prev.id + '" href="' + chapHref(prev.id) + '"><span>Previous · step ' + prev.n + '</span><b>' + esc(prev.title) + "</b></a>" : '<a class="none" aria-hidden="true" tabindex="-1"></a>') +
+        (next ? '<a class="nx" data-go="' + next.id + '" href="' + chapHref(next.id) + '"><span>Next · step ' + next.n + '</span><b>' + esc(next.title) + "</b></a>" : '<a class="nx" data-home href="study.html"><span>End of the steps written so far</span><b>Back to the Study contents</b></a>') + "</nav>";
       root.innerHTML = h;
       dress(c);
     }, function () {

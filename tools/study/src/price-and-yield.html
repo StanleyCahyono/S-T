@@ -5,7 +5,7 @@
 <p><strong>Decide first.</strong> Does the value of your position rise or fall? Is the change closer to $5,000, $50,000 or $500,000? Write both answers down before you read on.</p>
 </div>
 <p>This chapter builds the one idea that everything in rates rests on: a bond's price is what its fixed payments are worth today, and "worth today" depends on the return you could earn elsewhere. By the end you should be able to price a two-year bond on a blank sheet of paper, say which payment did most of the damage, and convert a price change into dollars without losing a factor of 100.</p>
-<p>The next two chapters use the same bond arithmetic to answer a harder question. A colleague suggests hedging $10 million of a ten-year bond by selling $10 million of a two-year bond. Keep that proposal in the back of your mind. It is wrong in an instructive way, and you will be able to say exactly why by the end of chapter 3.</p>
+<p>{{CS:dv01}} and {{S:curve-risk}} use the same bond arithmetic to answer a harder question. A colleague suggests hedging $10 million of a ten-year bond by selling $10 million of a two-year bond. Keep that proposal in the back of your mind. It is wrong in an instructive way, and you will be able to say exactly why by the end of {{S:curve-risk}}.</p>
 </section>
 
 <section id="need" data-nav="What you need first">
@@ -66,7 +66,7 @@
 </ol>
 <div class="pair">
 <div class="bad"><h3>The tempting wrong answer</h3><p>0.469840 × 10,000,000 = <strong>$4.70 million</strong>.</p><p>The first mistaken step is treating a price per $100 of face as if it were a price per $1 of face. A $10 million two-year bond cannot lose nearly half its value because yields moved a quarter point. The bound from the prediction step catches it immediately.</p></div>
-<div class="bad"><h3>The other tempting wrong answer</h3><p>0.25% × 10,000,000 = <strong>$25,000</strong>.</p><p>The first mistaken step is treating the change in yield as the change in price. Yield is a rate per year and this bond has two years of payments exposed to it, which is why the true loss is close to twice as large. The next chapter makes that multiplier exact.</p></div>
+<div class="bad"><h3>The other tempting wrong answer</h3><p>0.25% × 10,000,000 = <strong>$25,000</strong>.</p><p>The first mistaken step is treating the change in yield as the change in price. Yield is a rate per year and this bond has two years of payments exposed to it, which is why the true loss is close to twice as large. {{CS:dv01}} makes that multiplier exact.</p></div>
 </div>
 </section>
 
@@ -84,7 +84,7 @@
 <tr><td>$104 in year 2</td><td class="n">96.153846</td><td class="n">2 × 104 ÷ 1.04³ = 184.911</td></tr>
 <tr><td>Whole bond</td><td class="n">100.000000</td><td class="n">188.609</td></tr>
 </tbody></table></div>
-<p>Divide the total slope by the price, 188.609 ÷ 100, and you get <strong>1.8861</strong>. This number is the bond's <em>modified duration</em>: the fraction of its value the bond loses for a one-unit rise in yield. A full unit of yield would be 100 percentage points, which never happens, so scale it down. For a move of 0.0025 the estimate is 1.8861 × 0.0025 = 0.4715%, or 0.4715 points on a price of 100. The exact answer was 0.4698 points. The estimate is close but not identical, and the small gap has a cause that chapter 2 draws for you.</p>
+<p>Divide the total slope by the price, 188.609 ÷ 100, and you get <strong>1.8861</strong>. This number is the bond's <em>modified duration</em>: the fraction of its value the bond loses for a one-unit rise in yield. A full unit of yield would be 100 percentage points, which never happens, so scale it down. For a move of 0.0025 the estimate is 1.8861 × 0.0025 = 0.4715%, or 0.4715 points on a price of 100. The exact answer was 0.4698 points. The estimate is close but not identical, and the small gap has a cause that {{S:dv01}} draws for you.</p>
 </section>
 
 <section id="vary" data-nav="Change one assumption">
@@ -134,7 +134,7 @@
 <details class="sol"><summary>Full solution</summary>
 <p>The 2% bond loses the larger fraction. Its coupons are small, so most of its value sits in the principal ten years away, and distant payments are the most sensitive. The 8% bond returns more of its value early through large coupons, and early payments barely move.</p>
 <p>The numbers agree. With annual payments the 2% bond falls from 83.778 to 81.976, a loss of 2.15%. The 8% bond falls from 132.444 to 130.041, a loss of 1.81%.</p>
-<p>A common wrong answer is "the 8% bond, because it has more dollars at stake". It does lose more points (2.40 against 1.80), but the question asked for the fraction of value, and the two are different questions. Chapter 2 separates them carefully.</p>
+<p>A common wrong answer is "the 8% bond, because it has more dollars at stake". It does lose more points (2.40 against 1.80), but the question asked for the fraction of value, and the two are different questions. {{CS:dv01}} separates them carefully.</p>
 </details>
 </div>
 </section>
@@ -154,7 +154,7 @@
 <section id="close" data-nav="Close the loop">
 <h2>Close the loop</h2>
 <p><strong>From memory, in two sentences:</strong> why does a bond's price fall when yields rise, and why does a longer bond fall more? Say it aloud before checking it against the 20-second version above.</p>
-<p><strong>Next problem.</strong> You hold $10 million face of a two-year bond and $10 million face of a ten-year bond, both at par. Yields on both rise by a single basis point. Which position loses more, and by roughly how many times? That is the opening question of <a data-s-link href="?chapter=dv01">chapter 2</a>.</p>
+<p><strong>Next problem.</strong> You hold $10 million face of a two-year bond and $10 million face of a ten-year bond, both at par. Yields on both rise by a single basis point. Which position loses more, and by roughly how many times? That is the opening question of <a data-s-link href="?chapter=dv01">{{S:dv01}}</a>.</p>
 <p><strong>If something did not hold.</strong> If the dollar conversion went wrong, redo the worked example in <a href="#dollars">From points to dollars</a> with $25 million of face. If discounting felt shaky, return to <a href="#promise">Begin with a promise</a> and price $104 at 3%, 4% and 5%.</p>
 <h3>Where this sits on the site</h3>
 <ul>

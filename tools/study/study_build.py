@@ -5,7 +5,7 @@ import re, json, html, math, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/study-preview/"
 OUT = os.path.join(ROOT, "assets/study/")
-VER = "20261214p"
+VER = "20261214q"
 
 # ------------------------------------------------------------------ bond arithmetic (used by the figures and the self-check)
 def price(c, y, n, f=1):
@@ -203,10 +203,27 @@ STRUCT = [
       question="Five client trades, each at the dealer's own bid or offer, and a loss of $17,000 at the close. What happened?",
       aliases=["adverse selection", "inventory risk", "spread", "bid-ask spread", "market maker P&L", "informed trader", "toxic flow", "front running", "skew", "why are spreads wide", "blotter", "edge", "round trip", "high yield spread"]),
 ]
-GROUPS = [("Rates and the yield curve", "Read in order. Each chapter uses the one before it.", RATES),
-          ("Macroeconomics", "How central banks and the data they watch move the front of the curve. Read the overnight rates primer first.", MACRO),
-          ("Market structure", "How a trade gets done, who sees it, and what a dealer is paid for. No prerequisites beyond the first rates chapter.", STRUCT)]
-
+ALL = {c["id"]: c for c in RATES + MACRO + STRUCT}
+# The reading path: one numbered sequence. Each step relies only on steps before it.
+PATH = [
+ ("Bonds and rate risk", "Start here. What a bond is worth, how much it moves, and what a hedge leaves behind.",
+  ["price-and-yield", "dv01", "curve-risk"]),
+ ("How a trade gets done", "Who is on the other side of a trade, who sees it, and what a dealer is paid for.",
+  ["order-to-settlement", "venues", "dealer-pnl"]),
+ ("Central banks and what the curve prices", "From the overnight rate to forwards, the next meeting, and how to read the data that moves them.",
+  ["overnight-rates", "forwards", "futures-probability", "cpi-case", "data-release", "reaction-functions"]),
+ ("Holding, financing and hedging", "What a position costs to keep, other ways to shed rate risk, and where reserves come from.",
+  ["carry-roll", "swaps-real", "balance-sheet"]),
+]
+assert sorted(i for _, _, ids in PATH for i in ids) == sorted(ALL), "every chapter must be on the path exactly once"
+STEP = {}
+for _, _, ids in PATH:
+    for i in ids: STEP[i] = len(STEP) + 1
+def steps(src):
+    """{{S:id}} -> step N, {{CS:id}} -> Step N, from the path above."""
+    src = re.sub(r"\{\{(C?)S:([\w-]+)\}\}", lambda m: ("Step " if m.group(1) else "step ") + str(STEP[m.group(2)]), src)
+    assert "{{" not in src
+    return src
 
 BOOK = [
  (1, "Market structure", ["@order-to-settlement", "@venues", "@dealer-pnl"], "k-1-market-structure-and-the-trading-floor"),
@@ -243,12 +260,13 @@ def build():
     os.makedirs(OUT + "ch")
     know = open(os.path.join(ROOT, "know.html"), encoding="utf-8").read()
     chapters, index = [], []
-    for gname, gsub, glist in GROUPS:
-        for c in glist:
-            e = dict(id=c["id"], n=c["n"], kind=c["kind"], title=c["title"], group=gname)
+    for gname, gsub, gids in PATH:
+        for cid in gids:
+            c = ALL[cid]
+            e = dict(id=c["id"], n=STEP[cid], kind=c["kind"], title=c["title"], group=gname)
             if "planned" in c:
                 e.update(written=False, planned=c["planned"]); chapters.append(e); continue
-            src = open(os.path.join(HERE, "study-src", c["id"] + ".html"), encoding="utf-8").read()
+            src = steps(open(os.path.join(HERE, "study-src", c["id"] + ".html"), encoding="utf-8").read())
             for k in re.findall(r"<!--FIG:(\w+)-->", src): src = src.replace(f"<!--FIG:{k}-->", FIGS[k]())
             assert "<!--FIG" not in src
             secs = re.findall(r'<section id="([\w-]+)" data-nav="([^"]+)">(.*?)</section>', src, flags=re.S)
@@ -269,7 +287,7 @@ def build():
     for n, name, chs, anchor in BOOK:
         if anchor: assert f'id="{anchor}"' in know, anchor
         book.append(dict(n=n, name=name, know=("know.html#" + anchor) if anchor else "", chapters=[dict(id=x[1:]) if x.startswith("@") else dict(t=x) for x in chs]))
-    man = dict(v=VER, groups=[dict(name=g, sub=s) for g, s, _ in GROUPS], chapters=chapters, book=book, cases=CASES, index=index)
+    man = dict(v=VER, groups=[dict(name=g, sub=s) for g, s, _ in PATH], chapters=chapters, book=book, cases=CASES, index=index)
     open(OUT + "manifest.js", "w", encoding="utf-8").write("window.STUDY=" + json.dumps(man, ensure_ascii=False).replace("</", "<\\/") + ";\n")
     for f in ("study.js", "study.css"):
         shutil.copy(os.path.join(HERE, f), OUT + f)

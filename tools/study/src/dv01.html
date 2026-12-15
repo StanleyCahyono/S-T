@@ -4,7 +4,7 @@
 <p>You hold two positions, each $10 million of face value and each priced at 100: a two-year bond and a ten-year bond, both with 4% coupons. Yields on both rise by one basis point, from 4.00% to 4.01%.</p>
 <p><strong>Decide first.</strong> Which position loses more? Roughly how many times more? And is the loss on the ten-year closest to $800, $8,000 or $80,000?</p>
 </div>
-<p>Chapter 1 priced a bond at two yields and subtracted. That works, but a trading desk cannot reprice everything by hand each time someone asks "what is our risk?". It needs one number per position that says how many dollars move for the smallest standard move in yield. This chapter builds that number from the cash flows, computes it two independent ways so you can catch your own mistakes, and shows exactly where it stops being accurate.</p>
+<p>{{CS:price-and-yield}} priced a bond at two yields and subtracted. That works, but a trading desk cannot reprice everything by hand each time someone asks "what is our risk?". It needs one number per position that says how many dollars move for the smallest standard move in yield. This chapter builds that number from the cash flows, computes it two independent ways so you can catch your own mistakes, and shows exactly where it stops being accurate.</p>
 </section>
 
 <section id="need" data-nav="What you need first">
@@ -13,7 +13,7 @@
 <li>Write 25 basis points as a decimal yield.
 <details><summary>Check</summary><p>One basis point is one hundredth of a percentage point: 0.01%, or 0.0001 as a decimal. So 25 basis points is 0.25%, or 0.0025.</p></details></li>
 <li>A bond is priced at 99.53 and you hold $10 million of face. What is the position worth?
-<details><summary>Check</summary><p>99.53 per $100 of face, times 100,000 units of $100, is $9,953,000. If this step is unfamiliar, read <a data-s-link href="?chapter=price-and-yield#dollars">From points to dollars</a> in chapter 1 first.</p></details></li>
+<details><summary>Check</summary><p>99.53 per $100 of face, times 100,000 units of $100, is $9,953,000. If this step is unfamiliar, read <a data-s-link href="?chapter=price-and-yield#dollars">From points to dollars</a> in {{S:price-and-yield}} first.</p></details></li>
 </ol>
 <div class="tw" data-scroll><table>
 <thead><tr><th>Term</th><th>Meaning</th><th>Units</th></tr></thead>
@@ -38,9 +38,9 @@
 
 <section id="two-year" data-nav="The first number">
 <h2>The first number</h2>
-<p>Chapter 1 found that the two-year 4% annual bond at par has a modified duration of 1.8861. With $10 million of face at a price of 100, the market value is $10,000,000.</p>
+<p>{{CS:price-and-yield}} found that the two-year 4% annual bond at par has a modified duration of 1.8861. With $10 million of face at a price of 100, the market value is $10,000,000.</p>
 <div class="eq" data-tex="\begin{aligned} \text{DV01} &amp;= 1.8861 \times 10{,}000{,}000 \times 0.0001 \\ &amp;\approx \$1{,}886 \text{ per bp} \end{aligned}">DV01 = 1.8861 × 10,000,000 × 0.0001 ≈ $1,886 per bp</div>
-<p>Never trust a risk number you have computed only one way. Reprice the bond one basis point up and one basis point down, as in chapter 1:</p>
+<p>Never trust a risk number you have computed only one way. Reprice the bond one basis point up and one basis point down, as in {{S:price-and-yield}}:</p>
 <div class="tw" data-scroll><table>
 <thead><tr><th>Yield</th><th class="n">Price</th><th class="n">Change on $10 million face</th></tr></thead>
 <tbody>
@@ -57,7 +57,7 @@
 <section id="local" data-nav="The slope is local">
 <h2>The slope is local</h2>
 <p>DV01 is the slope of the price–yield relationship at today's yield. A slope describes a curve well close to the point where you measured it and less well further away. Use the two-year bond to see how quickly the estimate drifts.</p>
-<p>For a rise of 25 basis points the estimate is 25 × $1,886.09 = $47,152 lost. Chapter 1 computed the exact loss by repricing: $46,984. The straight-line estimate overstates the loss by about $168. For a fall of 25 basis points the estimate is a $47,152 gain, and the exact gain is $47,322, about $170 more than estimated. In both directions the bond does better than the straight line says.</p>
+<p>For a rise of 25 basis points the estimate is 25 × $1,886.09 = $47,152 lost. {{CS:price-and-yield}} computed the exact loss by repricing: $46,984. The straight-line estimate overstates the loss by about $168. For a fall of 25 basis points the estimate is a $47,152 gain, and the exact gain is $47,322, about $170 more than estimated. In both directions the bond does better than the straight line says.</p>
 <!--FIG:tangent-->
 <div class="tw" data-scroll><table>
 <thead><tr><th>Yield move</th><th class="n">Straight-line estimate</th><th class="n">Exact repricing</th><th class="n">Difference</th></tr></thead>
@@ -134,7 +134,7 @@
 <h3>Quoting risk per million</h3>
 <p>Desks usually quote DV01 per $1 million of face so that it scales to any size. From this chapter, at a 4% yield with twice-yearly payments: about $818 per million for the ten-year and about $190 per million for the two-year. The Know cold page rounds these to $820 and $190. Rounded figures like these are for mental arithmetic. For a real trade the numbers are recomputed for the specific bond and the specific date.</p>
 <h3>More DV01 does not mean a bigger loss</h3>
-<p>It is tempting to conclude that the ten-year position must always lose more than the two-year position. That holds only if both yields move by the same amount. Suppose the two-year yield jumps 50 basis points on a policy surprise while the ten-year yield rises 5. The two-year position loses about 50 × $1,904 = $95,193. The ten-year loses about 5 × $8,176 = $40,879. The position with a quarter of the risk lost more than twice as much, because DV01 measures sensitivity and the loss also depends on how far each yield actually moved. That gap between sensitivity and outcome is the whole of chapter 3.</p>
+<p>It is tempting to conclude that the ten-year position must always lose more than the two-year position. That holds only if both yields move by the same amount. Suppose the two-year yield jumps 50 basis points on a policy surprise while the ten-year yield rises 5. The two-year position loses about 50 × $1,904 = $95,193. The ten-year loses about 5 × $8,176 = $40,879. The position with a quarter of the risk lost more than twice as much, because DV01 measures sensitivity and the loss also depends on how far each yield actually moved. That gap between sensitivity and outcome is the whole of {{S:curve-risk}}.</p>
 </section>
 
 <section id="turn" data-nav="Your turn">
@@ -194,7 +194,7 @@
 <section id="close" data-nav="Close the loop">
 <h2>Close the loop</h2>
 <p><strong>From memory, in two sentences:</strong> what is DV01, and why is it built on market value and not face value?</p>
-<p><strong>Next problem.</strong> You are long $10 million of the ten-year and want to remove the interest-rate risk using the two-year. How much do you sell, and can the hedged book still lose money when both yields fall? That is <a data-s-link href="?chapter=curve-risk">chapter 3</a>.</p>
+<p><strong>Next problem.</strong> You are long $10 million of the ten-year and want to remove the interest-rate risk using the two-year. How much do you sell, and can the hedged book still lose money when both yields fall? That is <a data-s-link href="?chapter=curve-risk">{{S:curve-risk}}</a>.</p>
 <p><strong>If something did not hold.</strong> For the per-$100 scaling, return to <a data-s-link href="?chapter=price-and-yield#dollars">From points to dollars</a>. For the two ways of getting the number, redo <a href="#ten-year">the ten-year calculation</a> with a 5% coupon in the bond lab and check that both methods still agree.</p>
 <h3>Where this sits on the site</h3>
 <ul>

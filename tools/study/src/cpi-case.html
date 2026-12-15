@@ -4,16 +4,16 @@
 <p>At 8:30 this morning the monthly inflation report is released. Forecasters expected core consumer prices to have risen 0.3% in the month. The number is 0.5%, a large miss on the high side. An hour later the ten-year yield is 6 basis points <em>lower</em> than it was before the release. Bond prices have gone up on bad inflation news.</p>
 <p><strong>Decide first.</strong> Write down the chain of reasoning that says yields should have risen. Then mark the link you think broke. You will get three more facts, one at a time. After each, ask which link it bears on and whether your explanation survives.</p>
 </div>
-<p>This is a case, not a chapter of new theory. It uses everything so far: the overnight rate and what is priced for the next meeting, the split of a long yield into expected rates and a premium, and the matched book from chapter 3. Every price, level and quotation in it is invented for the exercise.</p>
+<p>This is a case, not a chapter of new theory. It uses everything so far: the overnight rate and what is priced for the next meeting, the split of a long yield into expected rates and a premium, and the matched book from {{S:curve-risk}}. Every price, level and quotation in it is invented for the exercise.</p>
 </section>
 
 <section id="need" data-nav="What you need first">
 <h2>What you need first</h2>
 <ol class="diag">
-<li>The matched book from chapter 3 is long the ten-year and short the two-year, $8,200 per basis point each. The two-year yield rises 10 and the ten-year falls 6. Without calculating, does the book gain or lose?
+<li>The matched book from {{S:curve-risk}} is long the ten-year and short the two-year, $8,200 per basis point each. The two-year yield rises 10 and the ten-year falls 6. Without calculating, does the book gain or lose?
 <details><summary>Check</summary><p>It gains on both legs. The long ten-year gains because its yield fell. The short two-year gains because its yield rose. The gap between them narrowed by 16 basis points and the book is a flattener. If the signs were not immediate, redo <a data-s-link href="?chapter=curve-risk#five-moves">the five moves</a>.</p></details></li>
 <li>A meeting-month contract moves from 95.95 to 95.90, with the effective rate at 4.00% and the month split 15 days each side. What happened to the weight on a quarter-point rise?
-<details><summary>Check</summary><p>At 95.95 the days after the meeting need 4.10%, a 40% weight. At 95.90 they need 4.20%, an 80% weight. The method is in <a data-s-link href="?chapter=futures-probability#split">chapter 5</a>.</p></details></li>
+<details><summary>Check</summary><p>At 95.95 the days after the meeting need 4.10%, a 40% weight. At 95.90 they need 4.20%, an 80% weight. The method is in <a data-s-link href="?chapter=futures-probability#split">{{S:futures-probability}}</a>.</p></details></li>
 </ol>
 <div class="tw" data-scroll><table>
 <thead><tr><th>Before the release</th><th class="n">Level</th></tr></thead>
@@ -35,7 +35,7 @@
 <li>So yields on bonds, which are built from expected policy rates, rise.</li>
 <li>So bond prices fall.</li>
 </ol>
-<p>The second link is about the next few meetings. The third quietly assumes that a higher policy rate soon means higher rates at <em>every</em> maturity. That is the link to watch. Chapter 4 showed that a ten-year yield is an average of expected short rates over ten years plus a term premium. A report can push the first two of those ten years up and the other eight down.</p>
+<p>The second link is about the next few meetings. The third quietly assumes that a higher policy rate soon means higher rates at <em>every</em> maturity. That is the link to watch. {{CS:forwards}} showed that a ten-year yield is an average of expected short rates over ten years plus a term premium. A report can push the first two of those ten years up and the other eight down.</p>
 <p>There is also a link missing from the front of the chain. "Higher than expected" was measured against the published forecast. Prices respond to what traders were actually positioned for, which can differ from the forecast. Keep both in mind as the facts arrive.</p>
 </section>
 
@@ -73,9 +73,9 @@
 <p><strong>What Path B predicts:</strong> yields fall at <em>every</em> maturity, including the two-year; contracts on the next meeting price a <em>lower</em> chance of a rise; bonds had been falling in price into the release.</p>
 <p>Fact 2 separates them. The two-year rose 10 basis points and the meeting contract moved from a 40% to an 80% weight on a rise. That is what Path A predicts and the opposite of Path B. Path B is not thereby excluded from having played some part at the long end, since buying back by earlier sellers would add to a ten-year rally, but it cannot be the main story.</p>
 <h3>How large is the "lower later"?</h3>
-<p>You can put a rough number on Path A with chapter 4's logic. Treat the ten-year yield as the average of ten yearly rates and the two-year as the average of the first two, ignoring compounding. The change in the ten-year, times ten years, must equal the change in the first two years plus the change in the remaining eight:</p>
+<p>You can put a rough number on Path A with {{S:forwards}}'s logic. Treat the ten-year yield as the average of ten yearly rates and the two-year as the average of the first two, ignoring compounding. The change in the ten-year, times ten years, must equal the change in the first two years plus the change in the remaining eight:</p>
 <div class="eq" data-tex="10 \times (-6) = 2 \times (+10) + 8 \times x \quad\Longrightarrow\quad x = \frac{-60 - 20}{8} = -10 \text{ bp}">10 × (−6) = 2 × (+10) + 8 × x, so x = (−60 − 20) ÷ 8 = −10 bp</div>
-<p>The rate implied for the eight years beginning two years from now fell by about 10 basis points. That forward contains expected rates and a term premium, so, as chapter 4 insisted, the fall could be lower expected policy rates, a lower premium, or both.</p>
+<p>The rate implied for the eight years beginning two years from now fell by about 10 basis points. That forward contains expected rates and a term premium, so, as {{S:forwards}} insisted, the fall could be lower expected policy rates, a lower premium, or both.</p>
 </section>
 
 <section id="book" data-nav="The positions">
@@ -100,7 +100,7 @@
 <p>The note states what moved, by how much, and one interpretation, labelled as a reading. It does not say the central bank will raise rates. Then Fact 3 arrives. The revision:</p>
 <blockquote class="say"><p><strong>4:15 p.m.</strong> Updating this morning's note. The front-end move has largely reversed: the two-year is up 2 basis points on the day and the weight on a rise at the next meeting is back to roughly 56%. Two things changed. About half of the surprise came from two volatile categories, and a policymaker stressed that one report does not set policy. What still stands: the curve is 10 basis points flatter on the day and the ten-year is 8 lower. What we withdraw: the suggestion that a rise at the next meeting is mostly priced. The next report now matters more than this one.</p></blockquote>
 <p>Compare them line by line. The revision keeps the same structure, says explicitly what is withdrawn, and gives the reason for each change. It does not pretend the morning note was wrong to say what it said with the facts then available; an 80% weight was the price at 9:45. What separates a useful note from a confident one is that a reader can see which statements are observations (the two-year is up 2), which are calculations (a 56% weight under the two-outcome model) and which are interpretations (what the flattening means).</p>
-<p>The 56% comes from chapter 5: at 95.93 the implied average is 4.07%, the days after the meeting need (30 × 4.07 − 15 × 4.00) ÷ 15 = 4.14%, and 0.14 ÷ 0.25 = 56%.</p>
+<p>The 56% comes from {{S:futures-probability}}: at 95.93 the implied average is 4.07%, the days after the meeting need (30 × 4.07 − 15 × 4.00) ÷ 15 = 4.14%, and 0.14 ÷ 0.25 = 56%.</p>
 </section>
 
 <section id="vary" data-nav="Change one assumption">
@@ -118,7 +118,7 @@
 <section id="turn" data-nav="Your turn">
 <h2>Your turn</h2>
 <div class="prob" id="p-cc-1">
-<p class="q"><span class="pn">1</span>Suppose Path B had been the whole story and the first hour had instead shown the two-year yield down 8 basis points and the ten-year down 10. What would the matched book from chapter 3 have made or lost, and what would the meeting contract have done?</p>
+<p class="q"><span class="pn">1</span>Suppose Path B had been the whole story and the first hour had instead shown the two-year yield down 8 basis points and the ten-year down 10. What would the matched book from {{S:curve-risk}} have made or lost, and what would the meeting contract have done?</p>
 <details class="sol"><summary>Full solution</summary>
 <p>Long ten-year, yield down 10: 10 × 8,200 = <strong>+$82,000</strong>.</p>
 <p>Short two-year, yield down 8: 8 × 8,200 = <strong>−$65,600</strong>.</p>
@@ -163,14 +163,14 @@
 <blockquote class="say"><p>Only the long end rallied. The two-year was up 10 and the meeting contract went from 40% to 80% for a rise, so the front end did what you would expect. The ten-year fell 6, which means the rates implied for the later years fell by about 10. The reading I would give is that the market expects earlier tightening to slow things down, so lower rates further out, though some of it could be a lower term premium or sellers buying back. A flattener made about 131 thousand on 8,200 a point; an outright short in tens lost 49. By the close half the front-end move had reversed once the detail showed volatile categories, so I would not lean on the 80%.</p></blockquote>
 <h3>The objection</h3>
 <p>"You are explaining it after the fact. You could have told a story for any move."</p>
-<p>That is a fair challenge, and the honest answer has two parts. Before Fact 2, two stories did fit, and they were written down with what each predicted. Path B predicted a lower two-year and a lower weight on a rise; the opposite happened, so it was set aside as the main explanation. An account that names in advance what would count against it is not a story for any move. The second part is a concession: the split of the long-end move between expected rates and term premium remains uncertain, and nothing in the day's prices settles it. What would change the reading is the evidence listed in chapter 4: model estimates, supply news, and how the same maturities trade over the following days.</p>
+<p>That is a fair challenge, and the honest answer has two parts. Before Fact 2, two stories did fit, and they were written down with what each predicted. Path B predicted a lower two-year and a lower weight on a rise; the opposite happened, so it was set aside as the main explanation. An account that names in advance what would count against it is not a story for any move. The second part is a concession: the split of the long-end move between expected rates and term premium remains uncertain, and nothing in the day's prices settles it. What would change the reading is the evidence listed in {{S:forwards}}: model estimates, supply news, and how the same maturities trade over the following days.</p>
 </section>
 
 <section id="close" data-nav="Close the loop">
 <h2>Close the loop</h2>
 <p><strong>From memory, in two sentences:</strong> how can a high inflation number lower a ten-year yield, and what single observation separates that explanation from "it was not as bad as feared"?</p>
-<p><strong>Next problem.</strong> Every position in this case was valued as if it cost nothing to hold. A month passes and no yield moves: did the matched book make money? That is <a data-s-link href="?chapter=carry-roll">chapter 7</a>.</p>
-<p><strong>If something did not hold.</strong> For the book's signs, return to <a data-s-link href="?chapter=curve-risk#matched-hedge">chapter 3</a>. For the meeting contract, <a data-s-link href="?chapter=futures-probability#probability">chapter 5</a>. For forwards and the premium, <a data-s-link href="?chapter=forwards#two-worlds">chapter 4</a>.</p>
+<p><strong>Next problem.</strong> The employment report shows 30,000 more jobs than forecast, and the two-year yield falls. Which number was the market reading? That is <a data-s-link href="?chapter=data-release">{{S:data-release}}</a>.</p>
+<p><strong>If something did not hold.</strong> For the book's signs, return to <a data-s-link href="?chapter=curve-risk#matched-hedge">{{S:curve-risk}}</a>. For the meeting contract, <a data-s-link href="?chapter=futures-probability#probability">{{S:futures-probability}}</a>. For forwards and the premium, <a data-s-link href="?chapter=forwards#two-worlds">{{S:forwards}}</a>.</p>
 <h3>Where this sits on the site</h3>
 <ul>
 <li><a href="know.html#k-3-macro-data-and-central-banks">Know cold, section 3: macro data and central banks</a> for the data releases.</li>

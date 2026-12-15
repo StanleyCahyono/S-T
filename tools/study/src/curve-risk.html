@@ -12,11 +12,11 @@
 <h2>What you need first</h2>
 <ol class="diag">
 <li>You have sold a bond short. Its yield rises. Do you gain or lose?
-<details><summary>Check</summary><p>You gain. A rising yield means a falling price, and a short position profits when the price falls because you can buy the bond back for less than you sold it for. A long position has the opposite sign. If this is not automatic, reread the opening of <a data-s-link href="?chapter=dv01#convention">chapter 2</a>.</p></details></li>
+<details><summary>Check</summary><p>You gain. A rising yield means a falling price, and a short position profits when the price falls because you can buy the bond back for less than you sold it for. A long position has the opposite sign. If this is not automatic, reread the opening of <a data-s-link href="?chapter=dv01#convention">{{S:dv01}}</a>.</p></details></li>
 <li>The two-year yields 4.20% and the ten-year yields 4.50%. The two-year then falls 20 basis points and the ten-year falls 5. What was the gap between them before, and after?
 <details><summary>Check</summary><p>Before: 4.50 − 4.20 = 30 basis points. After: 4.45 − 4.00 = 45 basis points. The gap widened by 15, even though both yields fell.</p></details></li>
 </ol>
-<p>Two conventions for the whole chapter. DV01 is a positive dollar amount per basis point, and direction is applied separately, as in chapter 2. And we switch from exact figures to the rounded desk numbers on the Know cold page: <strong>$820 per basis point for each $1 million face of the ten-year</strong> and <strong>$190 for each $1 million face of the two-year</strong>. These are per-million inputs chosen for clean arithmetic. For a real bond on a real date you would recompute them.</p>
+<p>Two conventions for the whole chapter. DV01 is a positive dollar amount per basis point, and direction is applied separately, as in {{S:dv01}}. And we switch from exact figures to the rounded desk numbers on the Know cold page: <strong>$820 per basis point for each $1 million face of the ten-year</strong> and <strong>$190 for each $1 million face of the two-year</strong>. These are per-million inputs chosen for clean arithmetic. For a real bond on a real date you would recompute them.</p>
 </section>
 
 <section id="equal-face" data-nav="Equal face is not equal risk">
@@ -25,7 +25,7 @@
 <p>Now add the colleague's hedge: short $10 million of the two-year. At $190 per million that offsets $1,900 per basis point. You are short, so this leg gains $1,900 for each basis point the two-year yield rises.</p>
 <p>If both yields rise together by one basis point, the book loses 8,200 and gains 1,900. The hedge has removed less than a quarter of the risk:</p>
 <div class="eq" data-tex="8{,}200 - 1{,}900 = \$6{,}300 \text{ per bp still long}">8,200 − 1,900 = $6,300 per bp still long</div>
-<p>A parallel rise of 10 basis points still costs about $63,000. The face amounts matched and the risk did not, for the reason chapter 2 established: a ten-year bond has more than four times the sensitivity of a two-year bond per dollar of face. Matching face value is matching the wrong quantity.</p>
+<p>A parallel rise of 10 basis points still costs about $63,000. The face amounts matched and the risk did not, for the reason {{S:dv01}} established: a ten-year bond has more than four times the sensitivity of a two-year bond per dollar of face. Matching face value is matching the wrong quantity.</p>
 </section>
 
 <section id="matched-hedge" data-nav="Size the hedge">
@@ -75,7 +75,7 @@
 <h2>What the table leaves out</h2>
 <p>Every row above is a first-order estimate with a constant DV01. That is a model, and a desk answer should say so. The table ignores:</p>
 <ul>
-<li><strong>Convexity.</strong> Chapter 2 showed that the straight-line estimate drifts for larger moves. For moves of 5 to 20 basis points the correction is small next to $123,000, but it is not zero, and the two legs have different convexity.</li>
+<li><strong>Convexity.</strong> {{CS:dv01}} showed that the straight-line estimate drifts for larger moves. For moves of 5 to 20 basis points the correction is small next to $123,000, but it is not zero, and the two legs have different convexity.</li>
 <li><strong>Carry and financing.</strong> While the position is open you earn the coupon on the bond you own, pay the coupon on the bond you are short, and pay or receive interest on the cash used to finance both in the repo market. Over a week this can matter as much as a basis point or two.</li>
 <li><strong>The passage of time.</strong> Each day both bonds are a day shorter, which changes their yields and their DV01s even if the curve does not move.</li>
 <li><strong>Transaction costs.</strong> Selling $43 million of two-years costs the bid–offer spread, paid once going in and once coming out.</li>
@@ -176,7 +176,7 @@
 <section id="close" data-nav="Close the loop">
 <h2>Close the loop</h2>
 <p><strong>From memory, in two sentences:</strong> what does matching DV01 hedge, and what does it leave behind?</p>
-<p><strong>Next problem.</strong> The curve steepened. Was that the market changing its mind about the central bank, or about the reward for holding long bonds? To separate them you need to know what rates the curve already implies for the future. That is <a data-s-link href="?chapter=forwards">chapter 4</a>.</p>
+<p><strong>Next.</strong> <a data-s-link href="?chapter=order-to-settlement">{{CS:order-to-settlement}}</a> steps away from the arithmetic to show how a trade like this one actually gets done and who is on the other side. The question this chapter leaves open, whether a curve steepened because of the central bank or because of the reward for holding long bonds, is taken up in <a data-s-link href="?chapter=forwards">{{S:forwards}}</a>.</p>
 <p><strong>If something did not hold.</strong> If the signs went wrong, redo problem 1 and then the bull steepening row with the legs reversed. If the hedge size went wrong, return to <a href="#matched-hedge">Size the hedge</a>. If market value against face tripped you, return to <a data-s-link href="?chapter=dv01#zero">Percentage risk and dollar risk</a>.</p>
 <h3>Where this sits on the site</h3>
 <ul>
