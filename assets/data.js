@@ -611,6 +611,12 @@ window.TRACKER = {
    "score": 70,
    "note": "First attempt; highest first run of any day so far (previous 68)",
    "run": 1
+  },
+  {
+   "day": "15 Dec",
+   "score": 67,
+   "note": "Second attempt",
+   "run": 2
   }
  ],
  "eighty": [
