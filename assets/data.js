@@ -99,6 +99,11 @@ window.TRACKER = {
    "k": "school"
   },
   {
+   "d": "2026-12-18",
+   "t": "Relearn and cold review: every Know cold section covered so far, no notes",
+   "k": "plan"
+  },
+  {
    "d": "2026-12-23",
    "t": "ECON 1110 course site opens",
    "k": "school",
@@ -753,15 +758,15 @@ window.TRACKER = {
   },
   {
    "date": "15 Dec",
-   "section": "Full review: the 2 open relearn items, then sections 1, 3, 4, 7 and clearing (20 questions)",
-   "level": "Section 1: 5 of 5 questions. Section 3: data releases and other central banks up from 2 to 3 of 5. Section 4: price and yield, STRIPS and clearing up from 3 to 4 of 5. Section 7: greeks, volatility and forwards vs futures up to 4 of 5; put-call parity on a second go. Relearn: the overnight rates cleared; answer order still open",
-   "solid": "Principal inventory and its risks, T+1 and T+2 dates, stop vs stop-limit vs a put, \"yours\", payrolls and core CPI and PCE against consensus, ECB deposit rate, yield above coupon below par, DV01 P&L and the 2s10s hedge leaving curve risk, STRIPS duration, initial vs variation margin, a forward over a future for one payment, a short call's delta and short gamma unprompted, the long straddle and the vol crush. Missed first time: bull vs bear on a weak jobs report, the dollar's direction, the MAS slope, the legs of a parity arbitrage, why fed funds trades below IORB"
+   "section": "Open-book review (with Google): the 2 open relearn items, then sections 1, 3, 4, 7 and clearing (20 questions)",
+   "level": "Open book, so no level changes. Every section covered so far is redone cold, with no notes, after the 17 Dec ECON 1120 final",
+   "solid": "Misses even open book: bull vs bear on a weak jobs report, the dollar's direction, the MAS slope, the legs of a parity arbitrage, why fed funds trades below IORB, answer order"
   }
  ],
  "relearn": [
   {
    "t": "Section 3: the overnight rates. Fed funds is bank to bank and unsecured; SOFR is secured against Treasuries; IORB steers fed funds, the reverse repo rate is the floor and the discount rate is the ceiling",
-   "d": true
+   "d": false
   },
   {
    "t": "Interview answers: follow the order of the question. Position, what moved, effect on price and P&amp;L with a number, the hedge, what remains",
