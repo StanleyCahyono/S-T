@@ -1,0 +1,170 @@
+<section id="predict" data-nav="Before you calculate">
+<h2>Before you calculate</h2>
+<div class="ask">
+<p>You own $10 million face value of a two-year bond. It pays a 4% coupon once a year and it was bought at a price of 100. This afternoon, yields on comparable two-year bonds move from 4.00% to 4.25%. Nothing about your bond has changed: the issuer still owes the same coupons on the same dates.</p>
+<p><strong>Decide first.</strong> Does the value of your position rise or fall? Is the change closer to $5,000, $50,000 or $500,000? Write both answers down before you read on.</p>
+</div>
+<p>This chapter builds the one idea that everything in rates rests on: a bond's price is what its fixed payments are worth today, and "worth today" depends on the return you could earn elsewhere. By the end you should be able to price a two-year bond on a blank sheet of paper, say which payment did most of the damage, and convert a price change into dollars without losing a factor of 100.</p>
+<p>The next two chapters use the same bond arithmetic to answer a harder question. A colleague suggests hedging $10 million of a ten-year bond by selling $10 million of a two-year bond. Keep that proposal in the back of your mind. It is wrong in an instructive way, and you will be able to say exactly why by the end of chapter 3.</p>
+</section>
+
+<section id="need" data-nav="What you need first">
+<h2>What you need first</h2>
+<p>Two quick questions. If both are easy, skip to the next section.</p>
+<ol class="diag">
+<li>You invest $100 at 4% a year, with interest added once a year. What do you have after one year, and after two?
+<details><summary>Check</summary><p>$104 after one year. In the second year you earn 4% on $104, so you have 104 × 1.04 = $108.16. The extra 16 cents is interest on interest, which is what compounding means.</p></details></li>
+<li>Something costs $96.15 today and pays exactly $100 in one year. Roughly what return is that?
+<details><summary>Check</summary><p>You gain 100 − 96.15 = $3.85 on $96.15, which is 3.85 ÷ 96.15 ≈ 4.0%. Notice that you divide by what you paid, not by the $100 you receive.</p></details></li>
+</ol>
+<p>If the second one was not obvious, here is the whole detour. Growing money forward means multiplying by one plus the rate. Bringing money back to today means dividing by one plus the rate. Everything in this chapter is the second operation, done once for each payment.</p>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Symbol or term</th><th>Meaning</th><th>Units</th></tr></thead>
+<tbody>
+<tr><td>Face value</td><td>The principal the issuer repays at maturity</td><td>Dollars</td></tr>
+<tr><td>P</td><td>Price, quoted per $100 of face value</td><td>Points. One point is $1 per $100 of face</td></tr>
+<tr><td>Coupon</td><td>The fixed interest payment, set when the bond is issued</td><td>Percent of face per year</td></tr>
+<tr><td>y</td><td>Yield: the single discount rate that makes the payments worth the price</td><td>Decimal per year. 4.25% is 0.0425</td></tr>
+<tr><td>CF, t</td><td>A cash flow and the time until it is paid</td><td>Dollars per $100 face, years</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="promise" data-nav="Begin with a promise">
+<h2>Begin with a promise</h2>
+<p>Strip a bond down to its smallest piece. Someone promises to pay you $104 one year from now, and you are certain they will. What should you pay for that promise today?</p>
+<p>The answer depends on your alternative. Suppose another investment with the same risk returns 4% over the year. If you put $100 into the alternative you would have $104 at the end, exactly what the promise pays. So $100 is the price at which you do not care which one you hold. Pay more than $100 and you have overpaid for something you could build yourself for $100. Find it for less and you have a bargain that other buyers will compete away.</p>
+<p>Now suppose the alternative starts paying 5%. You no longer need $100 to end up with $104. You need only</p>
+<div class="eq" data-tex="\frac{104}{1.05} = 99.05">104 ÷ 1.05 = 99.05</div>
+<p>because $99.05 growing at 5% becomes $104. The promise has not changed at all. The payment is still $104, on the same date, from the same payer. What changed is the amount someone needs to set aside today to reproduce it. That amount fell, so the price of the promise fell.</p>
+<p>It is worth being careful about what kind of statement this is. "Price equals the payment divided by one plus the rate" is a <em>pricing relationship</em>: given a discount rate, it tells you the price that leaves a buyer indifferent. It is not a law about where rates go. "Yields tend to rise after a surprisingly strong inflation report" is a different kind of statement, an <em>empirical tendency</em> that holds often and fails sometimes. This chapter is entirely about the first kind. Once you tell it the yield, the price follows by arithmetic.</p>
+<p>Keep track of who is who. The <strong>issuer</strong> owes fixed payments and those never move. You, the <strong>holder</strong>, own the right to receive them. The <strong>market</strong> sets the return available on comparable promises, and that return is the only thing in the calculation that changes from one hour to the next. The profit and loss we compute is yours, measured today, if the position were valued at the new price.</p>
+</section>
+
+<section id="two-year" data-nav="Add a second date">
+<h2>Add a second date</h2>
+<p>A bond is several promises sold together. Take a two-year bond with a 4% annual coupon. For every $100 of face value it pays $4 at the end of year one, and $4 plus the $100 principal at the end of year two. To keep the first example clean, assume we are standing on a coupon date, so no interest has built up since the last payment, and assume the issuer pays in full.</p>
+<!--FIG:timeline-->
+<p>Each payment is priced the way the single promise was, by asking how much you would need today to reproduce it. A payment one year away is divided by one plus the yield once. A payment two years away is divided twice, because the money set aside today has two years to grow.</p>
+<div class="eq" data-tex="P(y) = \frac{4}{1+y} + \frac{104}{(1+y)^2}">P(y) = 4 ÷ (1 + y) + 104 ÷ (1 + y)²</div>
+<p>Read it aloud: the price is the year-one payment brought back one year, plus the year-two payment brought back two years. At a yield of 4%:</p>
+<div class="eq" data-tex="\begin{aligned} P(4.00\%) &amp;= \frac{4}{1.04} + \frac{104}{1.04^2} \\ &amp;= 3.846154 + 96.153846 \\ &amp;= 100.000000 \end{aligned}">P(4.00%) = 4 ÷ 1.04 + 104 ÷ 1.04² = 3.846154 + 96.153846 = 100.000000</div>
+<p>The price is exactly 100, and that is not a coincidence. A bond whose coupon equals the going yield pays its holder precisely the return the market demands, so nobody needs a discount to buy it or a premium to part with it. That is what "trading at par" means.</p>
+<p>Now move the yield to 4.25% and price it again:</p>
+<div class="eq" data-tex="\begin{aligned} P(4.25\%) &amp;= \frac{4}{1.0425} + \frac{104}{1.0425^2} \\ &amp;= 3.836930 + 95.693230 \\ &amp;= 99.530160 \end{aligned}">P(4.25%) = 4 ÷ 1.0425 + 104 ÷ 1.0425² = 3.836930 + 95.693230 = 99.530160</div>
+<p>The price fell by 100.000000 − 99.530160 = 0.469840 points. Look at where the fall came from. The year-one payment lost about 0.0092 of value. The year-two payment lost about 0.4606. About 98% of the damage was done to the final payment, for two reasons that work together: it is twenty-six times larger, and it is discounted twice instead of once.</p>
+</section>
+
+<section id="dollars" data-nav="From points to dollars">
+<h2>From points to dollars</h2>
+<p>A price change in points is not yet a profit or a loss. The conversion is where most errors happen, so here it is as a complete worked example.</p>
+<ol class="steps">
+<li><strong>Predict.</strong> Yields rose, so the price fell and a holder lost money. One full point on $10 million of face is $100,000, and the move is under half a point, so the loss must be under $50,000.</li>
+<li><strong>Substitute.</strong> The price is quoted per $100 of face. $10,000,000 of face contains 10,000,000 ÷ 100 = 100,000 units of $100.</li>
+<li><strong>Calculate.</strong> Loss = 0.469840 points × 100,000 units = <strong>$46,984</strong>.</li>
+<li><strong>Check.</strong> Carry the units: (dollars per $100 face) × ($100-face units) = dollars. The answer is below the $50,000 bound from the prediction.</li>
+<li><strong>Interpret.</strong> A quarter of a percentage point on yields took about 0.47% off the value of a two-year bond. The position is now worth $9,953,016.</li>
+</ol>
+<div class="pair">
+<div class="bad"><h3>The tempting wrong answer</h3><p>0.469840 × 10,000,000 = <strong>$4.70 million</strong>.</p><p>The first mistaken step is treating a price per $100 of face as if it were a price per $1 of face. A $10 million two-year bond cannot lose nearly half its value because yields moved a quarter point. The bound from the prediction step catches it immediately.</p></div>
+<div class="bad"><h3>The other tempting wrong answer</h3><p>0.25% × 10,000,000 = <strong>$25,000</strong>.</p><p>The first mistaken step is treating the change in yield as the change in price. Yield is a rate per year and this bond has two years of payments exposed to it, which is why the true loss is close to twice as large. The next chapter makes that multiplier exact.</p></div>
+</div>
+</section>
+
+<section id="why-longer" data-nav="Why the later payment moves more">
+<h2>Why the later payment moves more</h2>
+<p>The arithmetic already showed it: every extra year adds one more division by one plus the yield, so a small change in the yield gets applied more times to a distant payment. Calculus says the same thing in one line, and it gives a number you will use constantly.</p>
+<p>Take a single payment CF arriving in t years. Its value today is CF ÷ (1 + y)<sup>t</sup>. Ask how fast that value changes as the yield changes:</p>
+<div class="eq" data-tex="\frac{d}{dy}\left[\frac{CF}{(1+y)^t}\right] = -\,\frac{t \times CF}{(1+y)^{t+1}}">slope of CF ÷ (1 + y)^t with respect to y = − t × CF ÷ (1 + y)^(t + 1)</div>
+<p>Three things to read off it. The minus sign says value falls when yield rises. The factor t says a payment twice as far away is, to a first approximation, twice as sensitive. And at t = 0, cash paid today, the slope is zero: money you already hold does not care about yields. That boundary case is a quick way to check the formula has the right shape.</p>
+<p>Apply it to the two payments of our bond at a 4% yield:</p>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Payment</th><th class="n">Value today</th><th class="n">Slope (per unit of yield)</th></tr></thead>
+<tbody>
+<tr><td>$4 in year 1</td><td class="n">3.846154</td><td class="n">1 × 4 ÷ 1.04² = 3.698</td></tr>
+<tr><td>$104 in year 2</td><td class="n">96.153846</td><td class="n">2 × 104 ÷ 1.04³ = 184.911</td></tr>
+<tr><td>Whole bond</td><td class="n">100.000000</td><td class="n">188.609</td></tr>
+</tbody></table></div>
+<p>Divide the total slope by the price, 188.609 ÷ 100, and you get <strong>1.8861</strong>. This number is the bond's <em>modified duration</em>: the fraction of its value the bond loses for a one-unit rise in yield. A full unit of yield would be 100 percentage points, which never happens, so scale it down. For a move of 0.0025 the estimate is 1.8861 × 0.0025 = 0.4715%, or 0.4715 points on a price of 100. The exact answer was 0.4698 points. The estimate is close but not identical, and the small gap has a cause that chapter 2 draws for you.</p>
+</section>
+
+<section id="vary" data-nav="Change one assumption">
+<h2>Change one assumption</h2>
+<h3>Yields fall instead</h3>
+<p>At 3.75% the same bond is worth 4 ÷ 1.0375 + 104 ÷ 1.0375² = 100.473218. On $10 million of face that is a gain of $47,322. Compare it with the $46,984 lost when yields rose by the same amount. The gain is larger than the loss. Hold on to that asymmetry.</p>
+<h3>The coupon is not the yield</h3>
+<p>Suppose the bond had been issued with a 6% coupon and the market yield is 4%. Its price is 6 ÷ 1.04 + 106 ÷ 1.04² = 5.769231 + 98.002959 = 103.772189. It trades above 100, at a premium, because it pays more than the going rate and buyers bid for that. A bond paying less than the going rate trades below 100, at a discount. Coupon above yield means price above par; coupon below yield means price below par; equal means par.</p>
+<h3>One yield or a rate for each date</h3>
+<p>So far a single yield discounted every payment. In reality one-year money and two-year money usually earn different rates. Suppose the rate for one year is 3.00% and the rate for two years is 4.0202%. Discount each payment at the rate for its own date:</p>
+<div class="eq" data-tex="\begin{aligned} \frac{4}{1.03} + \frac{104}{1.040202^2} &amp;= 3.883495 + 96.116505 \\ &amp;= 100.000000 \end{aligned}">4 ÷ 1.03 + 104 ÷ 1.040202² = 3.883495 + 96.116505 = 100.000000</div>
+<p>The price is the same 100, and the bond's yield is still 4.00%. The yield to maturity is a summary: the one rate that, applied to every date, reproduces the price that the date-by-date rates produced. It is a convenient way to quote a bond, not a description of where each rate actually sits. Those date-by-date rates are called spot rates, and a later chapter builds a whole curve of them.</p>
+<h3>A promise is not a reinvestment plan</h3>
+<p>"This bond yields 4%" is often heard as "I will earn 4% a year". That holds only if the $4 coupon you receive after one year can itself be invested at 4%. If it can, you end with 4 × 1.04 + 104 = 108.16, which is 100 growing at 4% twice. If the coupon can only be reinvested at 2%, you end with 108.08, a realized return of about 3.96% a year. The issuer promised the coupons. Nobody promised the rate at which you could put them back to work.</p>
+<h3>A forecast that is right and a trade that loses</h3>
+<p>You expect the central bank to cut its policy rate by a quarter point next week, so you buy the two-year bond. The cut arrives exactly as you forecast, and the bond's price falls. How? The price depends on the yield investors require on the bond, and that yield already reflected an expected cut before you bought. If the market had been leaning toward a larger cut, a quarter point is a disappointment, the required yield rises, and the price falls. A correct view about an event is not the same as a view that differs from what the price already contains.</p>
+</section>
+
+<section id="turn" data-nav="Your turn">
+<h2>Your turn</h2>
+<p>Work these on paper before opening anything. The hint points at the idea, the setup arranges the numbers, and the solution shows every step.</p>
+<div class="prob" id="p-py-1">
+<p class="q"><span class="pn">1</span>A three-year bond pays a 5% annual coupon. At a yield of 5.50% its three payments are worth 4.739336, <em>a missing amount</em>, and 89.419435 today. Find the missing amount and the price.</p>
+<details class="hint"><summary>Hint</summary><p>Which payment is missing, and how many times is it discounted?</p></details>
+<details class="setup"><summary>Setup</summary><p>The missing payment is the $5 coupon at the end of year two: 5 ÷ 1.055².</p></details>
+<details class="sol"><summary>Full solution</summary>
+<p>5 ÷ 1.055² = 5 ÷ 1.113025 = <strong>4.492262</strong>.</p>
+<p>Price = 4.739336 + 4.492262 + 89.419435 = <strong>98.651033</strong>.</p>
+<p>Check: the coupon (5%) is below the yield (5.5%), so the price should be below 100, and it is.</p>
+<p>If you got 4.739336 again, you discounted the year-two coupon only once. If you got 4.258, you discounted it three times.</p>
+</details>
+</div>
+<div class="prob" id="p-py-2">
+<p class="q"><span class="pn">2</span>A fund holds $25 million face of that three-year bond. It was valued at a 5.00% yield this morning and at 5.50% this afternoon. The fund's manager is 44, the bond is rated AA and the last trade in the market was for $3 million. By how much did the value of the fund's holding change?</p>
+<details class="hint"><summary>Hint</summary><p>What is the price when the coupon equals the yield? And how many $100 units are in $25 million?</p></details>
+<details class="setup"><summary>Setup</summary><p>Morning price is 100.000000, because coupon and yield are both 5%. Afternoon price is 98.651033 from problem 1. The holding is 25,000,000 ÷ 100 = 250,000 units.</p></details>
+<details class="sol"><summary>Full solution</summary>
+<p>Change in price = 98.651033 − 100.000000 = −1.348967 points.</p>
+<p>Change in value = −1.348967 × 250,000 = <strong>−$337,242</strong>.</p>
+<p>Check: one point on $25 million is $250,000, and the move was about 1.35 points, so roughly $337,000 is the right size. The manager's age, the rating and the size of the last trade were not needed. Part of the skill is noticing which numbers the question does not use.</p>
+<p>If you got about $33.7 million, you multiplied a price per $100 by dollars of face. If you got $125,000, you applied the half-point change in yield directly to the face value. If your answer was positive, ask who gains when yields rise: the holder of fixed payments does not.</p>
+</details>
+</div>
+<div class="prob" id="p-py-3">
+<p class="q"><span class="pn">3</span>Two bonds both mature in ten years and both yield 4%. One pays a 2% coupon and the other pays an 8% coupon. Yields on both rise to 4.25%. Without pricing them, which loses the larger <em>fraction</em> of its value, and why?</p>
+<details class="hint"><summary>Hint</summary><p>Where is most of each bond's value: in the early coupons or in the final payment?</p></details>
+<details class="sol"><summary>Full solution</summary>
+<p>The 2% bond loses the larger fraction. Its coupons are small, so most of its value sits in the principal ten years away, and distant payments are the most sensitive. The 8% bond returns more of its value early through large coupons, and early payments barely move.</p>
+<p>The numbers agree. With annual payments the 2% bond falls from 83.778 to 81.976, a loss of 2.15%. The 8% bond falls from 132.444 to 130.041, a loss of 1.81%.</p>
+<p>A common wrong answer is "the 8% bond, because it has more dollars at stake". It does lose more points (2.40 against 1.80), but the question asked for the fraction of value, and the two are different questions. Chapter 2 separates them carefully.</p>
+</details>
+</div>
+</section>
+
+<section id="say" data-nav="Say it">
+<h2>Say it</h2>
+<h3>In 20 seconds</h3>
+<blockquote class="say"><p>A bond's payments are fixed, so its price is just what those payments are worth today. When yields on comparable bonds rise, you need less money today to reproduce the same payments, so the price falls. Later payments are discounted more times, which is why longer bonds fall further.</p></blockquote>
+<h3>In 60 seconds, to a client</h3>
+<p>The client asks: "My bond fund fell this week and the central bank didn't do anything. Why?"</p>
+<blockquote class="say"><p>Your fund holds bonds whose payments are fixed. Their value depends on the yield investors require today, and that yield moves every day with expectations, not only when the central bank acts. This week two-year yields rose about a quarter point. On a two-year bond that takes roughly half a percent off the price, so on ten million dollars of face that is a loss of about forty-seven thousand dollars. Nothing has gone wrong with the bonds. They will still pay every coupon and the principal. What has changed is that a buyer today can get a higher return elsewhere, so they will pay less for yours.</p></blockquote>
+<h3>The objection</h3>
+<p>"I will get my $100 back at maturity, so I haven't lost anything."</p>
+<p>A good answer accepts what is true in it and then draws the line. If you hold to maturity and the issuer pays, you receive exactly the cash you were promised. The loss is real in a different sense: for the next two years your money earns 4% while new money earns 4.25%, and the price fall is the present value of that shortfall. You can take the loss today by selling, or take it gradually by earning less than the market. A credible alternative view is that for an investor who truly cannot sell and has matching liabilities, the daily mark matters less than the cash flows. What would change the answer is anything that forces a sale before maturity, such as redemptions or a margin call, because then the mark becomes cash.</p>
+</section>
+
+<section id="close" data-nav="Close the loop">
+<h2>Close the loop</h2>
+<p><strong>From memory, in two sentences:</strong> why does a bond's price fall when yields rise, and why does a longer bond fall more? Say it aloud before checking it against the 20-second version above.</p>
+<p><strong>Next problem.</strong> You hold $10 million face of a two-year bond and $10 million face of a ten-year bond, both at par. Yields on both rise by a single basis point. Which position loses more, and by roughly how many times? That is the opening question of <a data-s-link href="?chapter=dv01">chapter 2</a>.</p>
+<p><strong>If something did not hold.</strong> If the dollar conversion went wrong, redo the worked example in <a href="#dollars">From points to dollars</a> with $25 million of face. If discounting felt shaky, return to <a href="#promise">Begin with a promise</a> and price $104 at 3%, 4% and 5%.</p>
+<h3>Where this sits on the site</h3>
+<ul>
+<li><a href="know.html#k-4-rates-and-fixed-income">Know cold, section 4: rates and fixed income</a> for the one-line versions.</li>
+<li><a href="know.html#g-yield-curve">Glossary: yield curve</a> for the vocabulary.</li>
+<li><a href="plan.html#resources">Plan: reading list</a> for the books below.</li>
+</ul>
+<h3>Reading companions</h3>
+<ul class="src">
+<li>Tuckman and Serrat, <em>Fixed Income Securities</em>: the opening chapters on prices, discount factors, spot rates and yield cover this material with more instruments and real quotes.</li>
+<li>All prices, positions and yields in this chapter are illustrative. Nothing here is a recommendation.</li>
+</ul>
+</section>

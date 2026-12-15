@@ -1,0 +1,253 @@
+"""Build the Study reader's data: chapter files, figures, the manifest and its search index.
+Reads study-src/*.html. Writes into <ROOT>/assets/study/. Run after restyle.py."""
+import re, json, html, math, os, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/study-preview/"
+OUT = os.path.join(ROOT, "assets/study/")
+VER = "20261214m"
+
+# ------------------------------------------------------------------ bond arithmetic (used by the figures and the self-check)
+def price(c, y, n, f=1):
+    N = int(round(n * f))
+    return sum((c / f) / (1 + y / f) ** i for i in range(1, N + 1)) + 100 / (1 + y / f) ** N
+def moddur(c, y, n, f=1):
+    N = int(round(n * f)); P = price(c, y, n, f)
+    s = sum((i / f) * (c / f) / (1 + y / f) ** (i + 1) for i in range(1, N + 1)) + n * 100 / (1 + y / f) ** (N + 1)
+    return s / P
+
+# ------------------------------------------------------------------ figures: static SVG, themed by the site's tokens
+def fig(svg, cap, desc, w=440):
+    return (f'<figure class="fig"><div class="fig-box" style="--figw:{w}px">{svg}</div>'
+            f'<figcaption>{cap}</figcaption>'
+            f'<details class="figdesc"><summary>Text description</summary><p>{desc}</p></details></figure>')
+
+def fig_timeline():
+    W, H = 440, 232; ax = 150; x0, x1, x2 = 62, 226, 390
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Timeline of the two payments of a two-year 4% bond and what each is worth today">']
+    s.append(f'<line class="ax" x1="40" y1="{ax}" x2="{W-22}" y2="{ax}"/>')
+    for x, lab in ((x0, "Today"), (x1, "Year 1"), (x2, "Year 2")):
+        s.append(f'<line class="ax" x1="{x}" y1="{ax-4}" x2="{x}" y2="{ax+4}"/><text class="mu" x="{x}" y="{ax+21}" text-anchor="middle">{lab}</text>')
+    # bars to true scale: one unit of height per dollar
+    s.append(f'<rect class="s1" x="{x1-13}" y="{ax-4}" width="26" height="4" rx="2"/><text x="{x1}" y="{ax-11}" text-anchor="middle" class="b">$4</text>')
+    s.append(f'<path class="s1" d="M{x2-13} {ax} V{ax-104+4} a4 4 0 0 1 4 -4 h18 a4 4 0 0 1 4 4 V{ax} Z"/><text x="{x2}" y="{ax-111}" text-anchor="middle" class="b">$104</text>')
+    s.append(f'<text class="mu" x="{x2-22}" y="{ax-60}" text-anchor="end">coupon and</text><text class="mu" x="{x2-22}" y="{ax-44}" text-anchor="end">principal</text>')
+    s.append(f'<text class="mu" x="{x1}" y="{ax-28}" text-anchor="middle">coupon</text>')
+    s.append(f'<text class="mu" x="40" y="{ax+50}">Worth today at a 4% yield</text>')
+    s.append(f'<text class="b" x="{x0}" y="{ax+70}" text-anchor="middle">100.00</text><text class="mu" x="{x0+36}" y="{ax+70}">=</text>')
+    s.append(f'<text x="{x1}" y="{ax+70}" text-anchor="middle">3.85</text><text class="mu" x="{(x1+x2)//2}" y="{ax+70}" text-anchor="middle">+</text><text x="{x2}" y="{ax+70}" text-anchor="middle">96.15</text>')
+    s.append('</svg>')
+    return fig("".join(s),
+        "The two payments, drawn to the same scale. Almost all of the bond's value arrives at the end.",
+        "A horizontal time axis marked Today, Year 1 and Year 2. A very short bar at Year 1 shows the $4 coupon. A bar twenty-six times taller at Year 2 shows the $104 of coupon and principal. Beneath the axis, the value today of each payment at a 4% yield: 3.85 for the first and 96.15 for the second, which add to a price of 100.00.")
+
+def fig_tangent():
+    W, H = 440, 312; L, R, T, B = 52, 20, 34, 46
+    ys = [1 + i * 0.1 for i in range(61)]
+    def X(y): return L + (y - 1) / 6 * (W - L - R)
+    def Y(p): return T + (135 - p) / (135 - 70) * (H - T - B)
+    md = moddur(4, .04, 10, 2)
+    curve = " ".join(f'{"M" if i == 0 else "L"}{X(y):.1f} {Y(price(4, y/100, 10, 2)):.1f}' for i, y in enumerate(ys))
+    def lin(y): return 100 - md * (y - 4)
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Price of a ten-year 4% bond against yield, with the straight-line estimate drawn through the 4% point">']
+    for p in (80, 100, 120):
+        s.append(f'<line class="gr" x1="{L}" y1="{Y(p):.1f}" x2="{W-R}" y2="{Y(p):.1f}"/><text class="mu" x="{L-8}" y="{Y(p)+4:.1f}" text-anchor="end">{p}</text>')
+    for y in (1, 2, 3, 4, 5, 6, 7):
+        s.append(f'<text class="mu" x="{X(y):.1f}" y="{H-B+18}" text-anchor="middle">{y}%</text>')
+    s.append(f'<line class="ax" x1="{L}" y1="{H-B}" x2="{W-R}" y2="{H-B}"/>')
+    s.append(f'<text class="mu" x="{(L+W-R)/2:.0f}" y="{H-6}" text-anchor="middle">Yield</text>')
+    s.append(f'<text class="mu" x="12" y="14">Price per $100 of face</text>')
+    s.append(f'<path class="l2" d="M{X(1):.1f} {Y(lin(1)):.1f} L{X(7):.1f} {Y(lin(7)):.1f}"/>')
+    s.append(f'<path class="l1" d="{curve}"/>')
+    s.append(f'<circle class="dot" cx="{X(4):.1f}" cy="{Y(100):.1f}" r="5"/>')
+    s.append(f'<text class="b" x="{X(4)+10:.1f}" y="{Y(100)-9:.1f}">Today: 4%, price 100</text>')
+    s.append(f'<text x="{X(1.75):.1f}" y="{Y(price(4,.0175,10,2))-10:.1f}" class="k1">Exact price (solid)</text>')
+    s.append(f'<text x="{X(5.75):.1f}" y="{Y(lin(5.75))+30:.1f}" text-anchor="end" class="k2">Straight-line estimate (dashed)</text>')
+    p7, l7 = price(4, .07, 10, 2), lin(7); p1, l1 = price(4, .01, 10, 2), lin(1)
+    s.append('</svg>')
+    return fig("".join(s),
+        "Drawn for the ten-year bond of the next section over a very wide range of yields, so the bend is large enough to see. The two-year bond behaves the same way on a smaller scale.",
+        f"A chart of price against yield from 1% to 7%. A solid curve, the exact price, falls from {p1:.1f} at a 1% yield through 100 at 4% to {p7:.1f} at 7%, and bends upward. A dashed straight line touches the curve at 4% and runs from {l1:.1f} at 1% to {l7:.1f} at 7%. The curve is above the line everywhere except where they touch, by {p1-l1:.1f} points at 1% and {p7-l7:.1f} points at 7%.")
+
+def fig_two(b2, b10, a2, a10, aria, cap, desc):
+    W, H = 440, 250; xa, xb = 120, 330; T, B = 30, 60
+    lo, hi = min(b2, b10, a2, a10) - 0.1, max(b2, b10, a2, a10) + 0.12
+    def Y(v): return T + (hi - v) / (hi - lo) * (H - T - B)
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{aria}">']
+    v = math.ceil(lo * 5) / 5
+    while v < hi:
+        s.append(f'<line class="gr" x1="20" y1="{Y(v):.1f}" x2="{W-16}" y2="{Y(v):.1f}"/>'); v = round(v + 0.2, 2)
+    for x, lab in ((xa, "Two-year"), (xb, "Ten-year")):
+        s.append(f'<text class="mu" x="{x}" y="{H-B+26}" text-anchor="middle">{lab}</text>')
+    s.append(f'<path class="l1 dash" d="M{xa} {Y(b2):.1f} L{xb} {Y(b10):.1f}"/><path class="l1" d="M{xa} {Y(a2):.1f} L{xb} {Y(a10):.1f}"/>')
+    s.append(f'<circle class="hollow" cx="{xa}" cy="{Y(b2):.1f}" r="5"/><circle class="hollow" cx="{xb}" cy="{Y(b10):.1f}" r="5"/>')
+    s.append(f'<circle class="dot" cx="{xa}" cy="{Y(a2):.1f}" r="5"/><circle class="dot" cx="{xb}" cy="{Y(a10):.1f}" r="5"/>')
+    u2, u10 = a2 >= b2, a10 >= b10
+    s.append(f'<text x="{xa-12}" y="{Y(b2)+(16 if u2 else -9):.1f}" text-anchor="end">Before {b2:.2f}%</text><text class="b" x="{xa-12}" y="{Y(a2)+(-9 if u2 else 16):.1f}" text-anchor="end">After {a2:.2f}%</text>')
+    s.append(f'<text x="{xb+12}" y="{Y(b10)+(17 if u10 else -9):.1f}">Before {b10:.2f}%</text><text class="b" x="{xb+12}" y="{Y(a10)+(-9 if u10 else 17):.1f}">After {a10:.2f}%</text>')
+    s.append(f'<text class="mu" x="{(xa+xb)//2}" y="{H-10}" text-anchor="middle">Gap between them: {round((b10-b2)*100)} bp before, {round((a10-a2)*100)} bp after</text>')
+    s.append('</svg>')
+    return fig("".join(s), cap, desc)
+
+def fig_steepen():
+    return fig_two(4.20, 4.50, 4.00, 4.45, "Two-year and ten-year yields before and after a bull steepening",
+        "A bull steepening with illustrative starting yields. Each line joins two observed points and says nothing about the maturities in between.",
+        "Two maturities on the horizontal axis, two-year and ten-year, with yield on the vertical axis. Before the move, shown with hollow markers and a dashed line, the two-year yields 4.20% and the ten-year 4.50%. After, shown with filled markers and a solid line, the two-year yields 4.00% and the ten-year 4.45%. Both points moved down, the two-year by 20 basis points and the ten-year by 5, so the line is lower and steeper: the gap widened from 30 to 45 basis points.")
+
+def fig_cpi():
+    return fig_two(4.20, 4.50, 4.30, 4.44, "Two-year and ten-year yields before the inflation report and one hour after",
+        "The levels at Fact 2, all hypothetical. Each line joins two observed points only.",
+        "Two maturities on the horizontal axis, two-year and ten-year, with yield on the vertical axis. Before the report, shown with hollow markers and a dashed line, the two-year yields 4.20% and the ten-year 4.50%. An hour after, shown with filled markers and a solid line, the two-year yields 4.30% and the ten-year 4.44%. The two-year point moved up by 10 basis points and the ten-year point moved down by 6, so the line is flatter: the gap narrowed from 30 to 14 basis points.")
+
+def fig_roll():
+    W, H = 440, 214; x0, x1, x2 = 70, 240, 410
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Two ways to invest 100 for two years: one two-year loan, or a one-year loan followed by a second one-year loan at an unknown rate">']
+    s.append('<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="s1"/></marker></defs>')
+    for x, lab in ((x0, "Today"), (x1, "Year 1"), (x2, "Year 2")):
+        s.append(f'<text class="mu" x="{x}" y="{H-8}" text-anchor="middle">{lab}</text><line class="gr" x1="{x}" y1="20" x2="{x}" y2="{H-26}"/>')
+    y1 = 62
+    s.append(f'<text class="b" x="16" y="34">Route one</text>')
+    s.append(f'<path class="l1" marker-end="url(#ah)" d="M{x0} {y1} L{x2-4} {y1}"/><circle class="dot" cx="{x0}" cy="{y1}" r="5"/>')
+    s.append(f'<text x="{(x0+x2)//2}" y="{y1-10}" text-anchor="middle">two years at 4.50%</text><text class="b" x="{x0-8}" y="{y1+22}" text-anchor="middle">100</text><text class="b" x="{x2}" y="{y1+22}" text-anchor="end">109.2025</text>')
+    y2 = 142
+    s.append(f'<text class="b" x="16" y="114">Route two</text>')
+    s.append(f'<path class="l1" marker-end="url(#ah)" d="M{x0} {y2} L{x1-8} {y2}"/><circle class="dot" cx="{x0}" cy="{y2}" r="5"/>')
+    s.append(f'<path class="l1 dash" marker-end="url(#ah)" d="M{x1+6} {y2} L{x2-4} {y2}"/><circle class="hollow" cx="{x1}" cy="{y2}" r="5"/>')
+    s.append(f'<text x="{(x0+x1)//2}" y="{y2-10}" text-anchor="middle">one year at 4.00%</text><text x="{(x1+x2)//2}" y="{y2-10}" text-anchor="middle">one year at f</text>')
+    s.append(f'<text class="b" x="{x0-8}" y="{y2+22}" text-anchor="middle">100</text><text class="b" x="{x1}" y="{y2+22}" text-anchor="middle">104.00</text><text class="b" x="{x2}" y="{y2+22}" text-anchor="end">104 × (1 + f)</text>')
+    s.append('</svg>')
+    return fig("".join(s), "The forward rate f is the second-year rate at which both routes end with 109.2025.",
+        "Two horizontal timelines from Today through Year 1 to Year 2. On the first, route one, a single solid arrow runs from 100 today to 109.2025 at year two, labelled two years at 4.50%. On the second, route two, a solid arrow runs from 100 today to 104.00 at year one, labelled one year at 4.00%, and a dashed arrow continues from year one to year two, labelled one year at f, ending at 104 times one plus f. The dashed arrow marks the part that is not known today.")
+
+def fig_month():
+    W, H = 440, 196; sq, gap, x0 = 22, 5.5, 14
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="A 30-day month: 15 days at 4.00% before the decision and 15 days at an unknown rate after it">']
+    s.append(f'<text class="b" x="{x0}" y="18">Days 1 to 15</text><text class="mu" x="{x0+92}" y="18">the rate you can see: 4.00%</text>')
+    for i in range(15): s.append(f'<rect class="s1" x="{x0+i*(sq+gap):.1f}" y="28" width="{sq}" height="{sq}" rx="5"/>')
+    s.append(f'<text class="b" x="{x0}" y="88">Days 16 to 30</text><text class="mu" x="{x0+100}" y="88">after the decision: r, unknown</text>')
+    for i in range(15): s.append(f'<rect class="hollow" x="{x0+i*(sq+gap)+1:.1f}" y="99" width="{sq-2}" height="{sq-2}" rx="5"/>')
+    s.append(f'<line class="ax" x1="{x0}" y1="140" x2="{W-x0}" y2="140"/>')
+    s.append(f'<text x="{x0}" y="162">The contract settles on the average of all 30 days.</text><text class="b" x="{x0}" y="182">Price 95.90 → average 4.10%</text>')
+    s.append('</svg>')
+    return fig("".join(s), "Each square is one calendar day. The filled days are already known; the outlined days depend on the decision.",
+        "Two rows of fifteen squares. The first row, filled, is days 1 to 15 at the rate you can see, 4.00%. The second row, outlined, is days 16 to 30, after the decision, at an unknown rate r. Beneath them: the contract settles on the average of all 30 days, and a price of 95.90 means that average is 4.10%.")
+
+def fig_ladder():
+    W, H = 440, 300; T, B = 26, 22
+    def Y(v): return T + (4.31 - v) / (4.31 - 3.94) * (H - T - B)
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Illustrative overnight rates: the target range, the rates the Fed sets and the rates measured in the market">']
+    s.append(f'<rect class="band" x="18" y="{Y(4.25):.1f}" width="{W-36}" height="{Y(4.00)-Y(4.25):.1f}" rx="8"/>')
+    s.append(f'<text class="mu b" x="30" y="14">Set by the Fed</text><text class="mu b" x="268" y="14">Measured from trades</text>')
+    for v, lab in ((4.25, "Standing repo, discount rate"), (4.15, "IORB"), (4.00, "ON RRP")):
+        s.append(f'<line class="l1" x1="30" y1="{Y(v):.1f}" x2="78" y2="{Y(v):.1f}"/><text x="86" y="{Y(v)+4.5:.1f}"><tspan class="b">{v:.2f}%</tspan> {lab}</text>')
+    s.append(f'<circle class="dot2" cx="278" cy="{Y(4.10):.1f}" r="5"/><text x="290" y="{Y(4.10)-3:.1f}"><tspan class="b">4.10%</tspan> SOFR</text>')
+    s.append(f'<circle class="dot2" cx="278" cy="{Y(4.08):.1f}" r="5"/><text x="290" y="{Y(4.08)+15:.1f}"><tspan class="b">4.08%</tspan> EFFR</text>')
+    s.append(f'<text class="mu" x="{W-28}" y="{Y(4.215):.1f}" text-anchor="end">Target range</text><text class="mu" x="{W-28}" y="{Y(4.215)+16:.1f}" text-anchor="end">4.00% to 4.25%</text>')
+    s.append('</svg>')
+    return fig("".join(s),
+        "Illustrative levels. Lines are rates the Fed sets; dots are rates computed from the previous day's trades. The shaded band is the target range.",
+        "A vertical scale of interest rates with a shaded band from 4.00% to 4.25%, the target range. On the left, three rates the Fed sets, drawn as short lines: the standing repo facility and the discount rate at 4.25%, the top of the band; interest on reserve balances at 4.15%; and the overnight reverse repo rate at 4.00%, the bottom of the band. On the right, two rates measured from trades, drawn as dots: SOFR at 4.10% and the effective federal funds rate at 4.08%, both inside the band, between the reverse repo rate and interest on reserves.")
+
+FIGS = {"timeline": fig_timeline, "tangent": fig_tangent, "steepen": fig_steepen, "ladder": fig_ladder, "roll": fig_roll, "month": fig_month, "cpi": fig_cpi}
+
+# ------------------------------------------------------------------ the book
+RATES = [
+ dict(id="overnight-rates", n=0, kind="Primer", title="Who sets overnight rates?",
+      question="If overnight loans are privately negotiated, why do their rates land inside the Fed's range?",
+      aliases=["IORB", "EFFR", "ON RRP", "SOFR", "discount rate", "fed funds rate", "federal funds", "reverse repo", "repo", "floor and ceiling", "who sets interest rates", "standing repo facility", "ample reserves", "administered rates", "overnight rates refresher"]),
+ dict(id="price-and-yield", n=1, kind="Chapter", title="Why does a bond lose value when yields rise?", short="How much can a bond lose?",
+      question="Yields move a quarter point this afternoon. What did that cost the holder of a two-year bond, in dollars?",
+      aliases=["price and yield", "discounting", "present value", "par premium discount", "yield to maturity", "how much can a bond lose", "why do bond prices fall when rates rise", "bond price", "spot rate", "reinvestment", "coupon"]),
+ dict(id="dv01", n=2, kind="Chapter", title="How much is one basis point worth?",
+      question="Two positions of the same size, a two-year and a ten-year. Which loses more for one basis point, and by how many times?",
+      aliases=["DV01", "BPV", "PV01", "duration", "modified duration", "Macaulay duration", "convexity", "basis point value", "zero coupon", "dollar duration", "interest rate risk"]),
+ dict(id="curve-risk", n=3, kind="Chapter", title="How can a hedged book still lose money?",
+      question="You matched the risk on both legs and both yields fell. Why is the book down $123,000?",
+      aliases=["Why did my hedge lose money?", "hedge ratio", "hedging a long bond", "steepener", "flattener", "2s10s", "bull steepening", "bear flattening", "bear steepening", "bull flattening", "curve trade", "basis risk", "spread risk", "DV01 neutral", "$123,000 hedge", "what is left after a rate hedge"]),
+ dict(id="forwards", n=4, kind="Chapter", title="What does the curve already price?",
+      question="One-year money pays 4.00% and two-year money 4.50%. What rate for the second year is already locked into those two numbers?",
+      aliases=["forward rate", "forwards", "spot rate", "term premium", "expectations", "break-even rate", "rolling down the curve", "roll down", "inverted curve", "inversion", "what is priced in", "5y5y", "implied rate", "cuts priced", "does the curve forecast rates"]),
+ dict(id="futures-probability", n=5, kind="Chapter", title="What probability is in the futures price?",
+      question="A contract on this month's federal funds rate trades at 95.90. Is a rate rise 40% priced or 80% priced?",
+      aliases=["fed funds futures", "federal funds futures", "FedWatch", "probability of a hike", "implied probability", "meeting month", "rate hike odds", "market-implied", "what is priced for the meeting", "risk-neutral", "probability of a cut", "30-day fed funds"]),
+ dict(id="cpi-case", n=6, kind="Case", title="A hot CPI print and a bond rally",
+      question="Inflation came in well above the forecast and the ten-year bond went up in price. Which link in the usual chain broke?",
+      aliases=["CPI", "inflation report", "inflation surprise", "hot CPI", "bear flattening", "why did bonds rally", "client note", "market wrap", "positioning", "already priced", "policy mistake", "data release"]),
+ dict(id="carry-roll", n=7, kind="Chapter", title="What does it cost to do nothing?",
+      question="A month passes and no yield moves. Did the matched book make money, lose money or break even?",
+      aliases=["carry", "roll-down", "roll down", "carry and roll", "repo", "repo financing", "repurchase agreement", "haircut", "special", "general collateral", "break-even", "negative carry", "cost of carry", "financing a bond", "term repo"]),
+ dict(id="swaps-real", n=8, kind="Chapter", title="How do you shed rate risk without selling the bond?",
+      question="To offset a bond you own with a swap, do you pay fixed or receive it, and what risk is left afterwards?",
+      aliases=["swap", "interest rate swap", "pay fixed", "receive fixed", "swap rate", "swap spread", "SOFR futures", "floating rate", "floater", "real yield", "breakeven inflation", "TIPS", "inflation-linked", "basis risk", "hedging a floating loan", "collateral"]),
+]
+
+BOOK = [
+ (1, "Market structure", ["Follow one customer order from sales to settlement", "Agency or principal, order book or request for quote", "How a dealer earns the spread and still loses on the day"], "k-1-market-structure-and-the-trading-floor"),
+ (2, "Mental math", ["Decimals, percents and basis points", "Points, 32nds and FX pips", "Notional against market value, and fast checks"], None),
+ (3, "Macroeconomics", ["@overnight-rates", "Reserves, repo, QE and QT", "Reading a data release: previous, revised, consensus, actual", "How different central banks react"], "k-3-macro-data-and-central-banks"),
+ (4, "Rates and fixed income", ["@price-and-yield", "@dv01", "@curve-risk", "@forwards", "@futures-probability", "@cpi-case", "@carry-roll", "@swaps-real"], "k-4-rates-and-fixed-income"),
+ (5, "FX", ["Base and quote, bid and offer from both sides", "Forward points and covered parity", "A USD/IDR invoice, hedged and unhedged", "Carry, basis and intervention"], "k-5-fx"),
+ (6, "Credit", ["A bond's spread and what it pays for", "Default, recovery and the capital structure", "CDS, the basis and index hedges"], "k-6-credit"),
+ (7, "Equities and derivatives", ["Earnings, multiples and discount rates", "Forwards, futures and option payoffs", "Parity, the Greeks and volatility", "A right call that loses after earnings"], "k-7-options-and-derivatives"),
+ (8, "Structuring and securitized products", ["A note as a bond plus an option", "Pools, waterfalls and subordination", "Prepayment, extension and negative convexity"], "k-8-structuring-and-securitized-products"),
+ (9, "Market making", ["Fair value, width, size and skew", "Toxic flow and the cost of hedging", "A five-round quoting game, marked each round"], "k-9-market-making"),
+ (10, "Risk management", ["Position against factor exposure", "Attributing a day's profit and loss", "Margin, liquidity and which limit binds first", "What VaR leaves out"], "k-10-risk-management"),
+ (11, "Decision-making", ["Base rates and conditional probability", "Expectation, median and skew", "Updating on noisy news and sizing a bet"], "k-11-probability-and-decision-making"),
+ (12, "Trade ideas", ["From an observation to a trade with an exit", "One view through rates, FX and options", "The no-trade alternative"], "k-12-and-13-trade-ideas-and-client-communication"),
+ (13, "Client communication", ["Mandate first, then the quote", "A 150-word wrap and a 60-second explanation", "A weak answer, annotated"], "k-12-and-13-trade-ideas-and-client-communication"),
+ (14, "Economic cause and effect", ["Stocks, flows and balance sheets", "Credit, spending and income as a loop", "A dollar shock in two countries"], "k-14-to-16-economic-cause-and-effect-written-views-and-debate"),
+ (15, "Written views", ["Claims that can be checked", "Evidence, inference and assumption", "A 500-word memo and its postmortem"], "k-14-to-16-economic-cause-and-effect-written-views-and-debate"),
+ (16, "Debate and disagreement", ["Define the terms and isolate the claim", "The other side's best case", "Update one premise and say what still holds"], "k-14-to-16-economic-cause-and-effect-written-views-and-debate"),
+ (17, "Python and data", ["Where a number comes from: units, dates and revisions", "A simple event study", "Testing a rule without fooling yourself"], "k-17-python-and-data"),
+]
+CASES = ["One overnight market, several rates", "The meeting-month trap", "USD/IDR on a real invoice", "AI, wealth and welfare",
+         "Market history as an investigation: Indonesia 1997, the 2013 taper tantrum, UK gilts in 2022, regional banks in 2023, the yen carry unwind in 2024",
+         "Commodities across desks: an energy importer exposed to oil and USD/IDR"]
+
+TAG = re.compile(r"<[^>]+>")
+def text_of(h):
+    h = re.sub(r"<details\b.*?</details>", " ", h, flags=re.S)       # hints, setups and solutions stay out of search
+    h = re.sub(r"<svg\b.*?</svg>", " ", h, flags=re.S)
+    h = re.sub(r'<div class="eq"[^>]*>.*?</div>', " ", h, flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(TAG.sub(" ", h))).strip()
+
+def build():
+    if os.path.isdir(OUT): shutil.rmtree(OUT)
+    os.makedirs(OUT + "ch")
+    know = open(os.path.join(ROOT, "know.html"), encoding="utf-8").read()
+    chapters, index = [], []
+    for c in RATES:
+        e = dict(id=c["id"], n=c["n"], kind=c["kind"], title=c["title"], group="Rates and the yield curve")
+        if "planned" in c:
+            e.update(written=False, planned=c["planned"]); chapters.append(e); continue
+        src = open(os.path.join(HERE, "study-src", c["id"] + ".html"), encoding="utf-8").read()
+        for k in re.findall(r"<!--FIG:(\w+)-->", src): src = src.replace(f"<!--FIG:{k}-->", FIGS[k]())
+        assert "<!--FIG" not in src
+        secs = re.findall(r'<section id="([\w-]+)" data-nav="([^"]+)">(.*?)</section>', src, flags=re.S)
+        assert secs and len(secs) == src.count("<section "), c["id"]
+        ids = [s[0] for s in secs]; assert len(set(ids)) == len(ids)
+        words = len(text_of(src).split()) + len(re.sub(r"\s+", " ", html.unescape(TAG.sub(" ", src))).split()) * 0  # reading text only
+        allwords = len(re.sub(r"\s+", " ", html.unescape(TAG.sub(" ", re.sub(r"<svg\b.*?</svg>", " ", src, flags=re.S)))).split())
+        e.update(written=True, question=c["question"], aliases=c["aliases"], short=c.get("short", ""),
+                 minutes=int(math.ceil(words / 150 / 5.0) * 5), words=allwords, problems=src.count('class="prob"'),
+                 sections=[dict(id=i, t=t) for i, t, _ in secs])
+        chapters.append(e)
+        for i, t, body in secs:
+            h = re.search(r"<h2>(.*?)</h2>", body, flags=re.S)
+            index.append(dict(c=c["id"], s=i, h=html.unescape(TAG.sub("", h.group(1))) if h else t, t=text_of(re.sub(r"<h2>.*?</h2>", "", body, count=1, flags=re.S))))
+        open(OUT + "ch/" + c["id"] + ".js", "w", encoding="utf-8").write(
+            "window.STUDY_CH=window.STUDY_CH||{};window.STUDY_CH[" + json.dumps(c["id"]) + "]=" + json.dumps(src, ensure_ascii=False).replace("</", "<\\/") + ";\n")
+    book = []
+    for n, name, chs, anchor in BOOK:
+        if anchor: assert f'id="{anchor}"' in know, anchor
+        book.append(dict(n=n, name=name, know=("know.html#" + anchor) if anchor else "", chapters=[dict(id=x[1:]) if x.startswith("@") else dict(t=x) for x in chs]))
+    man = dict(v=VER, chapters=chapters, book=book, cases=CASES, index=index)
+    open(OUT + "manifest.js", "w", encoding="utf-8").write("window.STUDY=" + json.dumps(man, ensure_ascii=False).replace("</", "<\\/") + ";\n")
+    for f in ("study.js", "study.css"):
+        shutil.copy(os.path.join(HERE, f), OUT + f)
+    for c in chapters:
+        if c["written"]: print(f'{c["id"]:18} {c["words"]:5} words  {c["minutes"]:3} min  {c["problems"]} problems  {len(c["sections"])} sections')
+    print("index entries", len(index), "manifest bytes", os.path.getsize(OUT + "manifest.js"))
+
+if __name__ == "__main__":
+    build()

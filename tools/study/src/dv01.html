@@ -1,0 +1,210 @@
+<section id="predict" data-nav="Before you calculate">
+<h2>Before you calculate</h2>
+<div class="ask">
+<p>You hold two positions, each $10 million of face value and each priced at 100: a two-year bond and a ten-year bond, both with 4% coupons. Yields on both rise by one basis point, from 4.00% to 4.01%.</p>
+<p><strong>Decide first.</strong> Which position loses more? Roughly how many times more? And is the loss on the ten-year closest to $800, $8,000 or $80,000?</p>
+</div>
+<p>Chapter 1 priced a bond at two yields and subtracted. That works, but a trading desk cannot reprice everything by hand each time someone asks "what is our risk?". It needs one number per position that says how many dollars move for the smallest standard move in yield. This chapter builds that number from the cash flows, computes it two independent ways so you can catch your own mistakes, and shows exactly where it stops being accurate.</p>
+</section>
+
+<section id="need" data-nav="What you need first">
+<h2>What you need first</h2>
+<ol class="diag">
+<li>Write 25 basis points as a decimal yield.
+<details><summary>Check</summary><p>One basis point is one hundredth of a percentage point: 0.01%, or 0.0001 as a decimal. So 25 basis points is 0.25%, or 0.0025.</p></details></li>
+<li>A bond is priced at 99.53 and you hold $10 million of face. What is the position worth?
+<details><summary>Check</summary><p>99.53 per $100 of face, times 100,000 units of $100, is $9,953,000. If this step is unfamiliar, read <a data-s-link href="?chapter=price-and-yield#dollars">From points to dollars</a> in chapter 1 first.</p></details></li>
+</ol>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Term</th><th>Meaning</th><th>Units</th></tr></thead>
+<tbody>
+<tr><td>Basis point (bp)</td><td>0.01 percentage point of yield</td><td>0.0001 as a decimal</td></tr>
+<tr><td>Market value</td><td>Price per $100 × face ÷ 100, using the full price a buyer pays</td><td>Dollars</td></tr>
+<tr><td>Modified duration</td><td>Fraction of value lost for a one-unit rise in yield</td><td>A pure number, often loosely called "years"</td></tr>
+<tr><td>DV01</td><td>Dollar change in value for a one basis point change in yield</td><td>Dollars per basis point</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="convention" data-nav="One basis point, one convention">
+<h2>One basis point, one convention</h2>
+<p>DV01 stands for "dollar value of an 01", the 01 being one basis point. You will also hear BPV, for basis point value, and PV01. They all mean the same thing: how many dollars the position gains or loses when its yield moves by 0.01 percentage point.</p>
+<p>There is one decision to make before any arithmetic, and it is about signs. In this book, <strong>DV01 is a positive dollar amount for an ordinary long position in a fixed-rate bond</strong>, and direction is applied separately. So a long position with a DV01 of $8,000 loses $8,000 when yields rise one basis point and gains $8,000 when they fall. Some risk systems instead store a signed number, negative for a long bond. Neither is wrong. What is wrong is mixing them, so write the convention at the top of every worksheet.</p>
+<p>The relationships, in the order you will use them:</p>
+<div class="eq" data-tex="\text{Modified duration} = -\frac{1}{P}\,\frac{dP}{dy}">Modified duration = −(1 ÷ P) × (slope of price with respect to yield)</div>
+<div class="eq" data-tex="\begin{aligned} \text{DV01} \approx{} &amp;\text{modified duration} \\ &amp;\times \text{market value} \times 0.0001 \end{aligned}">DV01 ≈ modified duration × market value × 0.0001</div>
+<div class="eq" data-tex="\begin{aligned} \text{P\&amp;L of a long bond} \approx{} &amp;-\text{DV01} \\ &amp;\times \text{yield change in bp} \end{aligned}">P&amp;L of a long bond ≈ −DV01 × yield change in basis points</div>
+<p>Read the middle one aloud: take the fraction of value lost per unit of yield, apply it to the dollars you actually have at risk, and scale from a full unit of yield down to one basis point. The first formula is a definition. The second and third are approximations, good for small moves, and the reason they are only approximations is the subject of the section after next.</p>
+</section>
+
+<section id="two-year" data-nav="The first number">
+<h2>The first number</h2>
+<p>Chapter 1 found that the two-year 4% annual bond at par has a modified duration of 1.8861. With $10 million of face at a price of 100, the market value is $10,000,000.</p>
+<div class="eq" data-tex="\begin{aligned} \text{DV01} &amp;= 1.8861 \times 10{,}000{,}000 \times 0.0001 \\ &amp;\approx \$1{,}886 \text{ per bp} \end{aligned}">DV01 = 1.8861 × 10,000,000 × 0.0001 ≈ $1,886 per bp</div>
+<p>Never trust a risk number you have computed only one way. Reprice the bond one basis point up and one basis point down, as in chapter 1:</p>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Yield</th><th class="n">Price</th><th class="n">Change on $10 million face</th></tr></thead>
+<tbody>
+<tr><td>3.99%</td><td class="n">100.018864</td><td class="n">+$1,886.36</td></tr>
+<tr><td>4.00%</td><td class="n">100.000000</td><td class="n">0</td></tr>
+<tr><td>4.01%</td><td class="n">99.981142</td><td class="n">−$1,885.82</td></tr>
+</tbody></table></div>
+<p>The two repricings straddle the duration-based figure, and their average is $1,886.09. The two methods agree, which is the point of doing both.</p>
+<div class="pair">
+<div class="bad"><h3>The factor-of-100 error</h3><p>1.8861 × 10,000,000 × 0.01 = <strong>$188,609</strong>.</p><p>The first mistaken step is using 0.01 for a basis point. 0.01 is one percentage point as a decimal, so $188,609 is the estimated loss for a move of 100 basis points, not one. The check is a number worth memorizing: a two-year note carries roughly $190 of DV01 per $1 million of face. Ten million should therefore be near $1,900, and $188,609 is a hundred times too big.</p></div>
+</div>
+</section>
+
+<section id="local" data-nav="The slope is local">
+<h2>The slope is local</h2>
+<p>DV01 is the slope of the price–yield relationship at today's yield. A slope describes a curve well close to the point where you measured it and less well further away. Use the two-year bond to see how quickly the estimate drifts.</p>
+<p>For a rise of 25 basis points the estimate is 25 × $1,886.09 = $47,152 lost. Chapter 1 computed the exact loss by repricing: $46,984. The straight-line estimate overstates the loss by about $168. For a fall of 25 basis points the estimate is a $47,152 gain, and the exact gain is $47,322, about $170 more than estimated. In both directions the bond does better than the straight line says.</p>
+<!--FIG:tangent-->
+<div class="tw" data-scroll><table>
+<thead><tr><th>Yield move</th><th class="n">Straight-line estimate</th><th class="n">Exact repricing</th><th class="n">Difference</th></tr></thead>
+<tbody>
+<tr><td>−100 bp</td><td class="n">+$188,609</td><td class="n">+$191,347</td><td class="n">+$2,738</td></tr>
+<tr><td>−25 bp</td><td class="n">+$47,152</td><td class="n">+$47,322</td><td class="n">+$170</td></tr>
+<tr><td>−1 bp</td><td class="n">+$1,886.09</td><td class="n">+$1,886.36</td><td class="n">+$0.27</td></tr>
+<tr><td>+1 bp</td><td class="n">−$1,886.09</td><td class="n">−$1,885.82</td><td class="n">+$0.27</td></tr>
+<tr><td>+25 bp</td><td class="n">−$47,152</td><td class="n">−$46,984</td><td class="n">+$168</td></tr>
+<tr><td>+100 bp</td><td class="n">−$188,609</td><td class="n">−$185,941</td><td class="n">+$2,668</td></tr>
+</tbody></table></div>
+<p>The difference is always in the holder's favour, and it grows much faster than the move: a move four times as large produces a gap about sixteen times as large. This property is called positive <em>convexity</em>. The price–yield line is not straight. It bends upward, so it sits above its own tangent everywhere except the point of contact.</p>
+<p>Why does it bend that way? As yields rise, every payment is worth less, but the distant payments shrink the most. The bond's remaining value therefore shifts toward its nearer payments, which are less sensitive, so each further basis point costs a little less than the one before. The slope itself is easing as you move along it. In the other direction the opposite happens, and each further basis point of rally earns slightly more.</p>
+<p>The practical rule: for a move of a few basis points on an ordinary bond, DV01 times the move is accurate to well under one percent. For a move of a full percentage point, reprice.</p>
+</section>
+
+<section id="zero" data-nav="Percentage risk and dollar risk">
+<h2>Percentage risk and dollar risk</h2>
+<p>"Which bond is riskier?" has two honest answers, and they can disagree. Compare a ten-year bond with a 4% annual coupon against a ten-year zero-coupon bond, which makes a single payment of $100 at maturity and nothing before. Both yield 4%.</p>
+<p>The zero has all of its value in one payment ten years away, so its modified duration is simply 10 ÷ 1.04 = 9.615. The coupon bond returns part of its value early through coupons, and its modified duration works out to 8.111. Per dollar invested, the zero is more sensitive.</p>
+<p>Now hold $10 million of <em>face</em> of each. The coupon bond is priced at 100, so its market value is $10,000,000. The zero is priced at 100 ÷ 1.04<sup>10</sup> = 67.556, so $10 million of face is worth only $6,755,642 today.</p>
+<div class="tw" data-scroll><table>
+<thead><tr><th>$10 million face of</th><th class="n">Price</th><th class="n">Market value</th><th class="n">Modified duration</th><th class="n">DV01</th></tr></thead>
+<tbody>
+<tr><td>10-year 4% coupon bond</td><td class="n">100.000</td><td class="n">$10,000,000</td><td class="n">8.111</td><td class="n">$8,111</td></tr>
+<tr><td>10-year zero</td><td class="n">67.556</td><td class="n">$6,755,642</td><td class="n">9.615</td><td class="n">$6,496</td></tr>
+</tbody></table></div>
+<p>Per $10 million of face, the coupon bond has the larger dollar risk. Per dollar actually invested, the zero has the larger risk. Both statements are true. The lesson is that duration answers "what fraction?" and DV01 answers "how many dollars?", and DV01 is built on <strong>market value</strong>, not face value. Any time a bond trades far from 100, using face in place of market value is an error you can see in the answer.</p>
+</section>
+
+<section id="ten-year" data-nav="The ten-year calculation">
+<h2>The ten-year calculation</h2>
+<p>Now the bond from the opening question, with the payment schedule most government bonds actually use. Take $10 million face of a ten-year bond with a 4% coupon paid in two halves each year, valued at a 4% yield that is also quoted with twice-yearly compounding. There are 20 payments. Each coupon is $2 per $100 of face, and the last arrives together with the $100 principal. We value it immediately after a coupon has been paid, so no interest has accrued, and we freeze the date so that only the yield changes.</p>
+<p>Twice-yearly compounding means each half-year is discounted at half the annual yield:</p>
+<div class="eq" data-tex="P(y) = \sum_{i=1}^{20} \frac{2}{(1+y/2)^{i}} + \frac{100}{(1+y/2)^{20}}">P(y) = sum for i from 1 to 20 of 2 ÷ (1 + y/2)^i, plus 100 ÷ (1 + y/2)^20</div>
+<p>You do not need all twenty terms to see the pattern. At 4% the half-year rate is 2%:</p>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Payment</th><th>When</th><th class="n">Cash</th><th class="n">Value today</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>6 months</td><td class="n">2</td><td class="n">2 ÷ 1.02 = 1.960784</td></tr>
+<tr><td>2</td><td>1 year</td><td class="n">2</td><td class="n">2 ÷ 1.02² = 1.922338</td></tr>
+<tr><td>10</td><td>5 years</td><td class="n">2</td><td class="n">2 ÷ 1.02¹⁰ = 1.640697</td></tr>
+<tr><td>20</td><td>10 years</td><td class="n">102</td><td class="n">102 ÷ 1.02²⁰ = 68.643076</td></tr>
+<tr><td>All 20</td><td></td><td class="n"></td><td class="n">100.000000</td></tr>
+</tbody></table></div>
+<p>The twenty coupons together are worth 32.70 and the principal is worth 67.30. The bond lab below will list every row if you want to add them yourself.</p>
+<h3>Method one: reprice either side</h3>
+<p>Value the bond one basis point below and one basis point above today's yield:</p>
+<div class="eq" data-tex="\begin{aligned} P(3.99\%) &amp;= 100.08179663 \\ P(4.01\%) &amp;= 99.91828227 \end{aligned}">P(3.99%) = 100.08179663 and P(4.01%) = 99.91828227</div>
+<p>Those two valuations are two basis points apart, so halve the difference to get the change per basis point, then scale by the 100,000 units of $100 in the position:</p>
+<div class="eq" data-tex="\begin{aligned} \text{DV01} &amp;\approx \frac{100.08179663 - 99.91828227}{2} \times 100{,}000 \\ &amp;= \$8{,}175.72 \text{ per bp} \end{aligned}">DV01 ≈ (100.08179663 − 99.91828227) ÷ 2 × 100,000 = $8,175.72 per bp</div>
+<p>This is called a central difference. Using both sides, instead of only an upward move, cancels most of the curvature you saw in the previous section and gives a cleaner estimate of the slope at 4%.</p>
+<h3>Method two: differentiate</h3>
+<p>Each term has the form CF ÷ (1 + y/2)<sup>i</sup>, where y is the annual yield as a decimal. Differentiating with respect to y brings down the exponent i and, because y appears as y/2, a factor of one half:</p>
+<div class="eq" data-tex="\frac{d}{dy}\left[\frac{CF}{(1+y/2)^{i}}\right] = -\,\frac{i}{2}\times\frac{CF}{(1+y/2)^{i+1}}">slope of CF ÷ (1 + y/2)^i with respect to y = −(i ÷ 2) × CF ÷ (1 + y/2)^(i + 1)</div>
+<p>The i ÷ 2 is simply the time to that payment in years: payment 20 arrives after 10 years. Summing these slopes over all twenty payments and dividing by the price gives a modified duration of <strong>8.175717</strong>. Then</p>
+<div class="eq" data-tex="\begin{aligned} \text{DV01} &amp;= 8.175717 \times 10{,}000{,}000 \times 0.0001 \\ &amp;= \$8{,}175.72 \text{ per bp} \end{aligned}">DV01 = 8.175717 × 10,000,000 × 0.0001 = $8,175.72 per bp</div>
+<p>Two unrelated routes, one answer. Return to the opening question: the ten-year loses about $8,176 for one basis point and the two-year about $1,900 on the same twice-yearly basis, a ratio a little above four to one. The same face amount carries more than four times the interest-rate risk.</p>
+<h3>A larger move, and what the number leaves out</h3>
+<p>For a rise of 25 basis points the straight-line estimate is 25 × $8,175.72 = $204,392.92 lost. Repricing at 4.25% gives a loss of $201,948.65. The gap of $2,444 is convexity again, and it is larger than the two-year's $168 both because the position has more risk and because longer bonds bend more.</p>
+<p>One more boundary. Everything here is an <em>instantaneous revaluation</em>: the same bond, on the same date, at a different yield. It is not the return from holding the bond for a month. A holding-period return also includes the coupon income earned, the cost of financing the position, and the fact that the bond is a month shorter at the end. Those pieces have their own chapter. Keeping them separate is what lets you say precisely which part of a day's profit came from yields moving.</p>
+</section>
+
+<section id="lab" data-nav="Bond lab">
+<h2>Bond lab</h2>
+<p>Change one input at a time. Before you press a shock, say which way the value will move, and whether the exact answer will be better or worse for the holder than the straight-line estimate.</p>
+<div data-lab="bond"></div>
+</section>
+
+<section id="vary" data-nav="Change one assumption">
+<h2>Change one assumption</h2>
+<h3>DV01 is not a constant</h3>
+<p>Suppose yields rise a full point and the ten-year now yields 5%. Its price is 92.205, its modified duration is 8.054, and the DV01 on $10 million of face is 8.054 × $9,220,542 × 0.0001 = $7,426. It was $8,176. Both the duration and the market value fell. A hedge sized on yesterday's DV01 is slightly wrong today, and after a large move it has to be resized.</p>
+<h3>Quoting risk per million</h3>
+<p>Desks usually quote DV01 per $1 million of face so that it scales to any size. From this chapter, at a 4% yield with twice-yearly payments: about $818 per million for the ten-year and about $190 per million for the two-year. The Know cold page rounds these to $820 and $190. Rounded figures like these are for mental arithmetic. For a real trade the numbers are recomputed for the specific bond and the specific date.</p>
+<h3>More DV01 does not mean a bigger loss</h3>
+<p>It is tempting to conclude that the ten-year position must always lose more than the two-year position. That holds only if both yields move by the same amount. Suppose the two-year yield jumps 50 basis points on a policy surprise while the ten-year yield rises 5. The two-year position loses about 50 × $1,904 = $95,193. The ten-year loses about 5 × $8,176 = $40,879. The position with a quarter of the risk lost more than twice as much, because DV01 measures sensitivity and the loss also depends on how far each yield actually moved. That gap between sensitivity and outcome is the whole of chapter 3.</p>
+</section>
+
+<section id="turn" data-nav="Your turn">
+<h2>Your turn</h2>
+<div class="prob" id="p-dv-1">
+<p class="q"><span class="pn">1</span>For the ten-year bond, P(3.99%) = 100.08179663 and P(4.01%) = 99.91828227. Fill in the three missing numbers: the difference between the two prices, the change per basis point, and the DV01 on $10 million of face.</p>
+<details class="sol"><summary>Full solution</summary>
+<p>Difference = 100.08179663 − 99.91828227 = <strong>0.16351436</strong> points.</p>
+<p>Per basis point = 0.16351436 ÷ 2 = <strong>0.08175718</strong> points, because the two yields are two basis points apart.</p>
+<p>DV01 = 0.08175718 × 100,000 = <strong>$8,175.72</strong>.</p>
+<p>If you got $16,351, you forgot to halve. If you got $817,572, you multiplied by the face value instead of by the number of $100 units.</p>
+</details>
+</div>
+<div class="prob" id="p-dv-2">
+<p class="q"><span class="pn">2</span>A fund holds $25 million face of a five-year bond with a 3% coupon. Its full price is 91.2479 and its modified duration is 4.5479. Yields rise by 12 basis points. About how much does the fund lose?</p>
+<details class="hint"><summary>Hint</summary><p>How many dollars does the fund actually have in this bond? It is not $25 million.</p></details>
+<details class="setup"><summary>Setup</summary><p>Market value = 91.2479 × 250,000 units. DV01 = modified duration × market value × 0.0001. Loss ≈ DV01 × 12.</p></details>
+<details class="sol"><summary>Full solution</summary>
+<p>Market value = 91.2479 × 250,000 = $22,811,975.</p>
+<p>DV01 = 4.5479 × 22,811,975 × 0.0001 = <strong>$10,375 per bp</strong>.</p>
+<p>Loss ≈ 12 × 10,375 = <strong>about $124,500</strong>.</p>
+<p>Check: the price is below 100 because the 3% coupon is below the market yield, so market value must be below face, and it is.</p>
+<p>If you got $136,400, you used the $25 million of face instead of the market value: that overstates the risk by $995 per basis point. If you got $12.45 million, you used 0.01 for a basis point. If your answer is a gain, the fund is long and yields rose.</p>
+</details>
+</div>
+<div class="prob" id="p-dv-3">
+<p class="q"><span class="pn">3</span>You are handed this line: "Face $8 million. Coupon 4.5%. Rating AA. Full price 102.40. Bid–offer one thirty-second. Modified duration 7.2. Last traded in $3 million." What is the DV01?</p>
+<details class="hint"><summary>Hint</summary><p>Three of those seven facts are all you need.</p></details>
+<details class="sol"><summary>Full solution</summary>
+<p>You need face, full price and modified duration.</p>
+<p>Market value = 102.40 × 80,000 units = $8,192,000.</p>
+<p>DV01 = 7.2 × 8,192,000 × 0.0001 = <strong>$5,898 per bp</strong>.</p>
+<p>The coupon is already reflected in the price and the duration. The rating, the bid–offer and the last trade size matter for other questions, such as how much it costs to sell, but not for this one.</p>
+</details>
+</div>
+<div class="prob" id="p-dv-4">
+<p class="q"><span class="pn">4</span>A colleague reports that the two-year position from this chapter has a DV01 of $188,609 and concludes it is "much riskier than the ten-year". Find the mistake and say what the number they computed actually is.</p>
+<details class="sol"><summary>Full solution</summary>
+<p>They multiplied by 0.01 instead of 0.0001. $188,609 is the straight-line estimate of the loss for a rise of 100 basis points, not one. The correct DV01 is $1,886, against $8,176 for the ten-year, so the ten-year carries more than four times the risk.</p>
+<p>The quick check is the per-million figure: about $190 per million for a two-year. Ten million should be near $1,900.</p>
+</details>
+</div>
+</section>
+
+<section id="say" data-nav="Say it">
+<h2>Say it</h2>
+<h3>In 20 seconds</h3>
+<blockquote class="say"><p>DV01 is how many dollars a position gains or loses when its yield moves one basis point. It is modified duration times market value times one ten-thousandth. It lets me compare and add up the rate risk of very different bonds in the same units.</p></blockquote>
+<h3>In 60 seconds, on a desk</h3>
+<p>Your manager asks: "We have ten million of the two-year and ten million of the ten-year. Where is the risk?"</p>
+<blockquote class="say"><p>Almost all of it is in the ten-year. I use DV01 as a positive number for a long position. The ten-year is about eight thousand two hundred dollars a basis point and the two-year is about nineteen hundred, so the book loses roughly ten thousand one hundred for every basis point that both yields rise together. Those are slopes at today's yields, so for a move of a few basis points they are accurate, and for a move of fifty or more I would reprice, which would show a slightly smaller loss. They also assume both yields move by the same amount, which they often do not.</p></blockquote>
+<h3>The objection</h3>
+<p>"The duration is 8.2 years, so it takes eight years to get my money back?"</p>
+<p>No, and it is worth being exact about why the confusion exists. There is a related measure, Macaulay duration, which is a weighted average of the times at which the bond pays, and it genuinely is measured in years: about 8.34 for this bond. Modified duration is that figure divided by one plus the yield per period, 8.34 ÷ 1.02 = 8.18, and it is a sensitivity: the bond loses about 8.18% of its value for a one percentage point rise in yield. People say "years" for both out of habit. If someone then asks when DV01 fails, a strong answer names the cases: large moves, where convexity matters; yields that move by different amounts at different maturities; bonds with credit risk, where the spread moves independently; and bonds with embedded options, whose cash flows themselves change when yields move.</p>
+</section>
+
+<section id="close" data-nav="Close the loop">
+<h2>Close the loop</h2>
+<p><strong>From memory, in two sentences:</strong> what is DV01, and why is it built on market value and not face value?</p>
+<p><strong>Next problem.</strong> You are long $10 million of the ten-year and want to remove the interest-rate risk using the two-year. How much do you sell, and can the hedged book still lose money when both yields fall? That is <a data-s-link href="?chapter=curve-risk">chapter 3</a>.</p>
+<p><strong>If something did not hold.</strong> For the per-$100 scaling, return to <a data-s-link href="?chapter=price-and-yield#dollars">From points to dollars</a>. For the two ways of getting the number, redo <a href="#ten-year">the ten-year calculation</a> with a 5% coupon in the bond lab and check that both methods still agree.</p>
+<h3>Where this sits on the site</h3>
+<ul>
+<li><a href="know.html#k-4-rates-and-fixed-income">Know cold, section 4: rates and fixed income</a> for the per-million risk numbers.</li>
+<li><a href="know.html#k-10-risk-management">Know cold, section 10: risk management</a> for how DV01 is used in hedging.</li>
+</ul>
+<h3>Sources and reading companions</h3>
+<ul class="src">
+<li>CME Group, <a href="https://www.cmegroup.com/education/courses/introduction-to-treasuries/how-can-you-measure-risk-in-treasuries">How can you measure risk in Treasuries?</a> It defines basis point value and DV01 as the effect of a one basis point change in yield, and gives the per-million convention.</li>
+<li>Tuckman and Serrat, <em>Fixed Income Securities</em>: the chapters on one-factor risk measures cover DV01, duration and convexity with full derivations.</li>
+<li>All prices, positions and yields in this chapter are illustrative. Nothing here is a recommendation.</li>
+</ul>
+</section>
