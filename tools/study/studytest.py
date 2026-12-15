@@ -48,7 +48,7 @@ async def main():
             await pg.goto(U + "study.html"); await pg.wait_for_selector(".s-home")
             ok("home: Start here leads, no Continue card for a new reader", await pg.locator(".s-go h2").inner_text() == "Start here · How much can a bond lose?")
             ok("home: quiet overnight-rates refresher link", await pg.locator(".s-quiet a").inner_text() == "Need an overnight rates refresher?")
-            N_RATES = 9
+            N_RATES = len(CHS)
             ok("home: every rates entry is written and linked", await pg.locator(".s-list li").count() == N_RATES and await pg.locator(".s-list a.s-row").count() == N_RATES and await pg.locator(".s-list .todo").count() == 0)
             ok("home: the book map counts the written chapters and marks the rest as planned", " of 60 are written" in await pg.locator(".s-book > .sub").inner_text() and await pg.locator(".s-book li.done").count() == len(CHS))
             ok("home: all 17 Plan topics mapped", await pg.locator(".s-book details").count() == 17)

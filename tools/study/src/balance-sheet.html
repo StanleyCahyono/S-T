@@ -1,0 +1,189 @@
+<section id="predict" data-nav="Before you read">
+<h2>Before you read</h2>
+<div class="ask">
+<p>The central bank buys $100 billion of government bonds. The seller is a pension fund, which is paid through its bank.</p>
+<p><strong>Decide first.</strong> After the purchase, which of these went up by $100 billion: the reserves that banks hold at the central bank, the deposits that customers hold at banks, both, or neither? And can the banks now "lend out" those reserves to companies and households?</p>
+</div>
+<p>The primer explained how the central bank steers overnight rates when reserves are plentiful. It left open where reserves come from and why their quantity changes. This chapter answers that with the plainest tool in finance: a balance sheet with two sides that must agree. Almost every confused statement about "printing money" comes from skipping this step, and almost every funding squeeze, including the one in the primer, can be read straight off it.</p>
+<p>All dollar amounts are invented round numbers, in billions.</p>
+</section>
+
+<section id="need" data-nav="What you need first">
+<h2>What you need first</h2>
+<ol class="diag">
+<li>You deposit $100 at a bank. Whose asset is it, and whose liability?
+<details><summary>Check</summary><p>It is your asset: the bank owes you $100. It is the bank's liability. Every financial claim is an asset to one party and a liability to another, and the two entries are always equal.</p></details></li>
+<li>What are reserves, and who can hold them?
+<details><summary>Check</summary><p>Deposits held at the central bank by institutions that have an account there, mainly banks. A household or a company cannot hold reserves. See <a data-s-link href="?chapter=overnight-rates#need">the primer</a>.</p></details></li>
+</ol>
+<p>A balance sheet lists what an institution owns (assets) on one side and what it owes (liabilities), plus its owners' stake, on the other. The two sides are equal by construction. So every transaction changes at least two entries, and if you have found only one, you have not finished.</p>
+</section>
+
+<section id="four" data-nav="Four balance sheets">
+<h2>Four balance sheets</h2>
+<p>Four parties appear in this chapter. Learn what sits on each side for each of them.</p>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Party</th><th>Main assets</th><th>Main liabilities</th></tr></thead>
+<tbody>
+<tr><td>Central bank</td><td>Government bonds and other securities; loans to banks</td><td>Reserves; currency in circulation; the government's account; cash placed by money funds at the reverse repo facility</td></tr>
+<tr><td>Commercial banks</td><td>Reserves; loans; securities</td><td>Customer deposits; other borrowing</td></tr>
+<tr><td>Government treasury</td><td>Its account at the central bank</td><td>Government bonds and bills</td></tr>
+<tr><td>Everyone else: households, companies, funds</td><td>Bank deposits; bonds; money fund shares</td><td>Loans</td></tr>
+</tbody></table></div>
+<p>Notice where reserves sit: they are a <em>liability</em> of the central bank and an <em>asset</em> of the banks. They exist only as entries on the central bank's books. That one fact answers the second half of the opening question before any arithmetic. A bank cannot hand reserves to a company, because a company has no account at the central bank to receive them.</p>
+</section>
+
+<section id="purchase" data-nav="Trace the purchase">
+<h2>Trace the purchase</h2>
+<p>The central bank buys $100 billion of bonds from the pension fund. Follow the payment.</p>
+<ol class="steps">
+<li><strong>The central bank</strong> receives the bonds and pays by crediting the reserve account of the pension fund's bank. Its assets rise by 100 (bonds) and its liabilities rise by 100 (reserves).</li>
+<li><strong>The bank</strong> has received 100 of reserves, an asset. It did so on behalf of its customer, so it credits the pension fund's deposit account by 100, a liability.</li>
+<li><strong>The pension fund</strong> has swapped one asset for another: bonds down 100, bank deposit up 100.</li>
+</ol>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Party</th><th class="n">Assets</th><th class="n">Liabilities</th></tr></thead>
+<tbody>
+<tr><td>Central bank</td><td class="n">Bonds +100</td><td class="n">Reserves +100</td></tr>
+<tr><td>Bank</td><td class="n">Reserves +100</td><td class="n">Deposits +100</td></tr>
+<tr><td>Pension fund</td><td class="n">Bonds −100, deposits +100</td><td class="n">No change</td></tr>
+</tbody></table></div>
+<p>So the answer to the opening question is <strong>both</strong>. Reserves rose by 100 and deposits rose by 100. Each balance sheet still balances, and nobody is richer: the pension fund holds a deposit where it held a bond.</p>
+<p>This is the accounting. It is certain, and it says nothing yet about what happens next. Whether the pension fund spends more, whether banks lend more, whether prices rise: those are questions about behaviour, and they need evidence. Keep the two apart, as chapter 1 separated a pricing relationship from an empirical tendency.</p>
+<div class="pair">
+<div class="bad"><h3>The tempting wrong picture</h3><p>"The central bank gave banks $100 billion, and now they will lend it out."</p><p>The first mistaken step is treating reserves as money that can leave the banking system. When a bank makes a loan it creates a new deposit for the borrower; it does not hand over reserves. Reserves move between banks when payments are made, but the total stays wherever the central bank set it. One bank can reduce its reserves. Banks as a group cannot.</p></div>
+<div class="bad"><h3>The other wrong picture</h3><p>"Nothing real happened, so the purchase has no effect."</p><p>The first mistaken step is stopping at the accounting. The public now holds $100 billion fewer long bonds and $100 billion more short, safe deposits. To hold the remaining bonds, investors may accept a lower yield, which chapter 4 would describe as a lower term premium. That is the claimed channel. Its size is an empirical question on which estimates differ.</p></div>
+</div>
+</section>
+
+<section id="identity" data-nav="What sets the quantity">
+<h2>What sets the quantity of reserves</h2>
+<p>Because the central bank's balance sheet must balance, reserves are whatever is left after its other liabilities:</p>
+<div class="eq" data-tex="\text{reserves} = \text{assets} - \text{currency} - \text{government account} - \text{reverse repo balances} - \text{other}">reserves = assets − currency − government account − reverse repo balances − other</div>
+<p>Put numbers on it.</p>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Central bank</th><th class="n">$ billion</th></tr></thead>
+<tbody>
+<tr><td>Assets: bonds and other securities</td><td class="n">7,000</td></tr>
+<tr><td>Currency in circulation</td><td class="n">2,300</td></tr>
+<tr><td>Government's account</td><td class="n">700</td></tr>
+<tr><td>Reverse repo balances of money funds and others</td><td class="n">500</td></tr>
+<tr><td>Other liabilities and capital</td><td class="n">100</td></tr>
+<tr><td>Reserves, the remainder</td><td class="n">3,400</td></tr>
+</tbody></table></div>
+<p>The identity says reserves can change for reasons that have nothing to do with a policy decision. Three of them matter in practice.</p>
+<h3>The government collects taxes</h3>
+<p>On a tax date, companies pay $150 billion to the treasury. Each payment moves a deposit out of a company's bank account and moves reserves from that bank to the government's account at the central bank. The government's account rises to 850 and reserves fall to <strong>3,250</strong>. The central bank's total has not changed; its liabilities have been reshuffled. When the government later spends the money, the process reverses. This is the mechanism behind the September 2019 squeeze described in <a data-s-link href="?chapter=overnight-rates#ceiling">the primer</a>: a tax date and a large bond settlement drained reserves on the same days.</p>
+<h3>Money funds move between the reverse repo facility and bills</h3>
+<p>Money funds hold 500 at the reverse repo facility. Suppose they take 200 out to buy newly issued treasury bills. Reverse repo balances fall to 300, and the government's account rises by 200 as it receives the proceeds. Reserves are unchanged at that moment. When the government spends the 200, its account falls and reserves <em>rise</em> by 200. Cash that was parked at the central bank outside the banking system has entered it.</p>
+<h3>People hold more banknotes</h3>
+<p>When customers withdraw cash, banks obtain notes from the central bank and pay with reserves. Currency rises and reserves fall by the same amount. This is slow and predictable, but over years it is a steady drain.</p>
+</section>
+
+<section id="qt" data-nav="Run it backwards">
+<h2>Run it backwards: shrinking the balance sheet</h2>
+<p>Quantitative tightening, usually shortened to QT, is the central bank letting its bonds mature without replacing them. It is often described as "QE in reverse", which is true of the central bank's balance sheet and misleading about everyone else's. Trace a $100 billion bond maturing.</p>
+<ol class="steps">
+<li><strong>The bond matures.</strong> The treasury repays the central bank out of its account. Central bank assets fall by 100; the government's account falls by 100. Reserves have not changed yet.</li>
+<li><strong>The treasury refills its account</strong> by selling $100 billion of new debt to the public. Who buys it decides everything.</li>
+</ol>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Who buys the new debt</th><th>What they pay with</th><th class="n">Reserves</th><th class="n">Reverse repo balances</th><th class="n">Bank deposits</th></tr></thead>
+<tbody>
+<tr><td>A pension fund or a household</td><td>A bank deposit</td><td class="n">−100</td><td class="n">0</td><td class="n">−100</td></tr>
+<tr><td>A money fund</td><td>Cash it had at the reverse repo facility</td><td class="n">0</td><td class="n">−100</td><td class="n">0</td></tr>
+</tbody></table></div>
+<p>In the first case reserves and deposits both fall by 100: the exact mirror of the purchase. In the second, the central bank's balance sheet has shrunk by the same 100 and reserves have not fallen at all. The cushion of cash at the reverse repo facility absorbed it.</p>
+<p>This is why the pace of balance-sheet reduction does not tell you how fast reserves are falling, and why people who watch funding markets track the reverse repo balance. While it is large, shrinking the balance sheet can be painless. Once it is close to empty, every further dollar comes out of reserves, and the day approaches when reserves stop being ample and overnight rates start to press against the top of the range.</p>
+</section>
+
+<section id="why" data-nav="Why a trader cares">
+<h2>Why this matters on a rates desk</h2>
+<p>Three connections to the rates chapters.</p>
+<ul>
+<li><strong>The front end.</strong> The primer's whole arrangement depends on reserves being plentiful. The identity above is how you would notice they are becoming scarce: reserves falling while the government's account rises, reverse repo balances near zero, repo rates printing higher on settlement days.</li>
+<li><strong>The long end.</strong> Purchases remove long bonds from the public's hands; reduction returns them. If investors need more yield to absorb more duration, the term premium of <a data-s-link href="?chapter=forwards#two-worlds">chapter 4</a> rises. A curve that steepens with policy expectations unchanged is the signature to look for.</li>
+<li><strong>Spreads.</strong> When dealers must hold more bonds on stretched balance sheets, government yields can rise relative to swap rates, which is the swap spread of <a data-s-link href="?chapter=swaps-real#spread">chapter 8</a>.</li>
+</ul>
+<p>Each of these is a tendency, not a law. Purchases announced during a crisis have coincided with falling yields and with rising ones, depending on what else investors learned at the same moment. The accounting is the part you can rely on.</p>
+</section>
+
+<section id="vary" data-nav="Change one assumption">
+<h2>Change one assumption</h2>
+<h3>The seller is a bank</h3>
+<p>If the central bank buys the bonds from a bank's own portfolio, the bank's assets change from bonds to reserves and nothing else moves. Reserves rise by 100. Deposits do not. The same purchase adds to the public's deposits only when the seller is outside the banking system.</p>
+<h3>A loan instead of a purchase</h3>
+<p>The central bank can add reserves temporarily by lending against bonds for a day or a week in a repo operation. Assets rise by the loan and reserves rise to match, and both reverse when the loan matures. This is the tool for a funding squeeze: it supplies cash without a lasting change in who holds duration.</p>
+<h3>The government spends instead</h3>
+<p>Compare a central bank purchase with the government sending $100 billion to households, financed by new debt. In the purchase, the public swaps a bond for a deposit and has the same wealth. In the transfer, households hold $100 billion more in deposits <em>and</em> the public holds $100 billion more bonds. The second adds to private wealth and spending power directly. Confusing the two is the root of most arguments about whether central bank purchases cause inflation.</p>
+<h3>The obvious trade that loses</h3>
+<p>"The central bank is buying bonds, so yields will fall; buy bonds." By the time purchases are under way they have usually been announced, and the expected buying is in the price. Yields have often risen while purchases were being carried out, because the same announcement made investors more optimistic about growth. The purchase lowers yields relative to where they would otherwise be, which is not the same as lower than today.</p>
+</section>
+
+<section id="turn" data-nav="Your turn">
+<h2>Your turn</h2>
+<div class="prob" id="p-bs-1">
+<p class="q"><span class="pn">1</span>The central bank buys $40 billion of bonds from an insurance company, which banks with a commercial bank. Fill in the four missing entries: the change in the central bank's assets, in reserves, in the bank's deposits, and in the insurance company's total assets.</p>
+<details class="sol"><summary>Full solution</summary>
+<p>Central bank assets: <strong>+40</strong> (bonds). Reserves: <strong>+40</strong>. Bank deposits: <strong>+40</strong>. Insurance company's total assets: <strong>no change</strong>, since bonds fell 40 and its deposit rose 40.</p>
+<p>If you wrote +40 for the insurance company's total, you counted the deposit and forgot the bond it gave up.</p>
+</details>
+</div>
+<div class="prob" id="p-bs-2">
+<p class="q"><span class="pn">2</span>Start from the table in this chapter: assets 7,000, currency 2,300, government account 700, reverse repo balances 500, other 100, reserves 3,400. Over a month: the central bank lets 60 of bonds mature without replacing them; currency in circulation rises by 10; the government's account ends the month at 780; reverse repo balances fall to 380. The policy rate is unchanged and the ten-year yield rises 15 basis points. What are reserves at the end of the month?</p>
+<details class="hint"><summary>Hint</summary><p>Use the identity. You do not need to trace each payment.</p></details>
+<details class="setup"><summary>Setup</summary><p>Assets = 7,000 − 60. Currency = 2,310. Government account = 780. Reverse repo = 380. Other = 100.</p></details>
+<details class="sol"><summary>Full solution</summary>
+<p>Reserves = 6,940 − 2,310 − 780 − 380 − 100 = <strong>3,370</strong>.</p>
+<p>Reserves fell by 30, although the balance sheet shrank by 60. The fall in reverse repo balances (120) added to reserves; the shrinking of assets (60), the rise in currency (10) and the rise in the government's account (80) drained them: +120 − 60 − 10 − 80 = −30.</p>
+<p>The policy rate and the ten-year yield were not needed.</p>
+</details>
+</div>
+<div class="prob" id="p-bs-3">
+<p class="q"><span class="pn">3</span>Reverse repo balances are 40 and reserves are 3,000. The central bank plans to let 50 of bonds mature each month, with the treasury replacing them by selling to the public, and no other item changes. Roughly how long before reserves begin to fall one for one, and what would you watch for at that point?</p>
+<details class="sol"><summary>Full solution</summary>
+<p>At best the reverse repo cushion absorbs the first 40, which is less than one month's 50. From the first month, at least 10 comes out of reserves, and from the second month the full 50 does.</p>
+<p>What to watch: repo rates and the effective federal funds rate drifting up within the target range, especially on tax dates, settlement days and quarter-ends; more use of the central bank's standing repo facility; and official statements about slowing or ending the reduction. The identity tells you the cushion is gone. Market rates tell you whether reserves have become scarce.</p>
+<p>A good answer says "at best", because money funds are not obliged to be the buyers of the new debt.</p>
+</details>
+</div>
+<div class="prob" id="p-bs-4">
+<p class="q"><span class="pn">4</span>A commentator writes: "The central bank created $2 trillion of reserves, so banks have $2 trillion more to lend, so inflation must follow." Find the first step that does not hold, and say what evidence would bear on the conclusion.</p>
+<details class="sol"><summary>Full solution</summary>
+<p>The first step that fails is "banks have more to lend". Banks do not lend reserves to the public. A loan creates a deposit, and what limits lending is the demand for loans from creditworthy borrowers, the bank's capital and its assessment of risk. More reserves do not relax those.</p>
+<p>The conclusion is not thereby proved false. Inflation could still follow through other channels: lower long-term yields encouraging borrowing, higher asset prices, or government spending that the purchases helped to finance.</p>
+<p>Evidence that would bear on it: growth in bank lending and in deposits held by households and companies, not reserves; whether the purchases were paired with fiscal transfers; and measures of spending and of inflation compensation, such as the breakeven in <a data-s-link href="?chapter=swaps-real#real">chapter 8</a>.</p>
+</details>
+</div>
+</section>
+
+<section id="say" data-nav="Say it">
+<h2>Say it</h2>
+<h3>In 20 seconds</h3>
+<blockquote class="say"><p>Reserves are a liability of the central bank and an asset of banks. When the central bank buys a bond from a non-bank, reserves and deposits both rise. Banks cannot lend reserves out; only the central bank's transactions, the government's account, currency and the reverse repo facility change the total.</p></blockquote>
+<h3>In 60 seconds, on a desk</h3>
+<p>You are asked: "The balance sheet has been shrinking for a year and nothing has happened. Why would it matter now?"</p>
+<blockquote class="say"><p>Because of what has been absorbing it. When a bond matures and the treasury replaces it, the buyer either pays with a bank deposit, which drains reserves, or with cash a money fund had at the reverse repo facility, which does not. For most of the year the facility took the hit. Its balance is now close to empty, so from here each month comes out of reserves. I would watch repo rates on settlement days and the effective rate's position in the range. If those start drifting up, reserves are no longer ample and I would expect the reduction to be slowed.</p></blockquote>
+<h3>The objection</h3>
+<p>"If purchases only swap one safe asset for another, they are an illusion and central banks know it."</p>
+<p>The swap is real, and it is not nothing. It changes the amount of long-dated risk the public has to hold, and it can signal that policy rates will stay low for longer. Whether those effects are large is disputed. Studies of announcement days find sizeable falls in long yields; critics point out that the effects may fade and are hard to separate from the news that prompted the purchases. A fair statement is that the accounting is certain, a modest effect on long yields is likely, and the effect on spending and inflation is the least certain link. What would move you: long yields and term premium estimates around purchase announcements that were genuinely unexpected.</p>
+</section>
+
+<section id="close" data-nav="Close the loop">
+<h2>Close the loop</h2>
+<p><strong>From memory, in two sentences:</strong> what happens to reserves and deposits when the central bank buys a bond from a pension fund, and why can shrinking the balance sheet leave reserves unchanged for a while?</p>
+<p><strong>Next problem.</strong> The employment report shows 30,000 more jobs than forecast, and the two-year yield falls. Which number was the market reading? That is <a data-s-link href="?chapter=data-release">the next chapter</a>.</p>
+<p><strong>If something did not hold.</strong> For how reserves connect to overnight rates, reread <a data-s-link href="?chapter=overnight-rates#ample">why this works at all</a> in the primer.</p>
+<h3>Where this sits on the site</h3>
+<ul>
+<li><a href="know.html#k-3-macro-data-and-central-banks">Know cold, section 3: macro data and central banks</a>.</li>
+<li><a href="know.html#k-14-to-16-economic-cause-and-effect-written-views-and-debate">Know cold, sections 14 to 16: economic cause and effect</a>, for tracing a change through balance sheets.</li>
+<li><a href="plan.html#resources">Plan: reading list</a>.</li>
+</ul>
+<h3>Sources and reading companions</h3>
+<ul class="src">
+<li>Federal Reserve Bank of New York, <a href="https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation">Monetary policy implementation</a>, for the ample reserves framework and the facilities named here.</li>
+<li>Joseph Wang, <em>Central Banking 101</em>, listed in the Plan for this module, works through these balance sheets at length.</li>
+<li>Every balance-sheet figure in this chapter is an invented round number. The Federal Reserve publishes its actual balance sheet weekly.</li>
+</ul>
+</section>

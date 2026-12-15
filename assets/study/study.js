@@ -13,7 +13,8 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function store() { try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && v.v === 1 ? v : { v: 1 }; } catch (e) { return { v: 1 }; } }
   function keep(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private mode: reading still works */ } }
-  function label(c) { return c.kind === "Primer" ? "Primer" : c.kind + " " + c.n; }
+  var SHORT = { "Rates and the yield curve": "Rates", "Macroeconomics": "Macro" };
+  function label(c) { return (SHORT[c.group] || c.group) + " · " + (c.kind === "Primer" ? "Primer" : c.kind + " " + c.n); }
 
   // ------------------------------------------------------------ route: study.html?chapter=<id>#<section>
   var at = { chapter: null, hash: "" };
@@ -107,13 +108,16 @@
     }
     h += '<div class="s-search"><label class="search"><span class="vh">Search the chapters</span>' + ICON + '<input type="search" id="s-q" placeholder="Search: DV01, steepener, why did my hedge lose money?" autocomplete="off" spellcheck="false"></label><p class="s-count" id="s-count" role="status"></p><ul class="s-hits" id="s-hits"></ul></div>';
 
-    h += '<section class="s-block" aria-labelledby="s-h-rates"><h2 id="s-h-rates">Rates and the yield curve</h2><p class="sub">Read in order. Each chapter uses the one before it.</p><ul class="s-list">';
-    M.chapters.forEach(function (c) {
-      var n = c.kind === "Primer" ? "0" : String(c.n);
-      if (c.written) h += '<li><a class="s-row" data-go="' + c.id + '" href="' + chapHref(c.id) + '"><span class="s-n">' + n + '</span><span class="s-t">' + esc(c.title) + '</span><span class="s-st">' + (c.kind === "Chapter" ? "" : c.kind + " · ") + "about " + c.minutes + " min · " + c.problems + ' problems</span><span class="s-d">' + esc(c.question) + "</span></a></li>";
-      else h += '<li><div class="s-row todo"><span class="s-n">' + n + '</span><span class="s-t">' + esc(c.title) + '</span><span class="s-st">Not written yet</span><span class="s-d">' + esc(c.planned) + "</span></div></li>";
+    M.groups.forEach(function (g, gi) {
+      var list = M.chapters.filter(function (c) { return c.group === g.name; }); if (!list.length) return;
+      h += '<section class="s-block" aria-labelledby="s-h-g' + gi + '"><h2 id="s-h-g' + gi + '">' + esc(g.name) + '</h2><p class="sub">' + esc(g.sub) + '</p><ul class="s-list">';
+      list.forEach(function (c) {
+        var n = c.kind === "Primer" ? "0" : String(c.n);
+        if (c.written) h += '<li><a class="s-row" data-go="' + c.id + '" href="' + chapHref(c.id) + '"><span class="s-n">' + n + '</span><span class="s-t">' + esc(c.title) + '</span><span class="s-st">' + (c.kind === "Chapter" ? "" : c.kind + " · ") + "about " + c.minutes + " min · " + c.problems + ' problems</span><span class="s-d">' + esc(c.question) + "</span></a></li>";
+        else h += '<li><div class="s-row todo"><span class="s-n">' + n + '</span><span class="s-t">' + esc(c.title) + '</span><span class="s-st">Not written yet</span><span class="s-d">' + esc(c.planned) + "</span></div></li>";
+      });
+      h += "</ul></section>";
     });
-    h += "</ul></section>";
 
     var nW = written.length, nAll = 0; M.book.forEach(function (b) { nAll += b.chapters.length; });
     h += '<section class="s-block s-book" aria-labelledby="s-h-book"><h2 id="s-h-book">The whole book</h2><p class="sub">The 17 topics on the <a href="plan.html#modules">Plan</a>, with the chapters each one needs. ' + nW + " of " + nAll + " are written. The rest are titles only until they are written in full.</p>";

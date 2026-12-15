@@ -5,7 +5,7 @@ import re, json, html, math, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/study-preview/"
 OUT = os.path.join(ROOT, "assets/study/")
-VER = "20261214m"
+VER = "20261214n"
 
 # ------------------------------------------------------------------ bond arithmetic (used by the figures and the self-check)
 def price(c, y, n, f=1):
@@ -181,10 +181,22 @@ RATES = [
       aliases=["swap", "interest rate swap", "pay fixed", "receive fixed", "swap rate", "swap spread", "SOFR futures", "floating rate", "floater", "real yield", "breakeven inflation", "TIPS", "inflation-linked", "basis risk", "hedging a floating loan", "collateral"]),
 ]
 
+MACRO = [
+ dict(id="balance-sheet", n=1, kind="Chapter", title="Where do reserves come from, and where do they go?",
+      question="The central bank buys $100 billion of bonds from a pension fund. Whose balance sheet changes, and can the banks lend the new reserves out?",
+      aliases=["QE", "QT", "quantitative easing", "quantitative tightening", "reserves", "central bank balance sheet", "T-account", "Treasury general account", "TGA", "money printing", "do banks lend out reserves", "reserve scarcity", "repo operations", "balance sheet runoff", "deposits"]),
+ dict(id="data-release", n=2, kind="Chapter", title="What counts as a surprise?",
+      question="Payrolls beat the forecast by 30,000 and the two-year yield fell. Which number was the market actually reading?",
+      aliases=["payrolls", "nonfarm payrolls", "jobs report", "consensus", "revisions", "event sheet", "economic calendar", "surprise", "base effect", "annualized", "month on month", "year on year", "unemployment rate", "PMI", "PCE", "how to read a data release"]),
+]
+GROUPS = [("Rates and the yield curve", "Read in order. Each chapter uses the one before it.", RATES),
+          ("Macroeconomics", "How central banks and the data they watch move the front of the curve. Read the overnight rates primer first.", MACRO)]
+
+
 BOOK = [
  (1, "Market structure", ["Follow one customer order from sales to settlement", "Agency or principal, order book or request for quote", "How a dealer earns the spread and still loses on the day"], "k-1-market-structure-and-the-trading-floor"),
  (2, "Mental math", ["Decimals, percents and basis points", "Points, 32nds and FX pips", "Notional against market value, and fast checks"], None),
- (3, "Macroeconomics", ["@overnight-rates", "Reserves, repo, QE and QT", "Reading a data release: previous, revised, consensus, actual", "How different central banks react"], "k-3-macro-data-and-central-banks"),
+ (3, "Macroeconomics", ["@overnight-rates", "@balance-sheet", "@data-release", "How different central banks react"], "k-3-macro-data-and-central-banks"),
  (4, "Rates and fixed income", ["@price-and-yield", "@dv01", "@curve-risk", "@forwards", "@futures-probability", "@cpi-case", "@carry-roll", "@swaps-real"], "k-4-rates-and-fixed-income"),
  (5, "FX", ["Base and quote, bid and offer from both sides", "Forward points and covered parity", "A USD/IDR invoice, hedged and unhedged", "Carry, basis and intervention"], "k-5-fx"),
  (6, "Credit", ["A bond's spread and what it pays for", "Default, recovery and the capital structure", "CDS, the basis and index hedges"], "k-6-credit"),
@@ -216,32 +228,33 @@ def build():
     os.makedirs(OUT + "ch")
     know = open(os.path.join(ROOT, "know.html"), encoding="utf-8").read()
     chapters, index = [], []
-    for c in RATES:
-        e = dict(id=c["id"], n=c["n"], kind=c["kind"], title=c["title"], group="Rates and the yield curve")
-        if "planned" in c:
-            e.update(written=False, planned=c["planned"]); chapters.append(e); continue
-        src = open(os.path.join(HERE, "study-src", c["id"] + ".html"), encoding="utf-8").read()
-        for k in re.findall(r"<!--FIG:(\w+)-->", src): src = src.replace(f"<!--FIG:{k}-->", FIGS[k]())
-        assert "<!--FIG" not in src
-        secs = re.findall(r'<section id="([\w-]+)" data-nav="([^"]+)">(.*?)</section>', src, flags=re.S)
-        assert secs and len(secs) == src.count("<section "), c["id"]
-        ids = [s[0] for s in secs]; assert len(set(ids)) == len(ids)
-        words = len(text_of(src).split()) + len(re.sub(r"\s+", " ", html.unescape(TAG.sub(" ", src))).split()) * 0  # reading text only
-        allwords = len(re.sub(r"\s+", " ", html.unescape(TAG.sub(" ", re.sub(r"<svg\b.*?</svg>", " ", src, flags=re.S)))).split())
-        e.update(written=True, question=c["question"], aliases=c["aliases"], short=c.get("short", ""),
-                 minutes=int(math.ceil(words / 150 / 5.0) * 5), words=allwords, problems=src.count('class="prob"'),
-                 sections=[dict(id=i, t=t) for i, t, _ in secs])
-        chapters.append(e)
-        for i, t, body in secs:
-            h = re.search(r"<h2>(.*?)</h2>", body, flags=re.S)
-            index.append(dict(c=c["id"], s=i, h=html.unescape(TAG.sub("", h.group(1))) if h else t, t=text_of(re.sub(r"<h2>.*?</h2>", "", body, count=1, flags=re.S))))
-        open(OUT + "ch/" + c["id"] + ".js", "w", encoding="utf-8").write(
-            "window.STUDY_CH=window.STUDY_CH||{};window.STUDY_CH[" + json.dumps(c["id"]) + "]=" + json.dumps(src, ensure_ascii=False).replace("</", "<\\/") + ";\n")
+    for gname, gsub, glist in GROUPS:
+        for c in glist:
+            e = dict(id=c["id"], n=c["n"], kind=c["kind"], title=c["title"], group=gname)
+            if "planned" in c:
+                e.update(written=False, planned=c["planned"]); chapters.append(e); continue
+            src = open(os.path.join(HERE, "study-src", c["id"] + ".html"), encoding="utf-8").read()
+            for k in re.findall(r"<!--FIG:(\w+)-->", src): src = src.replace(f"<!--FIG:{k}-->", FIGS[k]())
+            assert "<!--FIG" not in src
+            secs = re.findall(r'<section id="([\w-]+)" data-nav="([^"]+)">(.*?)</section>', src, flags=re.S)
+            assert secs and len(secs) == src.count("<section "), c["id"]
+            ids = [s[0] for s in secs]; assert len(set(ids)) == len(ids)
+            words = len(text_of(src).split()) + len(re.sub(r"\s+", " ", html.unescape(TAG.sub(" ", src))).split()) * 0  # reading text only
+            allwords = len(re.sub(r"\s+", " ", html.unescape(TAG.sub(" ", re.sub(r"<svg\b.*?</svg>", " ", src, flags=re.S)))).split())
+            e.update(written=True, question=c["question"], aliases=c["aliases"], short=c.get("short", ""),
+                     minutes=int(math.ceil(words / 150 / 5.0) * 5), words=allwords, problems=src.count('class="prob"'),
+                     sections=[dict(id=i, t=t) for i, t, _ in secs])
+            chapters.append(e)
+            for i, t, body in secs:
+                h = re.search(r"<h2>(.*?)</h2>", body, flags=re.S)
+                index.append(dict(c=c["id"], s=i, h=html.unescape(TAG.sub("", h.group(1))) if h else t, t=text_of(re.sub(r"<h2>.*?</h2>", "", body, count=1, flags=re.S))))
+            open(OUT + "ch/" + c["id"] + ".js", "w", encoding="utf-8").write(
+                "window.STUDY_CH=window.STUDY_CH||{};window.STUDY_CH[" + json.dumps(c["id"]) + "]=" + json.dumps(src, ensure_ascii=False).replace("</", "<\\/") + ";\n")
     book = []
     for n, name, chs, anchor in BOOK:
         if anchor: assert f'id="{anchor}"' in know, anchor
         book.append(dict(n=n, name=name, know=("know.html#" + anchor) if anchor else "", chapters=[dict(id=x[1:]) if x.startswith("@") else dict(t=x) for x in chs]))
-    man = dict(v=VER, chapters=chapters, book=book, cases=CASES, index=index)
+    man = dict(v=VER, groups=[dict(name=g, sub=s) for g, s, _ in GROUPS], chapters=chapters, book=book, cases=CASES, index=index)
     open(OUT + "manifest.js", "w", encoding="utf-8").write("window.STUDY=" + json.dumps(man, ensure_ascii=False).replace("</", "<\\/") + ";\n")
     for f in ("study.js", "study.css"):
         shutil.copy(os.path.join(HERE, f), OUT + f)
