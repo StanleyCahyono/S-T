@@ -1,5 +1,5 @@
 window.TRACKER = {
- "updated": "15 Dec 2026",
+ "updated": "16 Dec 2026",
  "daily": [
   {
    "id": "note",
@@ -233,8 +233,8 @@ window.TRACKER = {
   "zeta": "Steady weekly gains",
   "e80": "Hold 70, the simulator's competitive mark",
   "sections": "1, 3 and 7 in full; 4 and 10 in part",
-  "notes": 5,
-  "forecasts": 2
+  "notes": 6,
+  "forecasts": 3
  },
  "phases": [
   {
@@ -983,14 +983,14 @@ window.TRACKER = {
    "n": "3",
    "name": "Macro and central banks",
    "a": "k-3-macro-data-and-central-banks",
-   "lo": 2,
+   "lo": 3,
    "hi": 3
   },
   {
    "n": "4",
    "name": "Rates and fixed income",
    "a": "k-4-rates-and-fixed-income",
-   "lo": 3,
+   "lo": 4,
    "hi": 4,
    "part": true
   },
@@ -1008,8 +1008,8 @@ window.TRACKER = {
    "n": "7",
    "name": "Options and derivatives",
    "a": "k-7-options-and-derivatives",
-   "lo": 2,
-   "hi": 3
+   "lo": 4,
+   "hi": 4
   },
   {
    "n": "8",
@@ -1025,8 +1025,8 @@ window.TRACKER = {
    "n": "10",
    "name": "Risk management",
    "a": "k-10-risk-management",
-   "lo": 3,
-   "hi": 3,
+   "lo": 4,
+   "hi": 4,
    "part": true
   },
   {
@@ -1253,7 +1253,7 @@ window.TRACKER = {
    }
   ]
  },
- "noticeFrom": "2026-12-11",
+ "noticeFrom": "2026-12-16",
  "noticeUntil": "2026-12-17",
  "prepEnd": "2027-08-31"
 };
