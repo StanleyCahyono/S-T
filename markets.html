@@ -4,39 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#101113">
+<meta name="theme-color" content="#27282d">
 <title>Markets · S&amp;T</title>
 <link rel="icon" href="assets/icon/icon.svg" type="image/svg+xml">
-<script>try{const t=localStorage.getItem('markets.theme')||localStorage.getItem('st:theme');if(t==='light')document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="stylesheet" href="assets/markets/markets.css">
+<script>try{if(localStorage.getItem('markets.theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<link rel="stylesheet" href="assets/markets/markets.css?v=desk2">
 </head>
 <body>
 <a href="#main" class="skip">Skip to workspace</a>
 <header>
   <div class="frame mast">
-    <a class="wordmark" href="#terminal" aria-label="Markets home"><svg width="29" height="25" viewBox="0 0 29 25" fill="currentColor" aria-hidden="true"><path d="M0 21h5V11H0zm8 0h5V4H8zm8 0h5V8h-5zm8 0h5V0h-5z"/></svg><span>Markets</span></a>
+    <a class="wordmark" href="#terminal" aria-label="Markets home"><b>S&amp;T</b><span>Markets</span></a>
+    <nav id="nav" aria-label="Markets"></nav>
     <div class="command" role="search">
       <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M12.4 12.4L18 18"/></svg>
-      <input id="command" placeholder="Search markets or type a command" aria-label="Market command" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="matches" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <input id="command" placeholder="Symbol or command" aria-label="Market command" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="matches" autocomplete="off" autocapitalize="characters" spellcheck="false">
       <kbd>/</kbd>
       <div id="matches" role="listbox" aria-label="Destinations" hidden></div>
     </div>
     <div class="mast-right">
       <div class="clocks mono"><span>London <b id="uk"></b></span><span>Jakarta <b id="id"></b></span><span>New York <b id="time"></b></span></div>
       <button id="palette" aria-label="Change appearance"></button>
-      <a class="return" href="index.html"><span aria-hidden="true">←</span> Tracker</a>
+      <a class="return" href="index.html"><span aria-hidden="true">↗</span> Tracker</a>
     </div>
   </div>
-  <div class="nav-strip"><nav id="nav" class="frame" aria-label="Markets"></nav></div>
 </header>
 <main id="main" class="frame" tabindex="-1">
   <div class="page-title"><div><h1 id="page-name">Markets</h1><p class="muted" id="page-intro"></p></div><div id="page-utility"></div></div>
   <div id="view"></div>
   <noscript>Enable JavaScript to use the interactive tools.</noscript>
 </main>
-<footer class="frame between small"><span>S&amp;T Markets &nbsp; / &nbsp; Daily reference data and simulations</span><a href="index.html">Back to Today ↗</a></footer>
-<script src="assets/markets/core.js"></script>
-<script src="assets/markets/terminal.js"></script>
+<footer class="frame between small"><span>S&amp;T Markets &nbsp; · &nbsp; Reference data and simulations</span><a href="index.html">Back to Today ↗</a></footer>
+<script src="assets/markets/core.js?v=desk2"></script>
+<script src="assets/markets/spot.js?v=desk2"></script>
+<script src="assets/markets/terminal.js?v=desk2"></script>
 <script src="assets/markets/desks.js"></script>
 <script src="assets/markets/shocks.js"></script>
 <script src="assets/markets/replay.js"></script>

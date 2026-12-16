@@ -8,7 +8,7 @@
   const SEP="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm";
   const terms=["1M","3M","6M","1Y","2Y","3Y","5Y","7Y","10Y","20Y","30Y"];
   const currencies=["USD","JPY","GBP","CHF","IDR","SGD","CNY","AUD"];
-  const pairs=["USD/IDR","USD/SGD","EUR/USD","USD/JPY","GBP/USD","USD/CHF","USD/CNY","AUD/USD"];
+  const pairs=["USD/IDR","USD/SGD","EUR/USD","USD/JPY","GBP/USD","USD/CHF","USD/CNY","AUD/USD","EUR/CHF","EUR/JPY"];
   const relative=(rate,old)=>100*(rate/old-1);
   const cross=(row,pair)=>{
     const [a,b]=pair.split("/"),r=ccy=>ccy==="EUR"?1:row[currencies.indexOf(ccy)+1];
@@ -18,7 +18,7 @@
   const external=(url,name)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`;
   const date=(s,short=false)=>new Date(s+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:short?undefined:"numeric",timeZone:"UTC"});
   const fmtDate=d=>date(d,true);
-  const tags={yield:"Rates",fx:"Currencies",fed:"Fed",news:"News"};
+  const tags={spot:"Spot FX",fx:"Cross rates",yield:"Rates",fed:"Fed",news:"News"};
   function chartCard(title,sub,val,change,plot,foot){
     return `<article class="panel stack"><div class="between"><h2>${title}</h2><span class="small muted">${sub}</span></div><div class="row"><strong class="term-number">${val}</strong>${change}</div>${chart(plot)}<div class="small muted">${foot}</div></article>`;
   }
@@ -291,19 +291,25 @@
     const pair=pairs.find(p=>p.replace("/","").toLowerCase()===param);
     const [instrument,days]=param.split("-");
     const term=terms.find(t=>"us"+t.toLowerCase()===instrument)||["2s10s","5s30s","3m10y"].find(s=>s===instrument);
-    const page=pair?"fx":Object.hasOwn(tags,param)?param:"yield",key=page==="fx"?"fx":"tre";
+    const page=pair?"spot":Object.hasOwn(tags,param)?param:term||instrument==="curve"?"yield":"spot";
+    const key=page==="fx"||page==="spot"?"fx":"tre";
+    root.dataset.screen=page;
     const tools=document.getElementById("page-utility");
-    tools.innerHTML='<div class="tabs">'+Object.entries(tags).map(([k,t])=>`<button data-route="${k}" aria-pressed="${page===k}">${t}</button>`).join("")+"</div>";
+    tools.innerHTML='<div class="tabs">'+Object.entries(tags).map(([k,t])=>`<button data-route="${k}" aria-pressed="${page===k}">${t}</button>`).join("")+'<a href="#labs/options">Options</a><a href="#desks/credit">Credit</a><a href="#desks/commodities">Commodities</a></div>';
     tools.insertAdjacentHTML("beforeend",'<span class="feed-dates mono"></span>');
     tools.querySelectorAll("button").forEach(b=>b.onclick=()=>window.Markets.go("terminal",b.dataset.route));
-    const canUpdate=page==="yield"||page==="fx";
+    const canUpdate=page==="yield"||page==="fx"||page==="spot";
     root.className="terminal-screen";
     root.innerHTML=`<div id="tape"></div><div id="terminal-main"></div>${canUpdate?`<div class="between small feed-line"><span role="status" id="feed-msg" class="muted"></span><div class="row">${key==="tre"?`<input type="file" accept=".csv" hidden id="rate-file"><button class="plain" id="choose-file">Import CSV</button>`:""}<button id="refresh-data">Refresh data ↻</button></div></div>`:""}`;
     let dispose;
     function paint(){
       dispose?.();
-      root.querySelector("#tape").innerHTML=tape();
-      tools.querySelector(".feed-dates").textContent="Daily data   /   US "+fmtDate(db.tre.at(-1)[0])+"   FX "+fmtDate(db.fx.at(-1)[0]);
+      root.querySelector("#tape").innerHTML=page==="spot"?"":tape();
+      tools.querySelector(".feed-dates").textContent=page==="spot"?"ECB · "+date(db.fx.at(-1)[0])+"   /   Simulated quotes":"Daily data   /   US "+fmtDate(db.tre.at(-1)[0])+"   FX "+fmtDate(db.fx.at(-1)[0]);
+      if(page==="spot"){
+        dispose=window.Markets.spot(root.querySelector("#terminal-main"),{data:db.fx,bonds:db.tre,terms,cross,date,opening:pair,source:ECB});
+        return;
+      }
       dispose=({yield:rates,fx,news,fed})[page](root.querySelector("#terminal-main"),pair||term,parseInt(days,10));
     }
     paint();

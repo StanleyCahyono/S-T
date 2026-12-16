@@ -89,7 +89,7 @@
     voice:["Voice","Voice practice","Practice aloud, then copy a round to ChatGPT or Claude for feedback."]
   };
   const commands=[
-    ["YIELD","US Treasury yield curve","terminal/yield"],...["1M","3M","6M","1Y","2Y","3Y","5Y","7Y","10Y","20Y","30Y"].map(s=>[s,"US Treasury · "+s+" yield","terminal/us"+s.toLowerCase()]),...["USDIDR","EURUSD","USDJPY","GBPUSD","USDSGD","USDCHF","USDCNY","AUDUSD"].map(s=>[s,s.slice(0,3)+"/"+s.slice(3)+" · FX reference","terminal/"+s.toLowerCase()]),["FX","FX dashboard · currency crosses","terminal/fx"],["FED","FOMC projections & meeting pricing","terminal/fed"],
+    ["SPOT","FX quotes & market structure","terminal/spot"],["YIELD","US Treasury yield curve","terminal/yield"],...["1M","3M","6M","1Y","2Y","3Y","5Y","7Y","10Y","20Y","30Y"].map(s=>[s,"US Treasury · "+s+" yield","terminal/us"+s.toLowerCase()]),...["USDIDR","EURUSD","USDJPY","GBPUSD","USDSGD","USDCHF","USDCNY","AUDUSD","EURJPY","EURCHF"].map(s=>[s,s.slice(0,3)+"/"+s.slice(3)+" · FX reference","terminal/"+s.toLowerCase()]),["FX","Spot FX","terminal/spot"],["CROSS","Currency converter & history","terminal/fx"],["FED","FOMC projections & meeting pricing","terminal/fed"],
     ["BOND","Bond price & DV01","labs/bond"],["HIST","Historical market replay","replay"],["RISK","Exposure & correlation","labs/risk"],["MACRO","Economic machine","machine"],["NEWS","Market headlines","terminal/news"],
     ["DESK","Trading floor","desks"],["SHOCK","Market shock simulator","shocks"],["VOICE","Voice sessions","voice"],["LAB","All financial labs","labs"],
     ["CURVE","Yield curve simulator","labs/curve"],["OPT","Options & Greeks","labs/options"],["CARRY","Currency carry trade","labs/fx"],["MM","Market making","labs/making"],["CDS","Credit lab","labs/credit"],
@@ -125,7 +125,7 @@
     $("palette").innerHTML=icon(light?"M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z":"M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19");
     $("palette").title="Use "+(light?"dark":"light")+" theme";
     $("palette").setAttribute("aria-label",$("palette").title);
-    document.querySelector('meta[name="theme-color"]').content=light?"#ffffff":"#101113";
+    document.querySelector('meta[name="theme-color"]').content=light?"#ffffff":"#27282d";
   }
   function wireSearch(){
     const field=$("command"),box=$("matches");let current=0,hits=[];
@@ -158,7 +158,7 @@
     });
   }
   function start(){
-    $("nav").innerHTML=Object.entries(pages).map(([slug,[name,full]],i)=>`<a href="#${slug}" aria-keyshortcuts="${i+1}" title="${full} (${i+1})"><span aria-hidden="true" class="mono">0${i+1}</span>${name}</a>`).join("");
+    $("nav").innerHTML=Object.entries(pages).map(([slug,[name,full]],i)=>`<a href="#${slug}" aria-keyshortcuts="${i+1}" title="${full} (${i+1})">${name}</a>`).join("");
     $("palette").onclick=()=>{const theme=document.documentElement.dataset.theme==="light"?"dark":"light";document.documentElement.dataset.theme=theme;try{localStorage.setItem("markets.theme",theme)}catch{}palette()};
     palette();wireSearch();
     const clocks=[["uk","Europe/London"],["id","Asia/Jakarta"],["time","America/New_York"]].map(([id,timeZone])=>[$(id),new Intl.DateTimeFormat("en-GB",{timeZone,hourCycle:"h23",hour:"2-digit",minute:"2-digit",...id==="time"?{second:"2-digit"}:{}})]);
