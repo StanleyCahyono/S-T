@@ -13,7 +13,9 @@ _ap.add_argument("--root", default=os.path.normpath(os.path.join(os.path.dirname
 _ap.add_argument("--pages", default="")
 _args = _ap.parse_args()
 ROOT = os.path.join(os.path.abspath(_args.root), "")
-CSSV = "20261216m"
+CSSV = "20261216n"
+# pages other than Study animate between each other (cross-document view transitions; the styles are in style.css)
+VT = "<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>\n"
 STUDY_CSSV = "20261214m"  # Study's shell keeps its own version; bump only with a Study change
 STAMP_RE = re.compile(r'<span class="stamp">(Updated [^<]*)</span>')
 
@@ -55,7 +57,7 @@ def head(page, extra="", cssv=None):
 {THEME_BOOT}
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v={cssv or CSSV}">
-{extra}</head>
+{"" if page == "study" else VT}{extra}</head>
 '''
 
 def shell(page, stamp):

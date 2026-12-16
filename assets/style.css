@@ -388,7 +388,8 @@ details.sec:last-of-type,details.phase:last-of-type,details.note:last-of-type{bo
 .search input::placeholder{color:var(--muted)}
 .switch{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:600;cursor:pointer;height:44px}
 .switch input{width:1.15rem;height:1.15rem;accent-color:var(--pri)}
-.btn{height:44px;padding:0 1rem;border-radius:12px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font-size:.875rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.btn{height:44px;padding:0 1rem;border-radius:12px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font-size:.875rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+body:not([data-page="study"]) .btn:active{transform:scale(.97)}  /* Study keeps its own behaviour */
 .btn:hover{border-color:var(--mark)}
 .btn:active{background:var(--soft)}
 .btn.pri{background:var(--pri);border-color:var(--pri);color:var(--panel)}
@@ -822,9 +823,7 @@ a.rc-top:hover{text-decoration:none;box-shadow:inset 0 0 0 1px var(--pri)}
 .rc-sub a{transition:color .2s}
 @media (max-width:1179px){.toc.has-ind{position:relative}}
 @media (min-width:1180px){#rc-nav .rc-ind{border-radius:9px}}
-/* feedback: presses, row hover, the save state settling, the editor arriving */
-#rc-view .btn,#rc-dlg .btn,.rc-today .btn{transition:border-color .15s,background .15s,transform .1s}
-#rc-view .btn:active,#rc-dlg .btn:active,.rc-today .btn:active{transform:scale(.97)}
+/* feedback: row hover, the save state settling, the editor arriving (button presses and ticks are site-wide) */
 #rc-view tbody tr{transition:background-color .15s}
 #rc-view tbody tr:hover{background:var(--soft)}
 #rc-view .tag{transition:background-color .2s,color .2s}
@@ -833,8 +832,6 @@ a.rc-top:hover{text-decoration:none;box-shadow:inset 0 0 0 1px var(--pri)}
 #rc-dlg[open]::backdrop{animation:rc-fade .2s ease-out}
 @keyframes rc-dlg-in{from{opacity:0;transform:translateY(8px) scale(.98)}}
 @keyframes rc-fade{from{opacity:0}}
-.rc-today .checks input[type=checkbox]:checked,#rc-view .checks input[type=checkbox]:checked{animation:rc-tick .22s cubic-bezier(.16,1,.3,1)}
-@keyframes rc-tick{from{transform:scale(.82)}}
 /* funnel: each step gets a share-of-identified bar */
 .rc-fb{display:block;height:4px;margin-top:.45rem;border-radius:3px;background:var(--soft);overflow:hidden}
 .rc-fb i{display:block;height:100%;border-radius:3px;background:var(--pri)}
@@ -856,3 +853,16 @@ a.rc-top:hover{text-decoration:none;box-shadow:inset 0 0 0 1px var(--pri)}
 .rc-tl-axis span{position:absolute;top:0;font-size:.6875rem;font-weight:600;color:var(--muted);padding-left:3px;border-left:1px solid var(--rule);line-height:1.2rem}
 .rc-tl-key{margin:.4rem 0 0}
 .rc-tl-key i{border-radius:3px}
+
+/* ---------- page to page: the rail stays put, the current-page highlight slides to the new page, the content cross-fades.
+   Pages opt in with an inline @view-transition rule (restyle.py); Study does not, so Study is unaffected. */
+@media (prefers-reduced-motion:no-preference){
+  .rail{view-transition-name:rail}
+  .top{view-transition-name:topbar}
+  .rail nav a[aria-current="page"]{view-transition-name:rail-on}
+  ::view-transition-old(root){animation:vt-out .16s ease-in both}
+  ::view-transition-new(root){animation:vt-in .3s cubic-bezier(.16,1,.3,1) both}
+  ::view-transition-group(rail-on){animation-duration:.38s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}

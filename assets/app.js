@@ -248,6 +248,58 @@
     return h + "</tbody></table>";
   }
 
+  // ---- motion: each page settles in once, and charts draw from their baseline the first time they are on screen.
+  // Everything is fully visible by default; animations only run "from" a state, and none run with reduced motion.
+  var RM = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var EASE = "cubic-bezier(.16,1,.3,1)";
+  function canMove() { return !RM.matches && typeof Element.prototype.animate === "function"; }
+  var MINE = "#rc-view, .rc-today";  // recruit.js animates its own parts
+  function anim(el, frames, o) { try { return el.animate(frames, Object.assign({ easing: EASE, fill: "backwards" }, o)); } catch (e) { return null; } }
+  function drawChart(root) {
+    if (root.matches(".bar")) { var i = $("i", root); if (i) { i.style.transformOrigin = "left center"; anim(i, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 700 }); } return; }
+    if (root.matches(".road")) {
+      $$(".track i", root).forEach(function (i, k) { i.style.transformOrigin = "left center"; anim(i, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 900, delay: 120 + k * 90 }); });
+      $$(".pin", root).forEach(function (p) { anim(p, [{ opacity: 0, translate: "0 4px" }, { opacity: 1, translate: "0 0" }], { duration: 300, delay: 700 }); });
+      return;
+    }
+    if (root.matches(".ring")) { var v = $(".rv", root); if (v) { var full = v.getAttribute("stroke-dasharray") || ""; anim(v, [{ strokeDasharray: "0 " + (full.split(" ")[1] || 214) }, { strokeDasharray: full }], { duration: 800, delay: 150 }); } return; }
+    if (root.matches(".heat")) { $$(".wk", root).forEach(function (w, k) { anim(w, [{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: Math.min(k * 28, 420) }); }); return; }
+    var svg = root.matches("svg") ? root : $("svg", root); if (!svg) return;
+    var bars = $$("path.bar", svg);
+    if (bars.length) { bars.forEach(function (b, k) { b.style.transformBox = "fill-box"; b.style.transformOrigin = "50% 100%"; anim(b, [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 650, delay: Math.min(k * 35, 350) }); }); return; }
+    var shapes = $$(".rarea, .rline, .rlast", svg);
+    if (shapes.length) {
+      var rings = $$(".rg", svg).filter(function (g) { return g.tagName.toLowerCase() === "polygon"; }), outer = rings[rings.length - 1];
+      var b0 = outer ? outer.getBBox() : svg.getBBox(), o = (b0.x + b0.width / 2) + "px " + (b0.y + b0.height / 2) + "px";
+      shapes.forEach(function (s) { s.style.transformBox = "view-box"; s.style.transformOrigin = o; anim(s, [{ transform: "scale(.4)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: 750, delay: 100 }); });
+      return;
+    }
+    anim(svg, [{ clipPath: "inset(-12px 100% -12px -12px)" }, { clipPath: "inset(-12px -12px -12px -12px)" }], { duration: 900, delay: 80 });
+  }
+  function reveal(page) {
+    if (!canMove() || page === "recruiting") return;
+    var main = $("#main"); if (!main) return;
+    var vh = window.innerHeight || 800;
+    // the blocks on the first screen arrive in reading order
+    var SEL = ".pagehead, .card, .tile, .motiv, .month, details.sec, .strip a, .prow, .tw";
+    var blocks = $$(SEL, main).filter(function (el) {
+      if (el.closest(MINE)) return false;
+      var up = el.parentElement && el.parentElement.closest(SEL); if (up && main.contains(up)) return false;
+      var r = el.getBoundingClientRect(); return r.height > 0 && r.top < vh;
+    }).slice(0, 14);
+    blocks.forEach(function (el, k) { anim(el, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: k * 35 }); });
+    // charts draw when they first come into view
+    var charts = $$(".plot, .tile .spark, .ring, .road, .heat, .bar", main).filter(function (el) { return !el.closest(MINE) && !(el.matches(".bar") && el.closest(".plot")); });
+    if (!("IntersectionObserver" in window)) { charts.forEach(drawChart); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); drawChart(e.target); } }); }, { threshold: 0.25 });
+    charts.forEach(function (c) { io.observe(c); });
+  }
+  // a tick lands with a small press, wherever it is
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!canMove() || !t || t.type !== "checkbox" || !t.checked || !t.closest(".checks")) return;
+    anim(t, [{ transform: "scale(.8)" }, { transform: "scale(1)" }], { duration: 260 });
+  });
+
   // ---- side nav: mark the section in view, open a closed section on arrival
   function spy() {
     var links = $$(".toc:not(#rc-nav) a"); if (!links.length) return;  // Recruiting marks its own section list
@@ -1192,6 +1244,7 @@
     if (window.ST_RECRUIT) window.ST_RECRUIT.start(page);
     dressTables(document);
     spy(); openHash();
+    reveal(page);
   }
   var begun = false;
   function once() { if (!begun) { begun = true; start(); } }
