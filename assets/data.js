@@ -670,6 +670,12 @@ window.TRACKER = {
    "score": 70,
    "note": "Seventh attempt; all seven runs today between 67 and 72",
    "run": 7
+  },
+  {
+   "day": "16 Dec",
+   "score": 69,
+   "note": "First attempt",
+   "run": 1
   }
  ],
  "eighty": [
