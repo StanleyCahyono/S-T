@@ -1009,7 +1009,9 @@ window.TRACKER = {
    "p": "80%",
    "resolves": "31 Jan 2027",
    "outcome": "Open",
-   "updates": []
+   "updates": [
+    "16 Dec 2026 (discussion): case for: Trump approved Nvidia H20 (2025) and H200 (Dec 2025) sales to China in exchange for a revenue cut, and the 10 Jan truce expiry forces a negotiation. Case against: the only source is Beijing's readout, Washington still sounds hawkish, and the window is six weeks over the holidays. Still to decide: whether a Trump social media post counts as official. Original 80% stands."
+   ]
   },
   {
    "made": "16 Dec 2026",
@@ -1017,7 +1019,9 @@ window.TRACKER = {
    "p": "75%",
    "resolves": "Mid-Jan 2027, when November data is released",
    "outcome": "Open",
-   "updates": []
+   "updates": [
+    "16 Dec 2026 (discussion): for: November's tech selloff was bigger than October's (Nasdaq -3.8%, tech sector -9.8%, Nvidia about -26%, Jensen Huang resigned 12 Nov), and October's double-digit chip fall came with foreign net selling of US equities. Against: falling prices do not show who sold, and retail investors made a record opening bid for Nvidia on 12 Nov. Original 75% stands."
+   ]
   }
  ],
  "skills": [
