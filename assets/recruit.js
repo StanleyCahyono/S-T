@@ -956,7 +956,7 @@
   function todayCard() {
     var dash = $(".dash"); if (!dash) return;
     var sec = $("#rc-today");
-    if (!sec) { sec = document.createElement("section"); sec.className = "card s12 rc-today"; sec.id = "rc-today"; sec.setAttribute("aria-labelledby", "h-rc"); var mot = $(".motiv", dash); dash.insertBefore(sec, mot || dash.children[2] || null); }
+    if (!sec) { sec = document.createElement("section"); sec.className = "card s12 rc-today"; sec.id = "rc-today"; sec.setAttribute("aria-labelledby", "h-rc"); var rh = $("#h-reason", dash), at = rh && rh.closest("section"); dash.insertBefore(sec, at || null); }
     var w = windowAt(today), start = outreachStart(), before = start && today < start;
     var pub = publicSteps(), overdue = [], dueToday = [];
     pub.forEach(function (x) {
