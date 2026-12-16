@@ -128,7 +128,9 @@ with sync_playwright() as p:
         check(e["where"] in card, day + " Today: window is " + e["where"])
         if "prep" in e: check(len(pg.query_selector_all("#rc-prep li")) == e["prep"], day + " Today: %d preparation tasks" % e["prep"])
         if "week" in e: check(bool(pg.query_selector("#rc-week")) == e["week"], day + " Today: weekly targets " + ("shown" if e["week"] else "hidden"))
-        if "notice" in e: check(pg.is_visible("#notice") == e["notice"], day + " Today: finals notice " + ("shown" if e["notice"] else "expired"))
+        if "notice" in e:  # the daily update moves the notice window, so read it from data.js rather than hard-coding it
+            nf, nu = pg.evaluate("[window.TRACKER.noticeFrom, window.TRACKER.noticeUntil]"); want = bool(nf and nu and nf <= day <= nu)
+            check(pg.is_visible("#notice") == want, day + " Today: finals notice " + ("shown" if want else "hidden") + " (window %s to %s)" % (nf, nu))
         if "phase" in e: check(text(pg, "#hero-phase").startswith(e["phase"]), day + " Today: hero shows " + e["phase"] + " (" + text(pg, "#hero-phase") + ")")
         if "also" in e: check(e["also"] in text(pg, "#hero-when"), day + " Today: overlap noted")
         if "days" in e: check(text(pg, "#hero-days") == e["days"], day + " Today: countdown " + e["days"])

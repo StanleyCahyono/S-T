@@ -728,7 +728,7 @@ a.btn{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}
 .fld .hint,.form>.hint{font-size:.78rem;color:var(--muted);margin:0 0 .35rem}
 .fld .req{font-weight:500;color:var(--muted);font-size:.72rem}
 .rc-count{margin:.2rem 0 .6rem}
-@media (min-width:641px){.rc-table td:first-child{min-width:12rem}.rc-table th,.rc-table td{padding-left:.7rem;padding-right:.7rem}}
+@media (min-width:641px){.rc-table td:first-child{min-width:12rem}.rc-table th,.rc-table td{padding-left:.45rem;padding-right:.45rem}.rc-table th:first-child,.rc-table td:first-child{padding-left:.9rem}}
 td .fine,td .due{display:block;font-weight:500}
 .due{color:var(--orangei);font-weight:700;font-size:.8125rem}
 td.late{color:var(--orangei);font-weight:700}
@@ -810,3 +810,49 @@ a.rc-top:hover{text-decoration:none;box-shadow:inset 0 0 0 1px var(--pri)}
 #rc-dlg input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--pri)}
 #rc-dlg .row .sp{flex:1}
 @media (max-width:620px){#rc-dlg .form{grid-template-columns:minmax(0,1fr)}#rc-dlg{padding:18px 16px 16px}}
+
+/* ---------- Recruiting: motion and the schedule strip */
+/* one highlight slides between tabs (section list and sub-tabs); the links keep their own text colours */
+.rc-sub.has-ind{position:relative}
+.has-ind>a{position:relative;z-index:0}
+.has-ind>a.on,.has-ind>a[aria-current="page"]{z-index:2;background:transparent!important;box-shadow:none!important}
+.rc-ind{position:absolute;left:0;top:0;z-index:1;pointer-events:none;border-radius:999px;background:var(--ink)}
+.rc-ind[hidden]{display:none}
+.rc-ind.anim{transition:transform .34s cubic-bezier(.16,1,.3,1),width .34s cubic-bezier(.16,1,.3,1),height .34s cubic-bezier(.16,1,.3,1)}
+.rc-sub a{transition:color .2s}
+@media (max-width:1179px){.toc.has-ind{position:relative}}
+@media (min-width:1180px){#rc-nav .rc-ind{border-radius:9px}}
+/* feedback: presses, row hover, the save state settling, the editor arriving */
+#rc-view .btn,#rc-dlg .btn,.rc-today .btn{transition:border-color .15s,background .15s,transform .1s}
+#rc-view .btn:active,#rc-dlg .btn:active,.rc-today .btn:active{transform:scale(.97)}
+#rc-view tbody tr{transition:background-color .15s}
+#rc-view tbody tr:hover{background:var(--soft)}
+#rc-view .tag{transition:background-color .2s,color .2s}
+.rc-state{transition:color .25s}
+#rc-dlg[open]{animation:rc-dlg-in .26s cubic-bezier(.16,1,.3,1)}
+#rc-dlg[open]::backdrop{animation:rc-fade .2s ease-out}
+@keyframes rc-dlg-in{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes rc-fade{from{opacity:0}}
+.rc-today .checks input[type=checkbox]:checked,#rc-view .checks input[type=checkbox]:checked{animation:rc-tick .22s cubic-bezier(.16,1,.3,1)}
+@keyframes rc-tick{from{transform:scale(.82)}}
+/* funnel: each step gets a share-of-identified bar */
+.rc-fb{display:block;height:4px;margin-top:.45rem;border-radius:3px;background:var(--soft);overflow:hidden}
+.rc-fb i{display:block;height:100%;border-radius:3px;background:var(--pri)}
+/* schedule strip: the networking plan from December to August, with today marked */
+.rc-tl{position:relative;padding:22px 0 0;margin:0 0 1.1rem}
+.rc-tl-track{position:relative;height:30px;border-radius:9px;overflow:hidden;background:var(--soft)}
+.rc-tl-track span{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 .55rem;box-shadow:inset -2px 0 0 var(--panel);overflow:hidden}
+.rc-tl-track span.r{justify-content:flex-end}
+.rc-tl-track b{font-size:.75rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-tl-track .k-prep,.rc-tl-key .k-prep{background:var(--rule);color:var(--muted)}
+.rc-tl-track .k-out,.rc-tl-key .k-out{background:var(--aquat);color:var(--aquai)}
+.rc-tl-track .k-chat,.rc-tl-key .k-chat{background:var(--prit);color:var(--pri)}
+.rc-tl-now{position:absolute;top:0;height:56px;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);pointer-events:none}
+.rc-tl-now.start{transform:none;align-items:flex-start}
+.rc-tl-now.end{transform:translateX(-100%);align-items:flex-end}
+.rc-tl-now b{font-size:.6875rem;font-weight:800;line-height:1;color:var(--ink);margin:0 0 5px}
+.rc-tl-now i{flex:1;width:2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--panel)}
+.rc-tl-axis{position:relative;height:1.2rem;margin-top:.35rem}
+.rc-tl-axis span{position:absolute;top:0;font-size:.6875rem;font-weight:600;color:var(--muted);padding-left:3px;border-left:1px solid var(--rule);line-height:1.2rem}
+.rc-tl-key{margin:.4rem 0 0}
+.rc-tl-key i{border-radius:3px}

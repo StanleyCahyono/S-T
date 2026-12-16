@@ -250,13 +250,13 @@
 
   // ---- side nav: mark the section in view, open a closed section on arrival
   function spy() {
-    var links = $$(".toc a"); if (!links.length) return;
+    var links = $$(".toc:not(#rc-nav) a"); if (!links.length) return;  // Recruiting marks its own section list
     var map = {}; links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
     var targets = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
     function pick() {
       var best = targets[0];
       targets.forEach(function (el) { if (!el.classList.contains("hide") && el.getBoundingClientRect().top < 130) best = el; });
-      links.forEach(function (a) { a.classList.toggle("on", best && a === map[best.id]); });
+      links.forEach(function (a) { a.classList.toggle("on", !!best && a === map[best.id]); });
     }
     var tick = false;
     window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(function () { pick(); tick = false; }); } }, { passive: true });

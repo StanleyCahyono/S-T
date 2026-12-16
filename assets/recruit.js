@@ -21,6 +21,46 @@
   function rel(s) { var n = daysBetween(today, s); return n === 0 ? "today" : n === 1 ? "tomorrow" : n === -1 ? "yesterday" : n > 0 ? "in " + n + " days" : -n + " days ago"; }
   function newId(p) { var a = new Uint8Array(6); crypto.getRandomValues(a); return p + "-" + Array.prototype.map.call(a, function (b) { return b.toString(16).padStart(2, "0"); }).join(""); }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many || one + "s"); }
+  // ------------------------------------------------------------------ motion: continuity between views, bars and the schedule drawing in
+  // Content is fully visible by default; every animation only runs "from" a state, so a failed script leaves the page readable.
+  var RM = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var EASE = "cubic-bezier(.16,1,.3,1)";
+  function motionOK() { return !RM.matches && typeof Element !== "undefined" && typeof Element.prototype.animate === "function"; }
+  function geo(group, el) {
+    var g = group.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { x: r.left - g.left + group.scrollLeft - group.clientLeft, y: r.top - g.top + group.scrollTop - group.clientTop, w: r.width, h: r.height };
+  }
+  function place(ind, p) { ind.style.width = p.w + "px"; ind.style.height = p.h + "px"; ind.style.transform = "translate(" + p.x + "px," + p.y + "px)"; }
+  // A single highlight that slides from the previous tab to the current one.
+  function pill(group, sel, from) {
+    if (!group) return null;
+    var on = $(sel, group), ind = $(".rc-ind", group);
+    if (!on) { if (ind) ind.hidden = true; return null; }
+    if (!ind) { ind = document.createElement("span"); ind.className = "rc-ind"; ind.setAttribute("aria-hidden", "true"); group.insertBefore(ind, group.firstChild); group.classList.add("has-ind"); }
+    ind.hidden = false; ind.classList.remove("anim");
+    var to = geo(group, on);
+    if (from && motionOK() && (Math.abs(from.x - to.x) > 1 || Math.abs(from.y - to.y) > 1)) { place(ind, from); void ind.offsetWidth; ind.classList.add("anim"); }
+    place(ind, to);
+    return to;
+  }
+  function enter(el, dx, dy) {
+    if (!motionOK() || !el) return;
+    el.animate([{ opacity: 0, transform: "translate(" + dx + "px," + dy + "px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: EASE });
+  }
+  function growBars(scope) {
+    if (!motionOK() || !scope) return;
+    $$(".bar i, .rc-fb i", scope).forEach(function (i, k) {
+      i.style.transformOrigin = "left center";
+      i.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 700, delay: Math.min(k * 40, 280), easing: EASE, fill: "backwards" });
+    });
+  }
+  function drawTimeline(scope) {
+    var tl = scope && $(".rc-tl", scope); if (!tl || !motionOK()) return;
+    $(".rc-tl-track", tl).animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 750, easing: EASE, fill: "backwards" });
+    var now = $(".rc-tl-now", tl);
+    if (now) now.animate([{ opacity: 0, translate: "0 -6px" }, { opacity: 1, translate: "0 0" }], { duration: 320, delay: 480, easing: EASE, fill: "backwards" });
+  }
+
   function link(href, text, ext) { return '<a href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + esc(text) + (ext ? ST.ARROW : "") + "</a>"; }
   function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
   function byId(list) { var m = {}; (list || []).forEach(function (x) { m[x.id] = x; }); return m; }
@@ -473,16 +513,32 @@
     if (!SECTIONS.some(function (s) { return s[0] === sec; })) sec = "opportunities";
     return { sec: sec, sub: sub };
   }
+  var LAST = null, NAVGEO = null, WAS_LOCKED = null;
+  function secIdx(s) { for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i][0] === s) return i; return 0; }
+  function subGeo() { var g = $("#rc-view .rc-sub"), on = g && $('[aria-current="page"]', g); return on ? geo(g, on) : null; }
   function pageRender(keepScroll) {
     var root = $("#rc-view"); if (!root) return;
-    var r = route();
+    var r = route(), prev = LAST; LAST = r;
+    var sameSec = prev && prev.sec === r.sec, oldSub = sameSec && !keepScroll ? subGeo() : null, oldTabs = $$("#rc-view .rc-sub a").map(function (a) { return a.getAttribute("href"); });
     $$("#rc-nav a").forEach(function (a) { var on = a.getAttribute("href") === "#" + r.sec; if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); a.classList.toggle("on", on); });
-    var y = window.scrollY;
+    var y = window.scrollY, locked = needUnlock();
     var html = ({ opportunities: viewOpps, networking: viewNetworking, firms: viewFirms, applications: viewApps, interviews: viewInterviews })[r.sec](r.sub);
     root.innerHTML = html;
     document.title = (SECTIONS.filter(function (s) { return s[0] === r.sec; })[0][1]) + " · Recruiting · Recruiting tracker";
     ST.dressTables(root); wireUnlock(root); wire(root, r);
     if (keepScroll) window.scrollTo(0, y);
+    // Continuity: the section highlight slides, and new content arrives from the direction you moved.
+    NAVGEO = pill($("#rc-nav"), 'a[aria-current="page"]', keepScroll ? null : NAVGEO);
+    pill($(".rc-sub", root), '[aria-current="page"]', oldSub);
+    var unlockedNow = WAS_LOCKED === true && !locked; WAS_LOCKED = locked;
+    if (!keepScroll && prev && (prev.sec !== r.sec || prev.sub !== r.sub)) {
+      if (!sameSec) enter(root, 0, secIdx(r.sec) > secIdx(prev.sec) ? 10 : -10);
+      else {
+        var a = oldTabs.indexOf("#" + r.sec + (prev.sub ? "/" + prev.sub : "")), b = oldTabs.indexOf("#" + r.sec + (r.sub ? "/" + r.sub : ""));
+        enter(root, a >= 0 && b >= 0 ? (b > a ? 14 : -14) : b < 0 ? 14 : -14, 0);
+      }
+    } else if (unlockedNow) enter(root, 0, 8);
+    if (!keepScroll || unlockedNow) { growBars(root); drawTimeline(root); }
   }
   function needUnlock() { return !PS.data; }
   function lockBar() {
@@ -603,9 +659,29 @@
   }
 
   // ---------------------------------------------------------------- Networking
+  // The whole schedule as one strip, so where today sits is visible at a glance. The table below carries the same facts.
+  function scheduleStrip() {
+    var ws = windows(); if (!ws.length) return "";
+    var first = ws[0].d, last = ws[ws.length - 1].e, t0 = +fromIso(first), t1 = +fromIso(addDays(last, 1)), span = t1 - t0;
+    var pos = function (s) { return Math.max(0, Math.min(100, 100 * (+fromIso(s) - t0) / span)); };
+    var kind = function (x) { return x.chats ? "chat" : x.outreach ? "out" : "prep"; };
+    var cur = windowAt(today);
+    var h = '<div class="rc-tl"><div class="rc-tl-track" aria-hidden="true">' + ws.map(function (x) {
+      var l = pos(x.d), wd = pos(addDays(x.e, 1)) - l;
+      var mine = cur && cur.id === x.id, right = mine && (pos(today) - l) / wd < 0.6;  // keep the label clear of the today line
+      return '<span class="k-' + kind(x) + (mine ? " on" : "") + (right ? " r" : "") + '" style="left:' + l.toFixed(2) + "%;width:" + wd.toFixed(2) + '%" title="' + esc(x.name + ", " + range(x.d, x.e)) + '">' + (wd >= 14 ? "<b>" + esc(x.name) + "</b>" : "") + "</span>";
+    }).join("") + "</div>";
+    if (today >= first && today <= last) { var p = pos(today); h += '<span class="rc-tl-now' + (p < 6 ? " start" : p > 94 ? " end" : "") + '" style="left:' + p.toFixed(2) + '%" aria-hidden="true"><b>Today</b><i></i></span>'; }
+    var d = fromIso(first), ax = "";
+    while (+d < t1) { ax += '<span style="left:' + pos(iso(d)).toFixed(2) + '%">' + MONTHS[d.getMonth()] + "</span>"; d = new Date(d.getFullYear(), d.getMonth() + 1, 1); }
+    h += '<div class="rc-tl-axis" aria-hidden="true">' + ax + "</div>";
+    h += '<p class="key rc-tl-key"><span><i class="k-prep"></i>Prepare, no cold outreach</span><span><i class="k-out"></i>Outreach</span><span><i class="k-chat"></i>Coffee chats with monthly targets</span></p></div>';
+    return h;
+  }
   function scheduleBlock(withCounts) {
     var w = windowAt(today), months = targetMonths();
     var h = '<section class="card"><div class="head"><h2>Schedule</h2><p class="sub">' + (w ? esc(w.name) + ", " + esc(range(w.d, w.e)) : today < (windows()[0] || {}).d ? "Starts " + esc(fmt(windows()[0].d)) : "The 2027 schedule has ended") + "</p></div>";
+    h += scheduleStrip();
     h += '<div class="tw"><table><thead><tr><th>When</th><th>Focus</th><th>Target</th>' + (withCounts ? "<th>Completed</th>" : "") + "</tr></thead><tbody>" + windows().map(function (x) {
       var tgt = x.chats ? x.chats[0] + " to " + x.chats[1] + " completed coffee chats a month" + (x.bw ? "; " + x.bw[0] + " to " + x.bw[1] + " with Bridgewater by " + fmt(x.e) : "") : x.outreach ? "Outreach; no chat target" : "No cold outreach";
       var c = "";
@@ -627,7 +703,7 @@
     var agreed = uniq(cv.filter(function (c) { return c.status !== "Cancelled"; }).map(function (c) { return c.contact; }));
     var spoke = uniq(cv.filter(held).map(function (c) { return c.contact; }));
     var n = { identified: list.length, emailed: list.filter(function (p) { return p.contacted; }).length, replied: list.filter(function (p) { return p.replied; }).length, agreed: agreed.length, spoke: spoke.length };
-    return '<ul class="rc-funnel" aria-label="People at each step">' + [["Identified", n.identified], ["Emailed", n.emailed], ["Responded", n.replied], ["Agreed to talk", n.agreed], ["Spoke with", n.spoke]].map(function (x) { return "<li><b>" + x[1] + "</b><span>" + x[0] + "</span></li>"; }).join("") + "</ul>";
+    return '<ul class="rc-funnel" aria-label="People at each step">' + [["Identified", n.identified], ["Emailed", n.emailed], ["Responded", n.replied], ["Agreed to talk", n.agreed], ["Spoke with", n.spoke]].map(function (x) { return "<li><b>" + x[1] + "</b><span>" + x[0] + '</span><span class="rc-fb" aria-hidden="true"><i style="width:' + (n.identified ? Math.round(100 * x[1] / n.identified) : 0) + '%"></i></span></li>'; }).join("") + "</ul>";
   }
   function viewNetworking(sub) {
     var h = lockBar();
@@ -920,6 +996,7 @@
     window.addEventListener("hashchange", function () { pageRender(false); window.scrollTo(0, 0); });
     onChange(function () { pageRender(true); });
     pageRender(false);
+    var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { NAVGEO = pill($("#rc-nav"), 'a[aria-current="page"]', null); pill($("#rc-view .rc-sub"), '[aria-current="page"]', null); }, 80); });
     boot();
   }
 
@@ -953,6 +1030,7 @@
     if (wt) return { t: wt.t.t + (wt.n > 1 ? " (" + wt.n + " this week)" : ""), href: "recruiting.html#networking" };
     return null;
   }
+  var TODAY_GROWN = false;
   function todayCard() {
     var dash = $(".dash"); if (!dash) return;
     var sec = $("#rc-today");
@@ -991,6 +1069,7 @@
     h += blocks.map(function (b) { return '<div><h3>' + esc(b[0]) + "</h3>" + (b[1].length ? '<ul class="rc-mini">' + b[1].join("") + "</ul>" : '<p class="fine">' + esc(b[2]) + "</p>"); }).join("</div>") + "</div>";
     h += "</div>" + (PS.data ? "" : '<p class="fine">Contacts, conversations and applications are encrypted. <a href="recruiting.html#networking">Unlock in Recruiting</a> and tick "Keep unlocked on this device" to see them here.</p>');
     sec.innerHTML = h;
+    if (!TODAY_GROWN && $(".bar i", sec)) { TODAY_GROWN = true; growBars(sec); }
     var ul = $("#rc-prep", sec);
     if (ul) prepTasks.forEach(function (t) {
       var item = { id: w.id + ":" + t.id, t: w.id + ":" + t.id };
