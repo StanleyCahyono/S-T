@@ -411,9 +411,6 @@ body[data-page=terminal]>footer{margin-top:4px;max-width:none;padding:8px 10px}
 /* The source and timestamp are independent for each currency pair. */
 .yf-strip{display:flex;align-items:center;justify-content:flex-end;gap:9px;color:var(--muted);font:11px "Segoe UI",Arial,sans-serif;white-space:nowrap}
 .yf-strip select,.yf-strip button{font:inherit;color:var(--text);padding:2px 5px;background:var(--panel);border:1px solid var(--edge)}
-.yf-state::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);margin-right:5px;vertical-align:1px}
-.yf-state[data-ready="true"]::before{background:var(--up)}
-.yf-sim{border-left:1px solid var(--edge);padding-left:8px}
 .fx-instrument .fx-size{grid-template-columns:auto 1fr 1fr;gap:4px}
 .fx-instrument .fx-size span:nth-child(2){text-align:center;font-size:inherit;color:var(--text)}
 .fx-instrument[data-src=Stale] .fx-pair span:first-child{color:var(--amber)}
@@ -424,7 +421,6 @@ body[data-page=terminal]>footer{margin-top:4px;max-width:none;padding:8px 10px}
 }
 @media(max-width:900px){
  .yf-strip{justify-content:space-between;gap:5px;flex-wrap:wrap}
- .yf-sim{padding-left:0;border:none}
 }
 @media(max-width:490px){
  .yf-strip{font-size:10px}.yf-strip select{max-width:109px}.fx-grip>.fx-stamp{font-size:9px;letter-spacing:0}

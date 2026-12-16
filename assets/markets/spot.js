@@ -96,19 +96,11 @@ window.Markets.spot = function spot(host,config){
   const tools=document.querySelector(".feed-dates");
   tools.innerHTML=`<div class="yf-strip">
     <select aria-label="Quote feed"><option value="stream">Yahoo Finance</option><option value="local">yfinance · local</option><option value="ecb">ECB daily</option></select>
-    <span class="yf-state"></span>
     <button type="button" class="yf-resume" hidden>Resume</button>
-    <span class="yf-sim">Simulated bid / offer</span>
   </div>`;
-  const statusLabel=tools.querySelector(".yf-state"),resume=tools.querySelector(".yf-resume");
+  const resume=tools.querySelector(".yf-resume");
   const selector=tools.querySelector("select");
   function feedState(){
-    const n=instruments.filter(fresh).length;
-    const rate=mode==="local"?"recent":"updating";
-    const fallback=state==="offline"?(mode==="local"?"Local feed offline":"Reconnecting"):state==="paused"?"Paused":state==="connecting"?"Connecting":state==="open"?(instruments.some(p=>p.tick)?"Quotes stale":"Waiting for ticks"):"ECB daily";
-    statusLabel.dataset.ready=follow&&mode!=="ecb"&&n>0?"true":"false";
-    statusLabel.textContent=mode==="ecb"||!follow?"ECB · "+date(data[asOf][0]):n?`${n}/${instruments.length} ${rate} · UTC`:fallback+" · UTC";
-    statusLabel.title="Yahoo times are in UTC. ECB prices are dated daily reference rates. If a symbol stops updating, its last price is marked stale.";
     resume.hidden=mode==="ecb"||follow;
     $(".fx-local-help").hidden=mode!=="local";
     $(".fx-now").textContent=mode==="ecb"?"Latest":"Resume feed";
