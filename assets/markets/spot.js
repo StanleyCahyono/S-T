@@ -17,8 +17,23 @@ window.Markets.spot = function spot(host,config){
   let selected=Math.max(0,instruments.findIndex(p=>p.pair===opening)),side=1,asOf=last,amount=1e6;
   let seriesMode="mid",tableMode="prices",windowSize=10,sortKey=0,sortAsc=true,filter="";
   const cur=()=>instruments[selected];
-  // Integer tenths of a pip keep the displayed midpoint exactly between bid and offer.
-  const price=(p,direction,i=asOf)=>(Math.round(p.series[i]*p.scale)+direction*Math.round(p.width*5))/p.scale;
+  let mode="stream",follow=true,state="connecting",disconnect,refreshTimer,monitor,closed=false;
+  let preferTicks=true;
+  const utc=time=>new Date(time).toISOString().slice(11,19);
+  const when=time=>new Date(time).toISOString().slice(0,19).replace("T"," ");
+  const label=()=>mode==="local"?"yfinance 1m":"Yahoo";
+  const current=p=>follow&&mode!=="ecb"?p.tick:null;
+  const fresh=p=>state==="open"&&p.tick&&Date.now()-p.tick.time<(mode==="local"?180000:120000);
+  const sourceName=p=>current(p)?(fresh(p)?(mode==="local"?"YF 1m":"Yahoo"):"Stale"):"ECB";
+  const quoteDay=p=>current(p)?when(p.tick.time):data[asOf][0];
+  const quoteChange=p=>current(p)?p.tick.pct:p.changes[asOf];
+  const shift=p=>Number.isFinite(quoteChange(p))?change(quoteChange(p)):'<span class="muted">—</span>';
+  const sourceTime=p=>current(p)?(Date.now()-p.tick.time>86400000?day(quoteDay(p).slice(0,10)):utc(p.tick.time)):day(data[asOf][0]);
+  const activeTicks=()=>follow&&mode!=="ecb"&&preferTicks&&cur().ticks?.length>0;
+  for(const p of instruments)p.ticks=[];
+  // The last Yahoo print anchors the simulated spread. Explicit row indexes
+  // always mean ECB history, even when live data is flowing.
+  const price=(p,direction,i)=>(Math.round((i===undefined&&current(p)?p.tick.price:p.series[i??asOf])*p.scale)+direction*Math.round(p.width*5))/p.scale;
   const number=(p,value)=>fmt(value,p.dp);
   const digits=(p,direction)=>{
     const full=number(p,price(p,direction)),cut=full.length-(p.dp===1?4:3);
@@ -28,10 +43,11 @@ window.Markets.spot = function spot(host,config){
   const pairOptions=instruments.map((p,i)=>`<option value="${i}">${p.code}</option>`).join("");
   host.className="fx-work";
   host.innerHTML=`<section aria-label="Indicative spot prices" class="fx-rack"></section>
+    <div class="fx-local-help" hidden>Personal Python feed · Run <code>uv run tools/markets/quotes.py</code> from the repository on this machine. The helper reads one-minute bars on port 47865. <a href="https://github.com/StanleyCahyono/S-T/blob/main/tools/markets/quotes.py" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
     <button class="fx-more" aria-expanded="false">Show all 10 pairs</button>
     <div class="fx-desk">
       <section class="fx-heat">
-        <div class="fx-caption"><h2>FX performance heatmap</h2><span>Daily change (%)</span></div>
+        <div class="fx-caption"><h2>ECB daily returns</h2><span>Daily change (%)</span></div>
         <div class="fx-scale"><span>−0.75</span><i></i><span>+0.75</span><button class="fx-now">Latest</button></div>
         <div class="fx-matrix"></div>
       </section>
@@ -45,7 +61,7 @@ window.Markets.spot = function spot(host,config){
           <div class="fx-split">
             <div class="fx-graph">
               <div class="fx-bar">
-                <button data-plot="mid" aria-pressed="true">Spot rate</button><button data-plot="move" aria-pressed="false">Daily move</button>
+                <button data-plot="ticks" title="Prices received during this session">Ticks</button><button data-plot="mid" aria-pressed="true">ECB rate</button><button data-plot="move" aria-pressed="false">Day Δ</button>
                 <span class="fx-range"><button data-sessions="5">5D</button><button data-sessions="10" aria-pressed="true">10D</button></span>
               </div>
               <div class="fx-metrics"></div>
@@ -57,7 +73,7 @@ window.Markets.spot = function spot(host,config){
               <div class="fx-side" role="group" aria-label="Client side"><button data-side="-1">Sell</button><button data-side="1">Buy</button></div>
               <label><span class="fx-amount-label">Amount</span><input data-field="amount" inputmode="decimal" type="text" autocomplete="off" maxlength="18" value="1,000,000"></label>
               <label>Spread (pips)<input data-field="spread" type="number" min="0" max="100" step="0.2"></label>
-              <div class="fx-terms" aria-live="polite"></div>
+              <div class="fx-terms"></div>
               <button class="fx-calc" aria-expanded="false">View calculation</button>
             </div>
           </div>
@@ -73,18 +89,104 @@ window.Markets.spot = function spot(host,config){
         <div class="fx-utils"><input type="search" placeholder="Filter rows" aria-label="Filter rows" maxlength="24"><button class="fx-download">Export CSV</button></div>
       </div>
       <div class="fx-table-wrap"></div>
-      <div class="fx-note"><span><a href="${esc(source)}" target="_blank" rel="noopener noreferrer">ECB reference rates ↗</a> &nbsp; Daily midpoints · Bid and offer spreads are simulated. No orders are sent.</span><button class="fx-defaults">Reset quotes</button></div>
+      <div class="fx-note"><span><a href="${esc(source)}" target="_blank" rel="noopener noreferrer">ECB reference rates ↗</a> &nbsp; <span class="yf-attribution">Yahoo Finance last prices may be delayed. Times in UTC. </span>Bid and offer prices are simulated. No orders are sent.</span><button class="fx-defaults">Reset quotes</button></div>
     </section>`;
   const rack=$(".fx-rack"),matrix=$(".fx-matrix"),ticket=$(".fx-ticket"),field=s=>$(`[data-field="${s}"]`);
   const displayAmount=()=>Number.isFinite(amount)?amount.toLocaleString("en-US",{maximumFractionDigits:2}):"—";
+  const tools=document.querySelector(".feed-dates");
+  tools.innerHTML=`<div class="yf-strip">
+    <select aria-label="Quote feed"><option value="stream">Yahoo Finance</option><option value="local">yfinance · local</option><option value="ecb">ECB daily</option></select>
+    <span class="yf-state"></span>
+    <button type="button" class="yf-resume" hidden>Resume</button>
+    <span class="yf-sim">Simulated bid / offer</span>
+  </div>`;
+  const statusLabel=tools.querySelector(".yf-state"),resume=tools.querySelector(".yf-resume");
+  const selector=tools.querySelector("select");
+  function feedState(){
+    const n=instruments.filter(fresh).length;
+    const rate=mode==="local"?"recent":"updating";
+    const fallback=state==="offline"?(mode==="local"?"Local feed offline":"Reconnecting"):state==="paused"?"Paused":state==="connecting"?"Connecting":state==="open"?(instruments.some(p=>p.tick)?"Quotes stale":"Waiting for ticks"):"ECB daily";
+    statusLabel.dataset.ready=follow&&mode!=="ecb"&&n>0?"true":"false";
+    statusLabel.textContent=mode==="ecb"||!follow?"ECB · "+date(data[asOf][0]):n?`${n}/${instruments.length} ${rate} · UTC`:fallback+" · UTC";
+    statusLabel.title="Yahoo times are in UTC. ECB prices are dated daily reference rates. If a symbol stops updating, its last price is marked stale.";
+    resume.hidden=mode==="ecb"||follow;
+    $(".fx-local-help").hidden=mode!=="local";
+    $(".fx-now").textContent=mode==="ecb"?"Latest":"Resume feed";
+    $(".fx-now").disabled=mode==="ecb"?asOf===last:follow;
+    $(".fx-download").hidden=tableMode==="prices"&&follow&&mode!=="ecb";
+    $(".fx-note .yf-attribution").hidden=mode==="ecb";
+  }
+  function updateTicks(){
+    refreshTimer=undefined;
+    if(closed||!host.isConnected)return;
+    feedState();
+    if(!follow||mode==="ecb")return;
+    instruments.forEach((p,i)=>{
+      if(!p.tick)return;
+      const box=$(`[data-box="${i}"]`),head=box.querySelector(".fx-pair");
+      const next=sourceName(p),time=quoteDay(p);
+      if(box.dataset.stamp===time&&box.dataset.src===next&&box.dataset.latest===String(p.tick.price))return;
+      const old=+box.dataset.latest;
+      box.dataset.stamp=time;box.dataset.src=next;box.dataset.latest=String(p.tick.price);
+      head.firstElementChild.textContent=next;
+      head.lastElementChild.outerHTML=shift(p);
+      const clock=box.querySelector(".fx-size span");
+      clock.textContent=sourceTime(p);clock.title=label()+" · "+time+" UTC";
+      const lastPrice=clock.nextElementSibling;
+      lastPrice.title=label()+" · "+(mode==="local"?"One-minute close":"Last price");
+      lastPrice.textContent=number(p,price(p,0));
+      for(const b of box.querySelectorAll("[data-dir]")){
+        const d=Number(b.dataset.dir);
+        b.querySelector(".fx-digits").outerHTML=digits(p,d);
+        b.setAttribute("aria-label",`${d<0?"Sell":"Buy"} ${p.base} at ${number(p,price(p,d))} ${p.quote} · simulated`);
+      }
+      if(old>0&&old!==p.tick.price&&fresh(p)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)
+        head.animate([{backgroundColor:p.tick.price>old?"#22634c":"#7c3838"},{backgroundColor:"transparent"}],{duration:560});
+    });
+    paintMetrics();termsView();
+    if(preferTicks&&!chart.querySelector("output:not([hidden])"))plot();
+    if(tableMode==="prices")table(true);
+  }
+  const schedule=()=>{if(!closed&&!refreshTimer)refreshTimer=setTimeout(updateTicks,350)};
+  function startFeed(){
+    disconnect?.();
+    clearTimeout(refreshTimer);refreshTimer=undefined;
+    for(const p of instruments){p.tick=null;p.ticks=[]}
+    mode=selector.value;
+    follow=mode!=="ecb";preferTicks=follow;seriesMode="mid";asOf=last;
+    state=follow?"connecting":"daily";
+    if(follow){
+      disconnect=window.Markets.yahoo.connect(mode,(id,tick)=>{
+        const p=instruments.find(item=>item.code===id);
+        if(!p)return;
+        p.tick=tick;
+        if(p.ticks.at(-1)?.time===tick.time)p.ticks.pop();
+        p.ticks.push(tick);
+        if(p.ticks.length>180)p.ticks.shift();
+        schedule();
+      },s=>{state=s;schedule()});
+    }
+    redraw();
+  }
+  function restoreFeed(){
+    asOf=last;follow=mode!=="ecb";preferTicks=follow;seriesMode="mid";redraw();
+  }
+  selector.onchange=startFeed;
+  resume.onclick=restoreFeed;
+  function historyAt(i,index){
+    follow=false;preferTicks=false;
+    asOf=index;selected=i;
+    if(i>=4)expand(true);
+    redraw();
+  }
   function quoteMarkup(p,i){
     const half=d=>`<button class="fx-half ${d<0?"fx-bid":"fx-ask"}" data-quote="${i}" data-dir="${d}" aria-label="${d<0?"Sell":"Buy"} ${p.base} at ${number(p,price(p,d))} ${p.quote} · simulated">
       <span class="fx-dealer">${d<0?"Bid":"Offer"}</span>${digits(p,d)}
       <span class="fx-action">${d<0?"Sell":"Buy"} ${p.base}</span></button>`;
-    return `<article class="fx-instrument${selected===i?" chosen":""}" data-box="${i}">
-      <button data-select="${i}" class="fx-pair" aria-pressed="${i===selected}" aria-label="Analyze ${p.pair}"><span>Spot</span><strong>${p.code}</strong>${change(p.changes[asOf])}</button>
+    return `<article class="fx-instrument${selected===i?" chosen":""}" data-box="${i}" data-src="${sourceName(p)}">
+      <button data-select="${i}" class="fx-pair" aria-pressed="${i===selected}" aria-label="Analyze ${p.pair}"><span>${sourceName(p)}</span><strong>${p.code}</strong>${shift(p)}</button>
       <div class="fx-prices">${half(-1)}${half(1)}<span class="fx-gap" title="Full spread in pips">${fmt(p.width,1)}</span></div>
-      <div class="fx-size"><span>${day(data[asOf][0])}</span><span>${p.base}</span><b>${displayAmount()}</b></div></article>`;
+      <div class="fx-size"><span title="${current(p)?label()+" · ":""}${quoteDay(p)}${current(p)?" UTC":""}">${sourceTime(p)}</span><span title="${current(p)?label()+" · "+(mode==="local"?"One-minute close":"Last price"):"ECB reference"}">${number(p,price(p,0))}</span><b>${displayAmount()}</b></div></article>`;
   }
   function paintRack(only=-1){
     if(only===-1)rack.innerHTML=instruments.map(quoteMarkup).join("");
@@ -98,13 +200,13 @@ window.Markets.spot = function spot(host,config){
   function heat(){
     const first=Math.max(1,Math.min(last-9,asOf)),dates=data.slice(first,first+10);
     matrix.style.setProperty("--cols",dates.length);
-    matrix.innerHTML=`<div class="fx-cellrow fx-dates"><span>Pair</span>${dates.map(([d],i)=>`<button data-day="${first+i}" title="${date(d)}" aria-pressed="${asOf===first+i}">${day(d)}</button>`).join("")}</div>`+
+    matrix.innerHTML=`<div class="fx-cellrow fx-dates"><span>Pair</span>${dates.map(([d],i)=>`<button data-day="${first+i}" title="${date(d)}" aria-pressed="${!follow&&asOf===first+i}">${day(d)}</button>`).join("")}</div>`+
       instruments.map((p,i)=>`<div class="fx-cellrow"><button data-select="${i}" aria-pressed="${selected===i}">${p.code}</button>${dates.map(([d],j)=>{
         const n=j+first,v=p.changes[n],desc=`${p.pair} · ${date(d)} · ${signed(v,2)}%`;
-        return `<button class="fx-cell" data-heat="${i}" data-time="${n}" aria-label="${desc}" title="${desc}" aria-pressed="${n===asOf&&selected===i}" style="background:${shading(v)}">${signed(v,2).replace("+","")}</button>`;
+        return `<button class="fx-cell" data-heat="${i}" data-time="${n}" aria-label="${desc}" title="${desc}" aria-pressed="${!follow&&n===asOf&&selected===i}" style="background:${shading(v)}">${signed(v,2).replace("+","")}</button>`;
       }).join("")}</div>`).join("");
-    $(".fx-now").disabled=asOf===last;
-    const active=matrix.querySelector(".fx-cell[aria-pressed=true]");
+    feedState();
+    const active=matrix.querySelector(".fx-cell[aria-pressed=true]")||matrix.querySelector(".fx-dates button:last-child");
     if(active){
       const x=active.getBoundingClientRect().left-matrix.getBoundingClientRect().left;
       if(x+active.offsetWidth>matrix.clientWidth)matrix.scrollLeft+=x+active.offsetWidth-matrix.clientWidth;
@@ -121,7 +223,7 @@ window.Markets.spot = function spot(host,config){
     $(".fx-terms").innerHTML=valid?
       `<div>${side>0?"Offer":"Bid"}<b>${number(p,q)}</b></div><div>${side>0?"Pay":"Receive"} ${p.quote}<strong>${fmt(q*amount)}</strong></div>`:
       `<span class="down">Enter an amount above 0, up to 1 trillion.</span>`;
-    $(".fx-explain").innerHTML=valid?`<strong>${side>0?"Buy":"Sell"} ${displayAmount()} ${p.base}</strong> at the dealer’s ${side>0?"offer":"bid"}. ${displayAmount()} × ${number(p,q)} = ${fmt(q*amount)} ${p.quote}.<br>Relative to the midpoint of ${number(p,m)}, this side costs ${fmt(Math.abs(q-m)*amount)} ${p.quote}. Crossing the full spread at unchanged prices costs ${fmt((offer-bid)*amount)} ${p.quote}.`:"";
+    $(".fx-explain").innerHTML=valid?`<strong>${side>0?"Buy":"Sell"} ${displayAmount()} ${p.base}</strong> at the dealer’s ${side>0?"offer":"bid"}. ${displayAmount()} × ${number(p,q)} = ${fmt(q*amount)} ${p.quote}.<br>Relative to the reference price of ${number(p,m)}, this side costs ${fmt(Math.abs(q-m)*amount)} ${p.quote}. Crossing the full spread at unchanged prices costs ${fmt((offer-bid)*amount)} ${p.quote}.`:"";
   }
   function updateTicket(){
     const p=cur();
@@ -132,9 +234,9 @@ window.Markets.spot = function spot(host,config){
   }
   function paintMetrics(){
     const p=cur();
-    document.querySelector(".feed-dates").textContent="ECB · "+date(data[asOf][0])+"   /   Simulated quotes";
-    $(".fx-stamp").textContent=p.code+"  /  "+date(data[asOf][0]);
-    $(".fx-metrics").innerHTML=`<div>Midpoint<b>${number(p,price(p,0))}</b></div><div>Daily change<b>${change(p.changes[asOf])}</b></div><div>Spread<b>${fmt(p.width,1)} pips</b></div>`;
+    feedState();
+    $(".fx-stamp").textContent=p.code+"  /  "+(current(p)?sourceName(p)+" · "+sourceTime(p)+" UTC":"ECB · "+date(data[asOf][0]));
+    $(".fx-metrics").innerHTML=`<div>${current(p)?(mode==="local"?"1m close":"Last"):"ECB rate"}<b>${number(p,price(p,0))}</b></div><div>Daily change<b>${shift(p)}</b></div><div>Spread<b>${fmt(p.width,1)} pips</b></div>`;
   }
   function redraw(){
     paintRack();heat();paintMetrics();updateTicket();plot();table();
@@ -161,7 +263,7 @@ window.Markets.spot = function spot(host,config){
     $(".fx-more").textContent=state?"Show fewer pairs":"Show all 10 pairs";
   }
   const analysis=$(".fx-analysis");
-  host.addEventListener("click",e=>{
+  function handleClick(e){
     const b=e.target.closest("button");
     if(!b)return;
     const d=b.dataset;
@@ -169,31 +271,32 @@ window.Markets.spot = function spot(host,config){
       choose(+d.quote,+d.dir);
       if(ticket.getBoundingClientRect().bottom>innerHeight||ticket.getBoundingClientRect().top<0)ticket.scrollIntoView({block:"center"});
     }else if("select" in d)choose(+d.select);
-    else if("day" in d)choose(selected,side,+d.day);
-    else if("heat" in d)choose(+d.heat,side,+d.time);
+    else if("day" in d)historyAt(selected,+d.day);
+    else if("heat" in d)historyAt(+d.heat,+d.time);
     else if("side" in d){side=+d.side;updateTicket()}
-    else if("plot" in d){seriesMode=d.plot;plot()}
-    else if("sessions" in d){windowSize=+d.sessions;plot()}
+    else if("plot" in d){preferTicks=d.plot==="ticks";seriesMode=preferTicks?"mid":d.plot;plot()}
+    else if("sessions" in d){preferTicks=false;windowSize=+d.sessions;plot()}
     else if("table" in d){tableMode=d.table;sortKey=0;sortAsc=tableMode!=="fixings";filter="";$(".fx-utils input").value="";table()}
     else if("sort" in d){sortAsc=sortKey===+d.sort?!sortAsc:true;sortKey=+d.sort;table()}
     else if(b.matches(".fx-calc")){
       const more=$(".fx-explain");more.hidden=!more.hidden;
       b.setAttribute("aria-expanded",!more.hidden);
       b.textContent=more.hidden?"View calculation":"Hide calculation";
-    }else if(b.matches(".fx-now"))choose(selected,side,last);
+    }else if(b.matches(".fx-now"))restoreFeed();
     else if(b.matches(".fx-more"))expand(!rack.classList.contains("fx-open"));
     else if(b.matches(".fx-download"))download();
     else if(b.matches(".fx-defaults")){
       instruments.forEach(p=>p.width=p.initial);amount=1e6;
       field("amount").value=displayAmount();
-      asOf=last;side=1;redraw();
+      side=1;restoreFeed();
     }
     if(!b.isConnected&&e.detail===0){
       const key=Object.keys(d)[0];
       const focus=key==="heat"?`[data-heat="${d.heat}"][data-time="${d.time}"]`:`[data-${key}="${d[key]}"]`;
       $(focus)?.focus({preventScroll:true});
     }
-  });
+  }
+  host.addEventListener("click",handleClick);
   field("currency").onchange=e=>choose(+e.target.value);
   field("amount").oninput=e=>{
     const raw=e.target.value.trim().replaceAll(",","");
@@ -216,17 +319,25 @@ window.Markets.spot = function spot(host,config){
   function plot(){
     const w=Math.round(chart.clientWidth),h=Math.round(chart.clientHeight);
     if(w<100||h<80)return;
-    const p=cur(),mid=seriesMode==="mid";
-    const first=Math.max(1,Math.min(last-windowSize+1,asOf)),endIndex=Math.min(last,first+windowSize-1);
+    const p=cur(),ticks=activeTicks(),mid=ticks||seriesMode==="mid";
+    const samples=ticks?p.ticks.slice():[];
+    const first=ticks?0:Math.max(1,Math.min(last-windowSize+1,asOf)),endIndex=ticks?samples.length-1:Math.min(last,first+windowSize-1);
+    const marker=ticks?endIndex:follow?-1:asOf;
+    const xlabel=i=>ticks?utc(samples[i].time):day(data[i][0]);
+    chart.setAttribute("aria-label",ticks?"Yahoo Finance session prices, ordered by arrival, UTC":"ECB daily fixings. Use the arrow keys to explore.");
+    $(".fx-range").hidden=ticks;
+    const ticksButton=$('[data-plot="ticks"]');
+    ticksButton.disabled=!(follow&&p.tick);
+    ticksButton.textContent=mode==="local"?"1m":"Ticks";
     const indices=Array.from({length:endIndex-first+1},(_,i)=>i+first);
-    const vals=indices.map(i=>mid?price(p,0,i):p.changes[i]);
+    const vals=indices.map(i=>ticks?samples[i].price:mid?price(p,0,i):p.changes[i]);
     const axis=v=>mid?number(p,v):signed(v,2)+"%";
-    all("[data-plot]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.plot===seriesMode));
+    all("[data-plot]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.plot===(ticks?"ticks":seriesMode)));
     all("[data-sessions]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.sessions===windowSize));
-    const vmin=Math.min(...vals),vmax=Math.max(...vals),dif=(vmax-vmin)||10/p.scale;
+    const vmin=Math.min(...vals),vmax=Math.max(...vals),dif=Math.max(vmax-vmin,20/p.scale);
     const extent=Math.max(.02,Math.abs(vmin),Math.abs(vmax))*1.12;
-    const lo=mid?vmin-dif*.12:-extent,hi=mid?vmax+dif*.12:extent;
-    const right=w-59,top=12,end=h-24,pad=mid?13:Math.min(18,right/indices.length*.4);
+    const lo=mid?(vmin+vmax)/2-dif*.62:-extent,hi=mid?(vmin+vmax)/2+dif*.62:extent;
+    const right=w-(p.dp===1?63:59),top=12,end=h-24,pad=mid?13:Math.min(18,right/indices.length*.4);
     const x=i=>indices.length===1?right/2:pad+(right-pad*2)*(i-first)/(indices.length-1);
     const y=v=>top+(end-top)*(hi-v)/(hi-lo);
     let svg=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-size="10.5" font-family="var(--mono)" fill="var(--muted)" aria-hidden="true">`;
@@ -234,10 +345,10 @@ window.Markets.spot = function spot(host,config){
       const n=lo+(hi-lo)*j/4;
       svg+=`<path d="M2 ${y(n)}H${right}" stroke="${j===2&&!mid?"var(--muted)":"var(--line)"}"/><text x="${w-2}" y="${y(n)+3}" text-anchor="end">${axis(n)}</text>`;
     }
-    const every=Math.max(1,Math.ceil((indices.length-1)*51/(right-pad*2)));
+    const every=Math.max(1,Math.ceil((indices.length-1)*(ticks?77:51)/Math.max(1,right-pad*2)));
     for(const i of indices){
       if(i!==endIndex&&(i-first)%every||i!==endIndex&&endIndex-i<every*.7)continue;
-      svg+=`<text x="${x(i)}" y="${h-7}" text-anchor="${i===first?"start":i===endIndex?"end":"middle"}">${day(data[i][0])}</text>`;
+      svg+=`<text x="${x(i)}" y="${h-7}" text-anchor="${i===first?"start":i===endIndex?"end":"middle"}">${xlabel(i)}</text>`;
     }
     const line=vals.map((v,j)=>`${x(j+first)},${y(v)}`).join(" ");
     if(mid){
@@ -248,15 +359,15 @@ window.Markets.spot = function spot(host,config){
     vals.forEach((v,j)=>{
       const i=j+first,u=x(i),a=y(v),bw=Math.min(26,right/indices.length*.55);
       if(!mid)svg+=`<rect x="${u-bw/2}" y="${Math.min(y(0),a)}" width="${bw}" height="${Math.max(1,Math.abs(y(0)-a))}" fill="${v<0?"var(--down)":"var(--up)"}" opacity=".82"/>`;
-      if(asOf===i)svg+=`<path d="M${u} ${top}V${end}" stroke="var(--focus)" opacity=".8" stroke-dasharray="3 3"/>`;
-      if(mid||asOf===i)svg+=`<circle cx="${u}" cy="${a}" r="${asOf===i?3.7:2}" fill="${asOf===i?"var(--focus)":"var(--plot)"}"/>`;
+      if(marker===i)svg+=`<path d="M${u} ${top}V${end}" stroke="var(--focus)" opacity=".8" stroke-dasharray="3 3"/>`;
+      if((mid&&indices.length<22)||marker===i)svg+=`<circle cx="${u}" cy="${a}" r="${marker===i?3.7:2}" fill="${marker===i?"var(--focus)":"var(--plot)"}"/>`;
     });
     chart.innerHTML=svg+`<path class="fx-guide" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/></svg><output hidden></output>`;
     const guide=$(".fx-guide"),tip=$(".fx-chart output");
-    let active=Math.max(first,asOf);
+    let active=marker===-1?endIndex:marker;
     function inspect(i,preview=true){
       active=i;
-      const label=day(data[i][0])+" · "+axis(vals[i-first]);
+      const label=xlabel(i)+" · "+axis(vals[i-first]);
       chart.setAttribute("aria-valuetext",label);chart.setAttribute("aria-valuenow",i);
       if(!preview)return;
       tip.textContent=label;tip.hidden=false;
@@ -266,26 +377,34 @@ window.Markets.spot = function spot(host,config){
     const hide=()=>{tip.hidden=true;guide.setAttribute("opacity","0")};
     const locate=e=>Math.max(first,Math.min(endIndex,first+Math.round((e.clientX-chart.getBoundingClientRect().left-pad)/(right-2*pad)*(endIndex-first))));
     chart.setAttribute("aria-valuemin",first);chart.setAttribute("aria-valuemax",endIndex);inspect(active,false);
-    chart.onpointermove=e=>inspect(locate(e));chart.onpointerleave=chart.onblur=hide;
-    chart.onclick=e=>choose(selected,side,locate(e));
+    chart.onpointermove=e=>inspect(locate(e));chart.onpointerleave=chart.onblur=()=>{hide();if(preferTicks)schedule()};
+    chart.onclick=e=>ticks?inspect(locate(e)):historyAt(selected,locate(e));
     chart.onfocus=()=>inspect(active);
     chart.onkeydown=e=>{
-      if(e.key==="Enter")choose(selected,side,active);
+      if(e.key==="Enter"){if(!ticks)historyAt(selected,active)}
       else if(e.key==="ArrowRight"||e.key==="ArrowUp")inspect(Math.min(endIndex,active+1));
       else if(e.key==="ArrowLeft"||e.key==="ArrowDown")inspect(Math.max(first,active-1));
       else if(e.key==="Home")inspect(first);
       else if(e.key==="End")inspect(endIndex);
-      else if(e.key==="Escape")hide();
+      else if(e.key==="Escape"){hide();if(preferTicks)schedule()}
       else return;
       e.preventDefault();
     };
   }
   let exported=[];
-  function table(){
+  function table(refresh=false){
     all("[data-table]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.table===tableMode));
     let headers,rows;
     const termMode=tableMode==="rates",prices=tableMode==="prices";
-    if(prices){
+    const streaming=prices&&follow&&mode!=="ecb";
+    $(".fx-download").hidden=streaming;
+    if(streaming){
+      headers=["Pair","As of (UTC)","Source","Last / ref","Sim. bid","Sim. offer","Change (%)","Spread (pips)"];
+      rows=instruments.map((p,i)=>{
+        const level=d=>number(p,price(p,d)),pct=quoteChange(p);
+        return {i,values:[p.code,quoteDay(p),sourceName(p),level(0),level(-1),level(1),Number.isFinite(pct)?signed(pct,2):"—",fmt(p.width,1)]};
+      });
+    }else if(prices){
       headers=["Pair","Date","Bid","Mid","Offer","Spread (pips)","1D (%)","Previous","Low","High"];
       rows=instruments.map((p,i)=>{
         const obs=p.series.slice(Math.max(0,asOf-9),asOf+1),level=d=>number(p,price(p,d));
@@ -305,6 +424,7 @@ window.Markets.spot = function spot(host,config){
         return {i,values:[d,p.code,level(-1),level(0),level(1),signed(p.changes[i],2),number(p,price(p,0,j)),signed((price(p,0,i)-price(p,0,j))*p.scale/10,1)]};
       });
     }
+    if(sortKey>=headers.length){sortKey=0;sortAsc=true}
     rows=rows.filter(row=>row.values.some(v=>v.toUpperCase().includes(filter)));
     rows.sort((a,b)=>{
       if(termMode&&!sortKey)return (a.i-b.i)*(sortAsc?1:-1);
@@ -312,16 +432,33 @@ window.Markets.spot = function spot(host,config){
       const m=v(a),n=v(b);
       return (Number.isFinite(+m)&&Number.isFinite(+n)?m-n:m.localeCompare(n))*(sortAsc?1:-1);
     });
-    exported=[headers,...rows.map(r=>r.values)];
+    exported=streaming?[]:[headers,...rows.map(r=>r.values)];
+    // Keep focus and pointer targets intact while prices change in place.
+    if(refresh&&streaming){
+      const shown=all(".fx-table-wrap tbody tr");
+      if(shown.length===rows.length&&rows.every(({i},r)=>shown[r].querySelector(`[data-select="${i}"]`))){
+        rows.forEach(({values},r)=>values.forEach((v,j)=>{
+          if(!j)return;
+          const cell=shown[r].cells[j];
+          if(cell.textContent!==v)cell.textContent=v;
+          if(j===6)cell.className=v.startsWith("−")?"down":v.startsWith("+")?"up":"";
+        }));
+        return;
+      }
+    }
     const head=headers.map((s,i)=>`<th ${i===sortKey?`aria-sort="${sortAsc?"ascending":"descending"}"`:""}><button data-sort="${i}">${s}${i===sortKey?sortAsc?" ▴":" ▾":""}</button></th>`).join("");
     const body=rows.map(({values,i})=>{
       const button=prices?`<button data-select="${i}">${values[0]}</button>`:termMode?`<a href="#terminal/us${terms[i].toLowerCase()}">${values[0]}</a>`:`<button data-day="${i}">${date(values[0])}</button>`;
       const metric=termMode?3:prices?6:5;
-      return `<tr class="${!termMode&&i===(prices?selected:asOf)?"current":""}"><td>${button}</td>${values.slice(1).map((v,j)=>`<td class="${j+1===metric?v.startsWith("−")?"down":v.startsWith("+")?"up":"":""}">${j===0&&(termMode||prices)?date(v):v}</td>`).join("")}</tr>`;
+      return `<tr class="${!termMode&&i===(prices?selected:asOf)?"current":""}"><td>${button}</td>${values.slice(1).map((v,j)=>`<td class="${j+1===metric?v.startsWith("−")?"down":v.startsWith("+")?"up":"":""}">${j===0&&(termMode||prices)&&!streaming?date(v):v}</td>`).join("")}</tr>`;
     }).join("");
-    $(".fx-table-wrap").innerHTML=`<table><thead><tr>${head}</tr></thead><tbody>${body||`<tr><td colspan="${headers.length}">No matching rows</td></tr>`}</tbody></table>`;
+    const wrap=$(".fx-table-wrap"),focus=wrap.contains(document.activeElement)?document.activeElement.dataset:null;
+    wrap.innerHTML=`<table><thead><tr>${head}</tr></thead><tbody>${body||`<tr><td colspan="${headers.length}">No matching rows</td></tr>`}</tbody></table>`;
+    if(focus?.sort)wrap.querySelector(`[data-sort="${focus.sort}"]`)?.focus({preventScroll:true});
+    if(focus?.select)wrap.querySelector(`[data-select="${focus.select}"]`)?.focus({preventScroll:true});
   }
   function download(){
+    if(!exported.length)return;
     const csv=exported.map(row=>row.map(cell=>`"${cell.replaceAll(",","").replace("−","-").replace(/^\+/,"")}"`).join(",")).join("\r\n");
     const a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
@@ -365,8 +502,9 @@ window.Markets.spot = function spot(host,config){
   function removePanelEvents(){
     window.removeEventListener("resize",resetPosition);window.removeEventListener("keydown",escape);
   }
-  redraw();
+  startFeed();
+  monitor=setInterval(()=>{if(!document.hidden&&follow)schedule()},10000);
   if(selected>3)expand(true);
   const ob=new ResizeObserver(()=>plot());ob.observe($(".fx-chart"));
-  return ()=>{ob.disconnect();removePanelEvents()};
+  return ()=>{closed=true;host.removeEventListener("click",handleClick);disconnect?.();clearInterval(monitor);clearTimeout(refreshTimer);ob.disconnect();removePanelEvents()};
 };

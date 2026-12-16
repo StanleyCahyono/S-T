@@ -300,7 +300,7 @@
     tools.querySelectorAll("button").forEach(b=>b.onclick=()=>window.Markets.go("terminal",b.dataset.route));
     const canUpdate=page==="yield"||page==="fx"||page==="spot";
     root.className="terminal-screen";
-    root.innerHTML=`<div id="tape"></div><div id="terminal-main"></div>${canUpdate?`<div class="between small feed-line"><span role="status" id="feed-msg" class="muted"></span><div class="row">${key==="tre"?`<input type="file" accept=".csv" hidden id="rate-file"><button class="plain" id="choose-file">Import CSV</button>`:""}<button id="refresh-data">Refresh data ↻</button></div></div>`:""}`;
+    root.innerHTML=`<div id="tape"></div><div id="terminal-main"></div>${canUpdate?`<div class="between small feed-line"><span role="status" id="feed-msg" class="muted"></span><div class="row">${key==="tre"?`<input type="file" accept=".csv" hidden id="rate-file"><button class="plain" id="choose-file">Import CSV</button>`:""}<button id="refresh-data">Refresh ${key==="fx"?"ECB":"Treasury"} data ↻</button></div></div>`:""}`;
     let dispose;
     function paint(){
       dispose?.();
