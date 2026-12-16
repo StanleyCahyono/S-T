@@ -5,7 +5,7 @@ import re, json, html, math, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/study-preview/"
 OUT = os.path.join(ROOT, "assets/study/")
-VER = "20261215a"
+VER = "20261215b"
 
 # ------------------------------------------------------------------ bond arithmetic (used by the figures and the self-check)
 def price(c, y, n, f=1):
@@ -228,7 +228,18 @@ FX = [
       question="Sell $10 million against rupiah three months forward at 17,884 with spot at 17,800. What do you earn if nothing moves, and how far can the rupiah fall?",
       aliases=["carry trade", "yen carry trade", "uncovered interest parity", "UIP", "forward premium puzzle", "cross-currency basis", "dollar funding", "August 2024", "carry unwind", "intervention", "triple intervention", "FX reserves", "carry to volatility", "funding currency"]),
 ]
-ALL = {c["id"]: c for c in MATH + RATES + MACRO + STRUCT + FX}
+CREDIT = [
+ dict(id="credit-spread", n=0, kind="Chapter", title="What does a credit spread pay for?",
+      question="A BBB five-year bond yields 6.10% against a 4.30% Treasury. What default rate does that imply, and why is it not the market's forecast?",
+      aliases=["credit spread", "credit triangle", "probability of default", "recovery rate", "loss given default", "CS01", "spread duration", "credit spread puzzle", "investment grade", "high yield", "fallen angel", "ratings", "plus 180", "G-spread", "spread widening"]),
+ dict(id="default-recovery", n=0, kind="Chapter", title="Who gets paid when a company defaults?",
+      question="A company worth $600 million owes $900 million in three layers of debt. Who recovers what, and who ends up owning it?",
+      aliases=["capital structure", "absolute priority", "waterfall", "recovery", "fulcrum security", "distressed debt", "restructuring", "bankruptcy", "secured", "senior unsecured", "subordinated", "structural subordination", "holding company", "trading at 40", "enterprise value"]),
+ dict(id="cds-basis", n=0, kind="Chapter", title="How do you hedge a company's credit without selling the bond?",
+      question="You own $10 million of a BBB bond at +180. What does single-name protection pay in a default, and what does an index of 125 names cover?",
+      aliases=["CDS", "credit default swap", "protection buyer", "protection seller", "upfront", "standard coupon", "risky annuity", "CDS auction", "credit event", "negative basis trade", "CDS bond basis", "CDX", "iTraxx", "index hedge", "basis risk"]),
+]
+ALL = {c["id"]: c for c in MATH + RATES + MACRO + STRUCT + FX + CREDIT}
 # The reading path: one numbered sequence. Each step relies only on steps before it.
 PATH = [
  ("Numbers and quotes", "Start here. The units and price conventions every later step assumes.",
@@ -243,6 +254,8 @@ PATH = [
   ["carry-roll", "swaps-real", "balance-sheet"]),
  ("Currencies", "How a pair is quoted, how a forward comes from two interest rates, and what a company or a carry trader does with both.",
   ["fx-quotes", "fx-forwards", "fx-invoice", "fx-carry"]),
+ ("Credit", "What a company's spread pays for, who is paid when it defaults, and how the risk is hedged.",
+  ["credit-spread", "default-recovery", "cds-basis"]),
 ]
 assert sorted(i for _, _, ids in PATH for i in ids) == sorted(ALL), "every chapter must be on the path exactly once"
 STEP = {}
@@ -260,7 +273,7 @@ BOOK = [
  (3, "Macroeconomics", ["@overnight-rates", "@balance-sheet", "@data-release", "@reaction-functions"], "k-3-macro-data-and-central-banks"),
  (4, "Rates and fixed income", ["@price-and-yield", "@dv01", "@curve-risk", "@forwards", "@futures-probability", "@cpi-case", "@carry-roll", "@swaps-real"], "k-4-rates-and-fixed-income"),
  (5, "FX", ["@fx-quotes", "@fx-forwards", "@fx-invoice", "@fx-carry"], "k-5-fx"),
- (6, "Credit", ["A bond's spread and what it pays for", "Default, recovery and the capital structure", "CDS, the basis and index hedges"], "k-6-credit"),
+ (6, "Credit", ["@credit-spread", "@default-recovery", "@cds-basis"], "k-6-credit"),
  (7, "Equities and derivatives", ["Earnings, multiples and discount rates", "Forwards, futures and option payoffs", "Parity, the Greeks and volatility", "A right call that loses after earnings"], "k-7-options-and-derivatives"),
  (8, "Structuring and securitized products", ["A note as a bond plus an option", "Pools, waterfalls and subordination", "Prepayment, extension and negative convexity"], "k-8-structuring-and-securitized-products"),
  (9, "Market making", ["Fair value, width, size and skew", "Toxic flow and the cost of hedging", "A five-round quoting game, marked each round"], "k-9-market-making"),
