@@ -706,6 +706,12 @@ window.TRACKER = {
    "score": 78,
    "note": "Sixth attempt; second-best run ever, right after the 82",
    "run": 6
+  },
+  {
+   "day": "16 Dec",
+   "score": 77,
+   "note": "Seventh attempt; four runs in a row at 77 or above",
+   "run": 7
   }
  ],
  "eighty": [
