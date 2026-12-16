@@ -1,9 +1,20 @@
-"""Rebuild the page shells for the dashboard design. Run from anywhere.
-Writes index.html, log.html and calendar.html whole; patches plan.html and know.html
-in place (their long static bodies are kept). Never touches assets/data.js."""
-import re, sys
-ROOT = "/home/claude/s-t/"
-CSSV = "20261214m"
+"""Rebuild the page shells for the main tracker. See AGENTS.md, "Build and test".
+
+    python3 tools/build/restyle.py [--root DIR] [--pages index,log,...]
+
+--root defaults to the repository this file sits in. Build into a scratch copy first, compare, then build the
+real tree. --pages limits what is written; the default is every main-tracker page. The Study reader's shell
+(study.html) is written only when "study" is named, and always with STUDY_CSSV, so a style change for the
+tracker never touches Study. Writes index, log, calendar, reasoning, dossier and recruiting whole; patches
+plan.html and know.html in place (their long static bodies are kept). Never touches assets/data.js."""
+import re, sys, os, argparse, hashlib, base64
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--root", default=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+_ap.add_argument("--pages", default="")
+_args = _ap.parse_args()
+ROOT = os.path.join(os.path.abspath(_args.root), "")
+CSSV = "20261215r"
+STUDY_CSSV = "20261214m"  # Study's shell keeps its own version; bump only with a Study change
 STAMP_RE = re.compile(r'<span class="stamp">(Updated [^<]*)</span>')
 
 MARK = '<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="150" fill="#1B62D6"/><path d="M150 388H308a66 66 0 0 0 0-132H204a66 66 0 0 1 0-132H288" fill="none" stroke="#fff" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><circle cx="362" cy="124" r="33" fill="#2EE6C0"/></svg>'
@@ -18,12 +29,12 @@ NAV = [
  ("log", "log.html", "Log", ic('<path d="M4 4v16h16"/><path d="m8 15 3.5-4.5 3 2.5L19 7.5"/>')),
  ("dossier", "dossier.html", "Dossier", ic('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.8c1.7.9 2.7 2.6 3 5.2"/>')),
 ]
-TITLES = {"today": "Today", "calendar": "Calendar", "plan": "Plan", "study": "Study", "know": "Know cold", "reasoning": "Reasoning", "log": "Log", "dossier": "Dossier"}
+TITLES = {"today": "Today", "calendar": "Calendar", "plan": "Plan", "study": "Study", "know": "Know cold", "reasoning": "Reasoning", "log": "Log", "dossier": "Dossier", "recruiting": "Recruiting"}
 
 THEME_BOOT = '<script>try{var t=localStorage.getItem("st:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>'
 
 
-def head(page, extra=""):
+def head(page, extra="", cssv=None):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,7 +54,7 @@ def head(page, extra=""):
 <meta name="theme-color" content="#0C111B" media="(prefers-color-scheme: dark)">
 {THEME_BOOT}
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v={CSSV}">
+<link rel="stylesheet" href="assets/style.css?v={cssv or CSSV}">
 {extra}</head>
 '''
 
@@ -79,16 +90,31 @@ DIALOG = '''<dialog id="sync-dialog" aria-labelledby="sync-h">
   <div class="row"><button type="button" class="btn" id="sync-copy" hidden>Copy this device's key</button><button type="button" class="btn" id="sync-off" hidden>Disconnect this device</button><button type="button" class="btn" id="sync-close">Close</button></div>
 </dialog>
 '''
-LOADER = '<script>(function(){var v=new Date().toISOString().slice(0,13).replace(/\\D/g,"");["assets/data.js","assets/app.js"].forEach(function(s){var e=document.createElement("script");e.src=s+"?v="+v;e.async=false;document.body.appendChild(e);});})();</script>'
-def foot(extra=""):
+def loader(scripts):
+    return '<script>(function(){var v=new Date().toISOString().slice(0,13).replace(/\\D/g,"");' + "[" + ",".join('"' + x + '"' for x in scripts) + ']' + '.forEach(function(s){var e=document.createElement("script");e.src=s+"?v="+v;e.async=false;document.body.appendChild(e);});})();</script>'
+LOADER = loader(["assets/data.js", "assets/app.js"])
+# pages that show recruiting data load the public catalog and recruit.js after app.js
+RLOADER = loader(["assets/data.js", "assets/recruiting-data.js", "assets/app.js", "assets/recruit.js"])
+RPAGES = {"today", "calendar", "plan", "log", "recruiting"}
+def csp(load):
+    """A strict policy for pages that can show decrypted records: only this site's scripts and the two inline ones."""
+    inline = load[len("<script>"):-len("</script>")]
+    h = base64.b64encode(hashlib.sha256(inline.encode("utf-8")).digest()).decode()
+    boot = THEME_BOOT[len("<script>"):-len("</script>")]
+    h2 = base64.b64encode(hashlib.sha256(boot.encode("utf-8")).digest()).decode()
+    pol = ("default-src 'none'; script-src 'self' 'sha256-" + h + "' 'sha256-" + h2 + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; "
+           "connect-src 'self' https://api.github.com https://raw.githubusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'")
+    return f'<meta http-equiv="Content-Security-Policy" content="{pol}">\n<meta name="referrer" content="no-referrer">\n'
+def foot(extra="", load=None):
     return f'''
 </main>
 </div>
 {DIALOG}
-{extra}{LOADER}
+{extra}{load or LOADER}
 </body>
 </html>
 '''
+RICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/></svg>'
 SKILL_KEY = '<p class="key"><span><i style="background:var(--violet)"></i>Reached on every part</span><span><i style="background:var(--violet);opacity:.4"></i>Reached on some parts</span><span>3 is correct with help, 4 with no hints</span></p>'
 
 def stamp_of(path):
@@ -109,7 +135,7 @@ def index():
     mot = "".join(f'<li class="{c}"><img src="assets/img/{f}.jpg" alt="{a}" width="{960 if c else 720}" height="{690 if c else 360}" loading="lazy" decoding="async"><span class="cap"><b>{t}</b></span></li>' for f, c, a, n, t in MOT)
     body = f'''
 <div class="wrap">
-<div class="pagehead"><div><h1>Today</h1><p class="sub" id="today-date"></p></div><a class="btn kind" href="markets.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 19h18M4 15l5-6 4 4 7-9m-6 0h6v6"/></svg>Markets</a></div>
+<div class="pagehead"><div><h1>Today</h1><p class="sub" id="today-date"></p></div><span class="head-links"><a class="btn kind" href="recruiting.html">{RICON}Recruiting</a><a class="btn kind" href="markets.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 19h18M4 15l5-6 4 4 7-9m-6 0h6v6"/></svg>Markets</a></span></div>
 <div class="dash">
   <section class="card hero s8" aria-labelledby="hero-phase">
     <div class="hero-top">
@@ -162,7 +188,7 @@ def index():
 <p class="fine foot">Ticks save to this site's repository, so every device shows the same list. A score or note ticks itself once it is logged.</p>
 </div>
 '''
-    open(ROOT + "index.html", "w", encoding="utf-8").write(head("today") + shell("today", s) + body + foot())
+    open(ROOT + "index.html", "w", encoding="utf-8").write(head("today", csp(RLOADER)) + shell("today", s) + body + foot(load=RLOADER))
 
 def log():
     s = stamp_of(ROOT + "log.html")
@@ -212,15 +238,15 @@ def log():
       <div class="card list">
         <div class="head"><h2 id="h-nw">Networking</h2><p class="sub" id="nw-sub"></p></div>
         <ul class="people" id="nw-people"></ul>
-        <div class="head mid"><h3>Coffee chats</h3><p class="sub"><span id="nw-held"></span> · <a href="plan.html#chats">Schedule</a></p></div>
+        <div class="head mid"><h3>Coffee chats</h3><p class="sub"><span id="nw-held"></span> · <a href="recruiting.html#networking">Recruiting</a></p></div>
         <ul class="wins" id="nw-windows"></ul>
-        <p class="fine foot"><span id="nw-rule"></span> <a href="dossier.html">Names and full profiles are in the locked dossier.</a></p>
+        <p class="fine foot"><span id="nw-rule"></span> Only conversations you actually held count. <a href="recruiting.html#networking">Contacts and conversations</a> and the <a href="dossier.html">dossier</a> are encrypted.</p>
       </div>
     </section>
   </div>
 </div>
 '''
-    open(ROOT + "log.html", "w", encoding="utf-8").write(head("log") + shell("log", s) + body + foot())
+    open(ROOT + "log.html", "w", encoding="utf-8").write(head("log") + shell("log", s) + body + foot(load=RLOADER))
 
 def reasoning():
     try: s = stamp_of(ROOT + "reasoning.html")
@@ -266,19 +292,19 @@ def calendar():
 <div class="wrap withnav">
   <nav class="toc" aria-label="Months" id="cal-toc"></nav>
   <div class="col">
-    <div class="pagehead"><div><h1>Calendar</h1><p class="sub">December 2026 to August 2027</p></div></div>
-    <div class="card gantt" id="gantt" role="img" aria-label="The four phases across the nine months"></div>
+    <div class="pagehead"><div><h1>Calendar</h1><p class="sub">December 2026 to May 2028</p></div></div>
+    <div class="card gantt" id="gantt" role="img" aria-label="The five phases from December 2026 to May 2028"></div>
     <div class="tools" role="group" aria-label="Show">
       <button type="button" class="btn kind" data-k="school" aria-pressed="true"><i class="dot school"></i>School</button>
       <button type="button" class="btn kind" data-k="recruit" aria-pressed="true"><i class="dot recruit"></i>Recruiting</button>
       <button type="button" class="btn kind" data-k="plan" aria-pressed="true"><i class="dot plan"></i>Plan</button>
     </div>
     <div id="months"></div>
-    <p class="fine">Dates and titles only. Expected dates are estimates until the firm or the registrar confirms them.</p>
+    <p class="fine">Dates and titles only. An estimate shows a ~ and the word estimate; it stays an estimate until the firm or the registrar confirms it. Networking, program and research dates come from <a href="recruiting.html">Recruiting</a>.</p>
   </div>
 </div>
 '''
-    open(ROOT + "calendar.html", "w", encoding="utf-8").write(head("calendar") + shell("calendar", s) + body + foot())
+    open(ROOT + "calendar.html", "w", encoding="utf-8").write(head("calendar") + shell("calendar", s) + body + foot(load=RLOADER))
 
 def patch(page, extra_head="", extra_foot=""):
     path = ROOT + page + ".html"
@@ -299,14 +325,14 @@ def patch(page, extra_head="", extra_foot=""):
     </section>
     '''
         body = body.replace('<div id="know">', card + '<div id="know">', 1)
-    open(path, "w", encoding="utf-8").write(head(key, extra_head) + shell(key, s) + body.rstrip() + "\n" + foot(extra_foot))
+    open(path, "w", encoding="utf-8").write(head(key, extra_head) + shell(key, s) + body.rstrip() + "\n" + foot(extra_foot, RLOADER if key in RPAGES else None))
 
 
 def dossier():
     """The locked page. It is not in the main navigation; the Log page links to it."""
     import hashlib, base64
     s = stamp_of(ROOT + "log.html")
-    inline = LOADER[len("<script>"):-len("</script>")]
+    inline = LOADER[len("<script>"):-len("</script>")]  # the dossier loads only data.js and app.js
     h = base64.b64encode(hashlib.sha256(inline.encode("utf-8")).digest()).decode()
     boot = THEME_BOOT[len("<script>"):-len("</script>")]
     h2 = base64.b64encode(hashlib.sha256(boot.encode("utf-8")).digest()).decode()
@@ -328,7 +354,7 @@ def study():
     """The textbook reader. Its own script and styles load only here."""
     s = stamp_of(ROOT + "log.html")
     extra = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">\n'
-             f'<link rel="stylesheet" href="assets/study/study.css?v={CSSV}">\n')
+             f'<link rel="stylesheet" href="assets/study/study.css?v={STUDY_CSSV}">\n')
     body = '''
 <div class="wrap">
   <div class="col">
@@ -337,11 +363,28 @@ def study():
 </div>
 '''
     tail = ('<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>\n'
-            f'<script defer src="assets/study/manifest.js?v={CSSV}"></script>\n<script defer src="assets/study/study.js?v={CSSV}"></script>\n')
-    open(ROOT + "study.html", "w", encoding="utf-8").write(head("study", extra) + shell("study", s) + body + foot(tail))
+            f'<script defer src="assets/study/manifest.js?v={STUDY_CSSV}"></script>\n<script defer src="assets/study/study.js?v={STUDY_CSSV}"></script>\n')
+    open(ROOT + "study.html", "w", encoding="utf-8").write(head("study", extra, STUDY_CSSV) + shell("study", s) + body + foot(tail))
 
 
-index(); log(); calendar(); reasoning(); dossier(); study()
-patch("plan")
-patch("know", '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">\n', '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>\n')
-print("ok")
+def recruiting():
+    """The Recruiting workspace. Not in the eight-link navigation; Today and Plan link to it."""
+    s = stamp_of(ROOT + "log.html")
+    body = '''
+<div class="wrap withnav">
+  <nav class="toc" aria-label="Recruiting sections" id="rc-nav"></nav>
+  <div class="col">
+    <div class="pagehead"><div><h1>Recruiting</h1><p class="sub">Opportunities, people, firms, applications and interviews. Public facts are open; your records are encrypted.</p></div></div>
+    <div id="rc-view" aria-live="polite"><noscript><p>Recruiting needs JavaScript.</p></noscript></div>
+  </div>
+</div>
+'''
+    open(ROOT + "recruiting.html", "w", encoding="utf-8").write(head("recruiting", csp(RLOADER)) + shell("recruiting", s) + body + foot(load=RLOADER))
+
+KNOW_EXTRA = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">\n', '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>\n')
+JOBS = {"index": index, "log": log, "calendar": calendar, "reasoning": reasoning, "dossier": dossier, "recruiting": recruiting, "study": study,
+        "plan": lambda: patch("plan"), "know": lambda: patch("know", *KNOW_EXTRA)}
+DEFAULT = ["index", "log", "calendar", "reasoning", "dossier", "recruiting", "plan", "know"]
+for name in ([x.strip() for x in _args.pages.split(",") if x.strip()] or DEFAULT):
+    JOBS[name]()
+print("ok", ROOT)

@@ -79,6 +79,12 @@ window.TRACKER = {
    "name": "Apply it",
    "d": "2027-06-01",
    "e": "2027-08-31"
+  },
+  {
+   "n": "Phase 5",
+   "name": "Recruit",
+   "d": "2027-09-01",
+   "e": "2028-03-31"
   }
  ],
  "calendar": [
@@ -129,19 +135,9 @@ window.TRACKER = {
   },
   {
    "d": "2027-01-05",
-   "t": "Nomura Summit: Divisional Deep Dive",
-   "k": "recruit"
-  },
-  {
-   "d": "2027-01-05",
    "t": "Winter session: last day to add or change credits",
    "k": "school",
    "src": "gcal"
-  },
-  {
-   "d": "2027-01-06",
-   "t": "Nomura Summit: Culture and Day in the Life",
-   "k": "recruit"
   },
   {
    "d": "2027-01-12",
@@ -185,14 +181,8 @@ window.TRACKER = {
   },
   {
    "d": "2027-01-31",
-   "t": "Decide the summer 2027 role",
+   "t": "Choose the summer 2027 strategy",
    "k": "plan"
-  },
-  {
-   "d": "2027-02-01",
-   "t": "Monthly coffee chats begin",
-   "k": "recruit",
-   "approx": "February"
   },
   {
    "d": "2027-02-08",
@@ -204,18 +194,6 @@ window.TRACKER = {
    "e": "2027-02-16",
    "t": "February break",
    "k": "school"
-  },
-  {
-   "d": "2027-02-15",
-   "t": "Goldman Sachs Possibilities Series expected to open",
-   "k": "recruit",
-   "approx": "February"
-  },
-  {
-   "d": "2027-03-25",
-   "t": "Citi Freshman Discovery expected to open",
-   "k": "recruit",
-   "approx": "Late March"
   },
   {
    "d": "2027-03-27",
@@ -246,30 +224,6 @@ window.TRACKER = {
    "k": "school"
   },
   {
-   "d": "2027-05-20",
-   "t": "Citi Freshman Discovery, three days, virtual",
-   "k": "recruit",
-   "approx": "May"
-  },
-  {
-   "d": "2027-06-01",
-   "e": "2027-07-09",
-   "t": "Practice coffee chats with middle-market banks",
-   "k": "recruit"
-  },
-  {
-   "d": "2027-07-10",
-   "e": "2027-08-31",
-   "t": "Coffee chats with target banks",
-   "k": "recruit"
-  },
-  {
-   "d": "2027-08-15",
-   "t": "Bridgewater conversations",
-   "k": "recruit",
-   "approx": "August"
-  },
-  {
    "d": "2027-08-31",
    "t": "Preparation complete, including the Indonesia research piece",
    "k": "plan"
@@ -291,39 +245,59 @@ window.TRACKER = {
    "items": [
     {
      "t": "Start the daily market note and keep a 30-day streak",
-     "d": false
+     "d": false,
+     "id": "ms-1-01"
     },
     {
      "t": "Start Zetamac; log a baseline score",
-     "d": true
+     "d": true,
+     "id": "ms-1-02"
     },
     {
      "t": "Read <em>Trading and Exchanges</em>, chapters 1 to 6",
-     "d": false
+     "d": false,
+     "id": "ms-1-03"
     },
     {
      "t": "Explain in 2 minutes how a flow desk makes money",
-     "d": false
+     "d": false,
+     "id": "ms-1-04"
     },
     {
      "t": "Apply to two virtual freshman insight programs, such as Goldman's Virtual Insight Series",
-     "d": false
+     "d": false,
+     "id": "ms-1-05"
     },
     {
      "t": "Add Information Science as a second major. Still needed to declare: CS 1110 or CS 1112 and one INFO core course, each with a C or better",
-     "d": false
+     "d": false,
+     "id": "ms-1-06"
     },
     {
      "t": "Watch How the Economic Machine Works and start Principles (Bridgewater track)",
-     "d": false
+     "d": false,
+     "id": "ms-1-07"
     },
     {
-     "t": "Decide the summer 2027 role by 31 Jan 2027",
-     "d": false
+     "t": "Build a prospective contact list and prepare an introduction and questions for each desk. No cold outreach in December",
+     "id": "ms-1-08"
+    },
+    {
+     "t": "Choose the summer 2027 strategy by 31 Jan 2027. Choosing a route is not the same as having an offer; offers are tracked in Recruiting",
+     "d": false,
+     "aka": [
+      "Decide the summer 2027 role by 31 Jan 2027"
+     ],
+     "id": "ms-1-09"
+    },
+    {
+     "t": "Reconnect with both Bank of America contacts and ask for coffee chats, 25 to 31 Jan 2027",
+     "id": "ms-1-10"
     },
     {
      "t": "Hold the first debate session by 18 Dec 2026 and reach 12 sessions by 31 Jan 2027",
-     "d": false
+     "d": false,
+     "id": "ms-1-11"
     }
    ]
   },
@@ -335,35 +309,47 @@ window.TRACKER = {
    "items": [
     {
      "t": "Finish <em>Central Banking 101</em>",
-     "d": false
+     "d": false,
+     "id": "ms-2-01"
     },
     {
      "t": "Tuckman chapters 1 to 5; calculate DV01 for a 10-year Treasury by hand",
-     "d": false
+     "d": false,
+     "id": "ms-2-02"
     },
     {
      "t": "Explain today's yield curve and the next Fed move, with numbers",
-     "d": false
+     "d": false,
+     "id": "ms-2-03"
     },
     {
      "t": "Choose a home asset class",
-     "d": false
+     "d": false,
+     "id": "ms-2-04"
     },
     {
      "t": "Start the market history series: 1997 Asian crisis and 2013 taper tantrum first",
-     "d": false
+     "d": false,
+     "id": "ms-2-05"
     },
     {
      "t": "Write the first two monthly macro views and debate each one (Bridgewater track)",
-     "d": false
+     "d": false,
+     "id": "ms-2-06"
     },
     {
      "t": "Enter Bridgewater's Metaculus forecasting competition when it opens (Bridgewater track)",
-     "d": false
+     "d": false,
+     "id": "ms-2-07"
     },
     {
      "t": "Reach 36 debate sessions by 30 Apr 2027, with every domain covered at least twice",
-     "d": false
+     "d": false,
+     "id": "ms-2-08"
+    },
+    {
+     "t": "Hold 3 to 4 coffee chats a month from February to April, with Cornell alumni, upperclassmen, analysts and associates",
+     "id": "ms-2-09"
     }
    ]
   },
@@ -375,23 +361,28 @@ window.TRACKER = {
    "items": [
     {
      "t": "Complete Akuna Options 101",
-     "d": false
+     "d": false,
+     "id": "ms-3-01"
     },
     {
      "t": "Make a two-sided market and hedge it in a mock game",
-     "d": false
+     "d": false,
+     "id": "ms-3-02"
     },
     {
      "t": "Explain delta, DV01, credit spread and carry with a live example each",
-     "d": false
+     "d": false,
+     "id": "ms-3-03"
     },
     {
      "t": "Finish Big Debt Crises; explain one debt cycle with the cause-and-effect template (Bridgewater track)",
-     "d": false
+     "d": false,
+     "id": "ms-3-04"
     },
     {
      "t": "Explain all eighteen toolkit frameworks from memory, each with your own example",
-     "d": false
+     "d": false,
+     "id": "ms-3-05"
     }
    ]
   },
@@ -403,55 +394,74 @@ window.TRACKER = {
    "items": [
     {
      "t": "Write 10 weekly trade ideas and track their P&amp;L",
-     "d": false
+     "d": false,
+     "id": "ms-4-01"
     },
     {
      "t": "Three polished pitches in three asset classes",
-     "d": false
+     "d": false,
+     "id": "ms-4-02"
     },
     {
      "t": "Two written macro views of about 500 words each, one of them polished as Bridgewater's optional writing sample",
-     "d": false
+     "d": false,
+     "id": "ms-4-03"
     },
     {
      "t": "Two mock macro debates, one on a non-market topic (Bridgewater track)",
-     "d": false
+     "d": false,
+     "id": "ms-4-04"
     },
     {
      "t": "One Python project that tests a macro rule on real data (both tracks)",
-     "d": false
+     "d": false,
+     "id": "ms-4-05"
     },
     {
-     "t": "Four practice coffee chats with middle-market banks by early July, then four with target banks by the end of August (bank track)",
-     "d": false
+     "t": "Hold 5 to 6 coffee chats a month from May to August, with more time on priority banks and desks (bank track)",
+     "d": false,
+     "aka": [
+      "Four practice coffee chats with middle-market banks by early July, then four with target banks by the end of August (bank track)"
+     ],
+     "id": "ms-4-06"
     },
     {
-     "t": "Two or three Bridgewater conversations in August (Bridgewater track)",
-     "d": false
+     "t": "Three or four conversations with Bridgewater alumni or former interns by 31 Aug 2027, counted inside the monthly targets (Bridgewater track)",
+     "d": false,
+     "aka": [
+      "Two or three Bridgewater conversations in August (Bridgewater track)"
+     ],
+     "id": "ms-4-07"
     },
     {
      "t": "Ten mock interviews, including two market-making games",
-     "d": false
+     "d": false,
+     "id": "ms-4-08"
     },
     {
      "t": "80-in-8 simulator score of 55 or more",
-     "d": false
+     "d": false,
+     "id": "ms-4-09"
     },
     {
      "t": "Resume updated; four fit stories with numbers",
-     "d": false
+     "d": false,
+     "id": "ms-4-10"
     },
     {
      "t": "All 15 market history episodes written up; be able to explain any of them in 2 minutes",
-     "d": false
+     "d": false,
+     "id": "ms-4-11"
     },
     {
      "t": "One original research piece on Indonesia by August 2027, starting with when rupiah depreciation outweighs cheaper oil for Indonesian fuel distributors. It can double as one of the two written macro views",
-     "d": false
+     "d": false,
+     "id": "ms-4-12"
     },
     {
      "t": "Complete 60 debate sessions by 31 Aug 2027, the last twelve at Level 4 with no thinking time",
-     "d": false
+     "d": false,
+     "id": "ms-4-13"
     }
    ]
   },
@@ -463,35 +473,43 @@ window.TRACKER = {
    "items": [
     {
      "t": "Target list of desks and banks, within each firm's application caps",
-     "d": false
+     "d": false,
+     "id": "ms-5-01"
     },
     {
      "t": "Apply to Bridgewater's summer 2029 Investment Associate internship the week it posts (expected Nov 2027)",
-     "d": false
+     "d": false,
+     "id": "ms-5-02"
     },
     {
      "t": "Apply for Bridgewater's immersion events when they open to applicants (January to April 2028, estimated)",
-     "d": false
+     "d": false,
+     "id": "ms-5-03"
     },
     {
      "t": "Apply to sophomore programs (Citi Early ID Markets, Morgan Stanley Early Insights, Jefferies)",
-     "d": false
+     "d": false,
+     "id": "ms-5-04"
     },
     {
      "t": "Apply to Discover Citadel and Citadel Securities in the 2027 to 2028 cycle",
-     "d": false
+     "d": false,
+     "id": "ms-5-05"
     },
     {
      "t": "Apply to summer 2029 roles the week each opens",
-     "d": false
+     "d": false,
+     "id": "ms-5-06"
     },
     {
      "t": "One-evening desk prep before every superday",
-     "d": false
+     "d": false,
+     "id": "ms-5-07"
     },
     {
      "t": "Keep one debate a week through recruiting, and hold two live mock debates before any Bridgewater interview",
-     "d": false
+     "d": false,
+     "id": "ms-5-08"
     }
    ]
   }
@@ -953,65 +971,6 @@ window.TRACKER = {
    "updates": []
   }
  ],
- "programs": {
-  "soon": [
-   {
-    "n": "Goldman Sachs Possibilities Series",
-    "u": "https://www.goldmansachs.com/careers/students/programs-and-internships/americas/possibilities-series",
-    "when": "Spring 2027",
-    "opens": "Expected around February 2027"
-   },
-   {
-    "n": "Citi Freshman Discovery",
-    "u": "https://prospectrockpartners.com/early-insight-programs-for-2027/",
-    "when": "Virtual, three days in May 2027",
-    "opens": "Expected late March to early April 2027"
-   }
-  ],
-  "enrolled": [
-   {
-    "n": "Nomura Freshman Summit Series",
-    "when": "December 2026 to January 2027"
-   }
-  ],
-  "later": [
-   {
-    "n": "Tudor Investment Corporation summer internship",
-    "u": "https://job-boards.greenhouse.io/tudorgroup/jobs/7205048",
-    "when": "Summer 2028",
-    "opens": "Apply in fall 2027"
-   },
-   {
-    "n": "Discover Citadel and Citadel Securities",
-    "u": "https://www.citadelsecurities.com/careers/programs-and-events/discover-citadel-securities/apply/",
-    "when": "Spring 2028",
-    "opens": "2027 to 2028 cycle"
-   },
-   {
-    "n": "Citadel Fixed Income and Macro Central Bank Challenge",
-    "u": "https://www.citadel.com/careers/programs-and-events/the-fixed-income-macro-central-bank-challenge/",
-    "when": "2028 edition",
-    "opens": "Applications around January 2028"
-   },
-   {
-    "n": "Sophomore programs: Morgan Stanley Early Insights, Citi Early ID, JPMorganChase Emerging Talent, BNY Sophomore Summit",
-    "when": "2027 to 2028",
-    "opens": "September 2027 to spring 2028"
-   },
-   {
-    "n": "Bridgewater Investment Associate internship",
-    "u": "https://bridgewater.com/investment-internships-and-full-time-roles",
-    "when": "Summer 2029",
-    "opens": "Posting expected November 2027"
-   },
-   {
-    "n": "Brevan Howard summer internship",
-    "u": "https://careers.brevanhoward.com/gb/en/early-careers-jobs",
-    "when": "Summer 2029",
-    "opens": "Apply from September 2028"
-   }
-  ]
- },
  "skills": [
   {
    "n": "1",
@@ -1098,11 +1057,11 @@ window.TRACKER = {
   "weaknesses": []
  },
  "networking": {
-  "rule": "Thank-you within 24 hours, then a check-in every two to three months.",
+  "rule": "Thank-you within 24 hours, then a check-in every two to three months, adjusted to the person.",
   "people": [
    {
     "id": "p1",
-    "met": "9 Dec 2026",
+    "met": "2026-12-09",
     "firm": "Bank of America",
     "role": "",
     "where": "BofA exclusive session",
@@ -1110,19 +1069,20 @@ window.TRACKER = {
      {
       "id": "ty",
       "t": "Thank-you email",
-      "due": "10 Dec 2026",
+      "due": "2026-12-10",
       "d": true
      },
      {
       "id": "cc",
       "t": "Coffee chat request",
-      "due": "Late Jan 2027"
+      "due": "2027-01-31",
+      "from": "2027-01-25"
      }
     ]
    },
    {
     "id": "p2",
-    "met": "9 Dec 2026",
+    "met": "2026-12-09",
     "firm": "Bank of America",
     "role": "Analyst",
     "where": "BofA exclusive session",
@@ -1130,46 +1090,170 @@ window.TRACKER = {
      {
       "id": "ty",
       "t": "Thank-you email",
-      "due": "10 Dec 2026",
+      "due": "2026-12-10",
       "d": true
      },
      {
       "id": "cc",
       "t": "Coffee chat request",
-      "due": "Late Jan 2027"
+      "due": "2027-01-31",
+      "from": "2027-01-25"
      }
     ]
    }
   ],
   "windows": [
    {
-    "id": "w1",
-    "when": "Feb to May 2027",
-    "who": "Bank of America follow-ups and Cornell upperclassmen who interned on a desk",
-    "n": 4,
-    "held": 0
+    "id": "n0",
+    "d": "2026-12-01",
+    "e": "2026-12-31",
+    "name": "Prepare",
+    "outreach": false,
+    "who": "No scheduled cold outreach. Year-end is the busiest time on desks.",
+    "tasks": [
+     {
+      "id": "finals",
+      "t": "Finals come first"
+     },
+     {
+      "id": "tech",
+      "t": "Technical preparation from the Study path and Know cold"
+     },
+     {
+      "id": "firms",
+      "t": "Research firms and desks",
+      "u": "recruiting.html#firms"
+     },
+     {
+      "id": "list",
+      "t": "Build a prospective contact list",
+      "u": "recruiting.html#networking"
+     },
+     {
+      "id": "intro",
+      "t": "Prepare a 30-second introduction and your networking questions",
+      "u": "recruiting.html#interviews/behavioral"
+     }
+    ]
    },
    {
-    "id": "w2",
-    "when": "Jun to early Jul 2027",
-    "who": "Middle-market banks, as practice",
-    "n": 4,
-    "held": 0
+    "id": "n1",
+    "d": "2027-01-01",
+    "e": "2027-01-14",
+    "name": "Nomura and research",
+    "outreach": false,
+    "who": "Nomura Freshman Summit sessions; research potential contacts.",
+    "tasks": [
+     {
+      "id": "nomura",
+      "t": "Attend the Nomura Freshman Summit sessions",
+      "u": "recruiting.html#opportunities/nomura-freshman-summit"
+     },
+     {
+      "id": "research",
+      "t": "Research potential contacts and what each desk does",
+      "u": "recruiting.html#networking"
+     },
+     {
+      "id": "questions",
+      "t": "Write different questions for each desk you will ask about",
+      "u": "recruiting.html#firms"
+     },
+     {
+      "id": "winter",
+      "t": "Keep up with ECON 1110 winter session"
+     }
+    ]
    },
    {
-    "id": "w3",
-    "when": "Jul to Aug 2027",
-    "who": "Target banks",
-    "n": 4,
-    "held": 0
+    "id": "n2",
+    "d": "2027-01-15",
+    "e": "2027-01-24",
+    "name": "Cornell upperclassmen",
+    "outreach": true,
+    "who": "Cornell upperclassmen who have secured Global Markets internships. Ask about the recruiting process and how they chose a desk."
    },
    {
-    "id": "w4",
-    "when": "Aug 2027",
-    "who": "Bridgewater alumni and former interns",
-    "n": 2,
-    "held": 0
+    "id": "n3",
+    "d": "2027-01-25",
+    "e": "2027-01-31",
+    "name": "Bank of America",
+    "outreach": true,
+    "who": "Reconnect with both Bank of America contacts and ask each for a coffee chat."
+   },
+   {
+    "id": "n4",
+    "d": "2027-02-01",
+    "e": "2027-04-30",
+    "name": "Build the base",
+    "outreach": true,
+    "chats": [
+     3,
+     4
+    ],
+    "who": "Cornell alumni, upperclassmen, analysts and associates. Start conversations at target firms."
+   },
+   {
+    "id": "n5",
+    "d": "2027-05-01",
+    "e": "2027-08-31",
+    "name": "Priority banks and Bridgewater",
+    "outreach": true,
+    "chats": [
+     5,
+     6
+    ],
+    "bw": [
+     3,
+     4
+    ],
+    "who": "More time on priority banks and desks. Include Bridgewater alumni and former interns: about 3 to 4 conversations by the end of August, inside the monthly targets."
+   }
+  ],
+  "week": [
+   {
+    "id": "contacts",
+    "t": "Research potential contacts",
+    "n": 5,
+    "auto": "identified"
+   },
+   {
+    "id": "outreach",
+    "t": "Prepare or send personalized outreach messages",
+    "n": 3,
+    "auto": "contacted"
+   },
+   {
+    "id": "chat",
+    "t": "Complete a coffee chat",
+    "n": 1,
+    "auto": "held"
+   },
+   {
+    "id": "opps",
+    "t": "Check new opportunities",
+    "n": 1
+   },
+   {
+    "id": "follow",
+    "t": "Clear outstanding follow-ups",
+    "n": 1,
+    "auto": "followups"
+   },
+   {
+    "id": "firm",
+    "t": "Research one firm or desk",
+    "n": 1
+   },
+   {
+    "id": "summer",
+    "t": "Advance one freshman summer opportunity",
+    "n": 1,
+    "until": "2027-05-31"
    }
   ]
- }
+ },
+ "noticeFrom": "2026-12-11",
+ "noticeUntil": "2026-12-17",
+ "prepEnd": "2027-08-31"
 };

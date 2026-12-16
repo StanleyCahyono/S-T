@@ -17,7 +17,9 @@
 <meta name="theme-color" content="#0C111B" media="(prefers-color-scheme: dark)">
 <script>try{var t=localStorage.getItem("st:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=20261214m">
+<link rel="stylesheet" href="assets/style.css?v=20261215r">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-XRAuBuB4yQ2mqjB6i7fig2j+SXRDU9HOcl5MqvpkQSQ=' 'sha256-F9tcf4J9SwA8f1H9iE1zFNXI4IF44uJc0vt9Poplj8I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 </head>
 <body data-page="today">
 <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +37,7 @@
 <div class="top"><a class="brand" href="index.html"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="150" fill="#1B62D6"/><path d="M150 388H308a66 66 0 0 0 0-132H204a66 66 0 0 1 0-132H288" fill="none" stroke="#fff" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><circle cx="362" cy="124" r="33" fill="#2EE6C0"/></svg><span>Recruiting tracker</span></a><span class="top-tools"><button type="button" class="theme-cycle" data-theme-cycle aria-label="Theme: auto. Tap to change."></button><button type="button" class="sync short" data-state="loading"><i></i><span>Loading</span></button></span></div>
 
 <div class="wrap">
-<div class="pagehead"><div><h1>Today</h1><p class="sub" id="today-date"></p></div><a class="btn kind" href="markets.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 19h18M4 15l5-6 4 4 7-9m-6 0h6v6"/></svg>Markets</a></div>
+<div class="pagehead"><div><h1>Today</h1><p class="sub" id="today-date"></p></div><span class="head-links"><a class="btn kind" href="recruiting.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/></svg>Recruiting</a><a class="btn kind" href="markets.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 19h18M4 15l5-6 4 4 7-9m-6 0h6v6"/></svg>Markets</a></span></div>
 <div class="dash">
   <section class="card hero s8" aria-labelledby="hero-phase">
     <div class="hero-top">
@@ -104,6 +106,6 @@
   <div class="row"><button type="button" class="btn" id="sync-copy" hidden>Copy this device's key</button><button type="button" class="btn" id="sync-off" hidden>Disconnect this device</button><button type="button" class="btn" id="sync-close">Close</button></div>
 </dialog>
 
-<script>(function(){var v=new Date().toISOString().slice(0,13).replace(/\D/g,"");["assets/data.js","assets/app.js"].forEach(function(s){var e=document.createElement("script");e.src=s+"?v="+v;e.async=false;document.body.appendChild(e);});})();</script>
+<script>(function(){var v=new Date().toISOString().slice(0,13).replace(/\D/g,"");["assets/data.js","assets/recruiting-data.js","assets/app.js","assets/recruit.js"].forEach(function(s){var e=document.createElement("script");e.src=s+"?v="+v;e.async=false;document.body.appendChild(e);});})();</script>
 </body>
 </html>

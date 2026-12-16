@@ -163,8 +163,11 @@
   }
 
   // ---- ticks that overlay the published state
-  function isDone(kind, item) { var o = load(kind, {}); var k = hash(item.t); return k in o ? o[k] : !!item.d; }
-  function setDone(kind, item, v) { var o = load(kind, {}); o[hash(item.t)] = v; save(kind, o); }
+  // A tick is found under the item's stable id, then under a hash of its wording, then under any earlier wording
+  // (aka), so rewording a milestone keeps its tick. An explicit false always beats the published default.
+  function tickKeys(item) { var k = []; if (item.id) k.push(item.id); k.push(hash(item.t)); (item.aka || []).forEach(function (a) { k.push(hash(a)); }); return k; }
+  function isDone(kind, item) { var o = load(kind, {}), ks = tickKeys(item); for (var i = 0; i < ks.length; i++) if (ks[i] in o) return o[ks[i]]; return !!item.d; }
+  function setDone(kind, item, v) { var o = load(kind, {}); o[item.id || hash(item.t)] = v; save(kind, o); }
 
   function lead(t) {
     var i = t.indexOf(". ");
@@ -267,6 +270,18 @@
   }
   window.addEventListener("hashchange", openHash);
 
+  // ---- every dated event: data.js's calendar plus the networking schedule, programme dates and research
+  // milestones, which are generated from their single sources by recruit.js. An event with "approx" is an estimate.
+  function allEvents() {
+    var extra = window.ST_RECRUIT && window.ST_RECRUIT.events ? window.ST_RECRUIT.events() : [];
+    return (D.calendar || []).concat(extra).slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  }
+  function whenText(x) {
+    var days = daysBetween(today, x.d);
+    if (x.approx) return days < 0 && !x.e ? "Expected in " + x.approx + " (estimate, not yet confirmed)" : "Expected in " + x.approx + " (estimate)";
+    return days < 0 ? "Under way" + (x.e ? " until " + fromIso(x.e).getDate() + " " + MONTHS[fromIso(x.e).getMonth()] : "") : days === 0 ? "Today" : days === 1 ? "Tomorrow" : days < 60 ? "In " + days + " days" : "In about " + Math.round(days / 30) + " months";
+  }
+
   // ---- numbers shared across pages
   function zetaStats() {
     var z = D.zeta || []; if (!z.length) return null;
@@ -281,8 +296,14 @@
     (D.relearn || []).forEach(function (it) { (isDone("rl", it) ? done : open).push(it); });
     return { open: open, done: done };
   }
-  var PHASE_END = ["2027-01-31", "2027-04-30", "2027-05-31", "2027-08-31", "2028-03-31"];
-  function currentPhase() { for (var i = 0; i < PHASE_END.length; i++) if (today <= PHASE_END[i]) return i; return PHASE_END.length - 1; }
+  // Phases can overlap on purpose (Phase 3 starts while Phase 2 finishes in April). The current phase is the
+  // earliest-started one still running; any other running phase is reported alongside it.
+  function phaseState(day) {
+    var sp = D.phaseSpans || [], act = sp.filter(function (p) { return day >= p.d && day <= p.e; });
+    var cur = act.length ? act[0] : day < (sp[0] || {}).d ? sp[0] : sp[sp.length - 1];
+    return { i: Math.max(0, sp.indexOf(cur)), span: cur, also: act.slice(1), before: !act.length && day < (sp[0] || {}).d, after: !act.length && day > (sp[sp.length - 1] || {}).e };
+  }
+  function currentPhase() { return Math.min(phaseState(today).i, (D.phases || []).length - 1); }
   function phaseCount(p) { var n = p.items.filter(function (it) { return isDone("ms", it); }).length; return { done: n, all: p.items.length }; }
   function pctBar(n, all, cls, label) {
     var p = all ? Math.round(100 * n / all) : 0;
@@ -309,16 +330,18 @@
     $("#today-date").textContent = DAYS[now.getDay()] + ", " + now.getDate() + " " + FULL[now.getMonth()] + " " + now.getFullYear();
 
     // hero: the phase, the countdown and the road
-    var spans = D.phaseSpans || [], ci = 0;
-    spans.forEach(function (p, i) { if (today >= p.d) ci = i; });
-    var sp = spans[ci], end = spans[spans.length - 1].e, ph = D.phases[currentPhase()];
+    var PS = phaseState(today), allSpans = D.phaseSpans || [], prep = D.prepEnd || allSpans[allSpans.length - 1].e, prepDone = today > prep;
+    // the road runs to the end of preparation; once that has passed it shows the recruiting phase as well
+    var spans = allSpans.filter(function (p) { return prepDone || p.d <= prep; }), ci = Math.max(0, spans.indexOf(PS.span));
+    var sp = PS.span, end = prepDone ? spans[spans.length - 1].e : prep, ph = D.phases[currentPhase()];
+    function longDate(s) { var d = fromIso(s); return d.getDate() + " " + FULL[d.getMonth()] + " " + d.getFullYear(); }
     function hero() {
       var pc = phaseCount(ph), started = today >= sp.d, len = daysBetween(sp.d, sp.e) + 1, dayN = Math.min(len, Math.max(1, daysBetween(sp.d, today) + 1));
       $("#hero-phase").textContent = sp.n + ": " + sp.name;
-      $("#hero-when").textContent = ph.when + (started ? " · day " + dayN + " of " + len : "");
+      $("#hero-when").textContent = ph.when + (started && !PS.after ? " · day " + dayN + " of " + len : PS.after ? " · finished" : "") + (PS.also.length ? " · " + PS.also.map(function (p) { return p.n + " also under way"; }).join(", ") : "");
       var left = Math.max(0, daysBetween(today, end));
       $("#hero-days").textContent = left;
-      $("#hero-days-l").textContent = (left === 1 ? "day" : "days") + " until preparation is complete on " + fromIso(end).getDate() + " " + FULL[fromIso(end).getMonth()] + " " + fromIso(end).getFullYear();
+      $("#hero-days-l").textContent = (left === 1 ? "day" : "days") + (prepDone ? " left in " + sp.n + ", until " + longDate(end) + ". Preparation finished on " + longDate(prep) : " until preparation is complete on " + longDate(end));
       var total = daysBetween(spans[0].d, end) + 1;
       $("#road").innerHTML = spans.map(function (p, i) {
         var stop = i < spans.length - 1 ? spans[i + 1].d : iso(new Date(fromIso(end).getTime() + 864e5));
@@ -329,7 +352,7 @@
       var rs = relearnSplit();
       $("#hero-stats").innerHTML = "<span><b>" + pc.done + " of " + pc.all + "</b> milestones in this phase</span><span><b>" + streak() + "</b>-day streak</span><span><b>" + rs.open.length + "</b> relearn " + (rs.open.length === 1 ? "item" : "items") + " open</span>";
     }
-    if (D.notice) { var nt = $("#notice"); nt.textContent = D.notice; nt.hidden = false; }
+    if (D.notice && (!D.noticeFrom || today >= D.noticeFrom) && (!D.noticeUntil || today <= D.noticeUntil)) { var nt = $("#notice"); nt.textContent = D.notice; nt.hidden = false; }
 
     // today's three
     function three() {
@@ -377,11 +400,11 @@
     if ($("#reason-sum")) $("#reason-sum").innerHTML = reasonSummary(dst) + (dst.n ? "" : '<p class="sub">Say "debate" in chat to run the first session.</p>');
 
     // coming up
-    var up = (D.calendar || []).filter(function (x) { return (x.e || x.d) >= today; }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }).slice(0, 5);
+    // an estimate keeps its estimate label even when its projected date is today or tomorrow
+    var up = allEvents().filter(function (x) { return (x.e || x.d) >= today; }).slice(0, 5);
     $("#dates").innerHTML = up.map(function (x, i) {
-      var d = fromIso(x.d), days = daysBetween(today, x.d);
-      var inTxt = days < 0 ? "Under way" + (x.e ? " until " + fromIso(x.e).getDate() + " " + MONTHS[fromIso(x.e).getMonth()] : "") : days === 0 ? "Today" : days === 1 ? "Tomorrow" : x.approx ? "Expected in " + x.approx : days < 60 ? "In " + days + " days" : "In about " + Math.round(days / 30) + " months";
-      return '<li' + (i === 0 ? ' class="next"' : "") + '><span class="dbox ' + x.k + '"><b>' + (x.approx ? "~" : d.getDate()) + "</b><span>" + MONTHS[d.getMonth()] + '</span></span><span class="tt">' + esc(x.t) + '<span class="in">' + inTxt + "</span></span></li>";
+      var d = fromIso(x.d);
+      return '<li' + (i === 0 ? ' class="next"' : "") + '><span class="dbox ' + x.k + '"><b>' + (x.approx ? "~" : d.getDate()) + "</b><span>" + MONTHS[d.getMonth()] + '</span></span><span class="tt">' + esc(x.t) + '<span class="in">' + whenText(x) + "</span></span></li>";
     }).join("") || '<li><span class="tt">No dates set.</span></li>';
 
     // this week
@@ -447,12 +470,7 @@
     });
     drawStrip();
 
-    var P = D.programs, h = '<div class="plist">';
-    function link(x) { return x.u ? '<a href="' + x.u + '" target="_blank" rel="noopener">' + esc(x.n) + "</a>" : esc(x.n); }
-    h += "<h3>Opening soon</h3><div class='tw'>" + table(["Program", "When", "Opens"], P.soon.map(function (x) { return [link(x), esc(x.when), esc(x.opens)]; })) + "</div>";
-    h += "<h3>Enrolled</h3><div class='tw'>" + table(["Program", "When"], P.enrolled.map(function (x) { return [link(x), esc(x.when)]; })) + "</div>";
-    h += "<h3>Later</h3><div class='tw'>" + table(["Program", "For", "Opens"], P.later.map(function (x) { return [link(x), esc(x.when), esc(x.opens)]; })) + "</div></div>";
-    $("#program-list").innerHTML = h;
+    if (window.ST_RECRUIT) { window.ST_RECRUIT.plan($("#program-list"), $("#chat-schedule")); }
   }
 
   // ===================================================================== Log
@@ -584,10 +602,12 @@
     var N = D.networking, ul = $("#nw-people"); if (!N || !ul) return;
     var people = N.people || [], wins = N.windows || [];
     function stepDone(p, s) { var o = load("nw", {}), k = p.id + ":" + s.id; return k in o ? o[k] : !!s.d; }
+    function dayLabel(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v || "") ? short(fromIso(v)) : v || ""; }
     function dueHtml(s, done) {
       if (done || !s.due) return "";
-      var k = dayIso(s.due), late = k && k < today;
-      return '<span class="min' + (late ? " late" : "") + '">' + (k ? (late ? "Was due " : "By ") : "") + esc(s.due) + "</span>";
+      var k = /^\d{4}-\d{2}-\d{2}$/.test(s.due) ? s.due : dayIso(s.due), late = k && k < today, early = s.from && today < s.from;
+      var range = s.from ? fromIso(s.from).getDate() + " to " + dayLabel(s.due) : dayLabel(s.due);
+      return '<span class="min' + (late ? " late" : "") + '">' + (late ? "Overdue since " + short(new Date(fromIso(k).getTime() + 864e5)) : early ? "Due " + range : "Due by " + dayLabel(s.due)) + "</span>";
     }
     function sub() {
       var open = 0; people.forEach(function (p) { (p.steps || []).forEach(function (s) { if (!stepDone(p, s)) open++; }); });
@@ -596,7 +616,7 @@
     ul.innerHTML = people.length ? "" : '<li class="empty">Nobody logged yet. People you meet are added from the roadmap\'s networking table.</li>';
     people.forEach(function (p) {
       var li = document.createElement("li");
-      li.innerHTML = '<div class="who"><b>' + esc(p.firm) + (p.role ? ' <span class="tag">' + esc(p.role) + "</span>" : "") + "</b><span>Met " + esc(p.met) + (p.where ? " · " + esc(p.where) : "") + '</span></div><ul class="checks plain" aria-label="Follow-ups"></ul>';
+      li.innerHTML = '<div class="who"><b>' + esc(p.firm) + (p.role ? ' <span class="tag">' + esc(p.role) + "</span>" : "") + "</b><span>Met " + esc(dayLabel(p.met)) + (p.where ? " · " + esc(p.where) : "") + '</span></div><ul class="checks plain" aria-label="Follow-ups"></ul>';
       var cl = $(".checks", li);
       (p.steps || []).forEach(function (s) {
         var done = stepDone(p, s);
@@ -610,12 +630,7 @@
       ul.appendChild(li);
     });
     sub();
-    var held = 0, plan = 0; wins.forEach(function (w) { held += w.held || 0; plan += w.n || 0; });
-    $("#nw-held").textContent = held + " of " + plan + " held";
-    $("#nw-windows").innerHTML = wins.map(function (w) {
-      var h = w.held || 0;
-      return '<li><span class="when">' + esc(w.when) + '</span><span class="whom">' + esc(w.who) + "</span>" + pctBar(h, w.n, "aqua", h + " of " + w.n + " coffee chats held, " + w.when) + '<span class="v">' + h + " of " + w.n + "</span></li>";
-    }).join("");
+    if (window.ST_RECRUIT) window.ST_RECRUIT.logWindows($("#nw-windows"), $("#nw-held"));
     $("#nw-rule").textContent = N.rule || "";
   }
 
@@ -793,14 +808,15 @@
   // ================================================================ Calendar
   function renderCalendar() {
     var KIND = { school: "School", recruit: "Recruiting", plan: "Plan" };
-    var first = new Date(2026, 11, 1), count = 9, ev = (D.calendar || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+    var first = new Date(2026, 11, 1), count = 18, ev = allEvents();
     var show = { school: true, recruit: true, plan: true };
     var WD = ["S", "M", "T", "W", "T", "F", "S"];
     var months = []; for (var m = 0; m < count; m++) months.push(new Date(first.getFullYear(), first.getMonth() + m, 1));
-    var spanStart = iso(first), spanEnd = iso(new Date(2027, 8, 0)), spanDays = (fromIso(spanEnd) - first) / 864e5 + 1;
+    var spanStart = iso(first), spanEnd = iso(new Date(first.getFullYear(), first.getMonth() + count, 0)), spanDays = (fromIso(spanEnd) - first) / 864e5 + 1;
     function pct(s) { return Math.max(0, Math.min(100, 100 * ((fromIso(s) - first) / 864e5) / spanDays)); }
 
-    var g = '<div class="gm">' + months.map(function (d) { return '<span' + (iso(d).slice(0, 7) === today.slice(0, 7) ? ' class="cur"' : "") + ">" + MONTHS[d.getMonth()] + "</span>"; }).join("") + "</div>";
+    // month labels carry the year where it changes, since the span crosses two new years
+    var g = '<div class="gm">' + months.map(function (d, i) { return '<span' + (iso(d).slice(0, 7) === today.slice(0, 7) ? ' class="cur"' : "") + ">" + MONTHS[d.getMonth()] + (i === 0 || d.getMonth() === 0 ? "<small>" + String(d.getFullYear()).slice(2) + "</small>" : "") + "</span>"; }).join("") + "</div>";
     (D.phaseSpans || []).forEach(function (p) {
       var l = pct(p.d), r = pct(iso(new Date(fromIso(p.e).getTime() + 864e5)));
       var cls = today > p.e ? " past" : today >= p.d ? " now" : "";
@@ -836,7 +852,7 @@
         }
         var items = list.map(function (x) {
           var a = fromIso(x.d), z = x.e ? fromIso(x.e) : null, when;
-          if (x.approx) when = x.approx;
+          if (x.approx) when = x.approx + ", estimate";
           else if (z) when = (x.d < mStart ? MONTHS[a.getMonth()] + " " : "") + a.getDate() + " to " + (x.e > mEnd ? MONTHS[z.getMonth()] + " " : "") + z.getDate();
           else when = DAYS[a.getDay()].slice(0, 3) + " " + a.getDate();
           var old = (x.e || x.d) < today, cls = old ? "old" : "";
@@ -934,10 +950,10 @@
       return SUB.decrypt({ name: "AES-GCM", iv: unb64(rec.wrapped.iv), additionalData: utf8(rec.id) }, k, unb64(rec.wrapped.ct));
     }).then(function (pk) { return SUB.importKey("pkcs8", pk, CURVE, false, ["deriveBits"]); });
   }
-  function unseal(box, priv) {
+  function unseal(box, priv, info) {
     return SUB.importKey("raw", unb64(box.epk), CURVE, false, []).then(function (epk) { return SUB.deriveBits({ name: "ECDH", public: epk }, priv, 256); })
       .then(function (bits) { return SUB.importKey("raw", bits, "HKDF", false, ["deriveKey"]); })
-      .then(function (hk) { return SUB.deriveKey({ name: "HKDF", hash: "SHA-256", salt: unb64(box.salt), info: utf8("s-t dossier v1") }, hk, { name: "AES-GCM", length: 256 }, false, ["decrypt"]); })
+      .then(function (hk) { return SUB.deriveKey({ name: "HKDF", hash: "SHA-256", salt: unb64(box.salt), info: utf8(info || "s-t dossier v1") }, hk, { name: "AES-GCM", length: 256 }, false, ["decrypt"]); })
       .then(function (k) { return SUB.decrypt({ name: "AES-GCM", iv: unb64(box.iv), additionalData: utf8(box.for + "|" + box.rev) }, k, unb64(box.ct)); })
       .then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); });
   }
@@ -1152,6 +1168,15 @@
     place();
   })();
 
+  // ---------------------------------------------------------------- shared with recruit.js
+  window.ST = {
+    D: D, $: $, $$: $$, hash: hash, esc: esc, iso: iso, fromIso: fromIso, daysBetween: daysBetween, short: short, MONTHS: MONTHS, FULL: FULL, DAYS: DAYS,
+    now: now, today: today, ARROW: ARROW, icon: icon, load: load, save: save, canWrite: canWrite, openSync: openSync, checkRow: checkRow, isDone: isDone, setDone: setDone,
+    table: table, dressTables: dressTables, pctBar: pctBar, mondayOf: mondayOf, phaseState: phaseState, allEvents: allEvents, whenText: whenText,
+    gh: { API: API, RAWBASE: RAWBASE, branch: GH.branch, heads: heads, enc: enc, dec: dec, ensureBranch: ensureBranch, key: function () { return S.key; }, rawOnly: function () { return !!S.rawOnly; } },
+    vault: { SUB: SUB, pull: vaultPull, open: vaultOpen, keyStore: keyStore, unseal: unseal, b64: b64, unb64: unb64, utf8: utf8, CURVE: CURVE, rec: function () { return V.rec; } }
+  };
+
   // ---------------------------------------------------------------- start
   function start() {
     var main = $("#main"); if (main) main.removeAttribute("aria-busy");
@@ -1164,6 +1189,7 @@
     if (page === "know") renderKnow();
     if (page === "reasoning") renderReasoning();
     if (page === "dossier") renderDossier();
+    if (window.ST_RECRUIT) window.ST_RECRUIT.start(page);
     dressTables(document);
     spy(); openHash();
   }
