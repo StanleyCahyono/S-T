@@ -109,7 +109,7 @@ def index():
     mot = "".join(f'<li class="{c}"><img src="assets/img/{f}.jpg" alt="{a}" width="{960 if c else 720}" height="{690 if c else 360}" loading="lazy" decoding="async"><span class="cap"><b>{t}</b></span></li>' for f, c, a, n, t in MOT)
     body = f'''
 <div class="wrap">
-<div class="pagehead"><div><h1>Today</h1><p class="sub" id="today-date"></p></div></div>
+<div class="pagehead"><div><h1>Today</h1><p class="sub" id="today-date"></p></div><a class="btn kind" href="markets.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 19h18M4 15l5-6 4 4 7-9m-6 0h6v6"/></svg>Markets</a></div>
 <div class="dash">
   <section class="card hero s8" aria-labelledby="hero-phase">
     <div class="hero-top">
