@@ -688,6 +688,12 @@ window.TRACKER = {
    "score": 72,
    "note": "Third attempt; ties the 15 Dec high",
    "run": 3
+  },
+  {
+   "day": "16 Dec",
+   "score": 77,
+   "note": "Fourth attempt, afternoon; new best, 1 above the previous best of 76",
+   "run": 4
   }
  ],
  "eighty": [
