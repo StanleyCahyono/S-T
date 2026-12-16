@@ -692,6 +692,15 @@ window.TRACKER = {
  ],
  "eighty": [
   {
+   "day": "16 Dec",
+   "net": 69,
+   "right": 71,
+   "wrong": 2,
+   "answered": 73,
+   "acc": "97%",
+   "sec": "6.4"
+  },
+  {
    "day": "15 Dec",
    "net": 76,
    "right": 78,
