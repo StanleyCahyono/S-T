@@ -13,7 +13,7 @@ _ap.add_argument("--root", default=os.path.normpath(os.path.join(os.path.dirname
 _ap.add_argument("--pages", default="")
 _args = _ap.parse_args()
 ROOT = os.path.join(os.path.abspath(_args.root), "")
-CSSV = "20261216n"
+CSSV = "20261216p"
 # pages other than Study animate between each other (cross-document view transitions; the styles are in style.css)
 VT = "<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>\n"
 STUDY_CSSV = "20261214m"  # Study's shell keeps its own version; bump only with a Study change
@@ -265,6 +265,10 @@ def reasoning():
   <div class="stack s5">
     <section class="card" aria-labelledby="h-sess"><div class="head"><h2 id="h-sess">Sessions</h2></div><div id="reason-sum"></div></section>
     <section class="card" aria-labelledby="h-dom"><div class="head"><h2 id="h-dom">Domains</h2><p class="sub" id="dom-sub"></p></div><ul class="chips" id="domains"></ul></section>
+    <section class="card" aria-labelledby="h-case"><div class="head"><h2 id="h-case">A first case</h2><p class="sub">Technology, artificial intelligence and civilization</p></div>
+      <p><b>If an AI service becomes free overnight and produces exactly the same output, what changed?</b></p>
+      <p class="fine">Keep four things apart: the market value of ownership claims, productive capacity, current output and welfare. If output is stipulated to stay the same, the example alone shows no change in productive capacity. With a real new technology, what can be produced still depends on energy, compute and other scarce inputs. Lost labour income changes who has access, not only how much exists, and a zero wage does not make leisure worthless. End by naming the evidence that would change your conclusion. Questioning and scoring happen in the chat, not here.</p>
+    </section>
   </div>
   <section class="card s7" aria-labelledby="h-trend">
     <div class="head"><h2 id="h-trend">Score trend</h2><p class="sub">Average of the ten scores, by session</p></div>

@@ -273,6 +273,8 @@ a.tile:hover{transform:translateY(-2px)}
 .checks.plain li{align-items:flex-start}
 .checks .t b{font-weight:700}
 .checks.plain .t .rest{color:var(--muted)}
+.t .rl-add{display:block;margin-top:5px;font-size:.92em;color:var(--muted)}
+.t .rl-add b{color:var(--ink)}
 .checks.done li .t{color:var(--muted)}
 .checks .empty{color:var(--muted)}
 .card.list{padding-bottom:14px}
@@ -866,3 +868,5 @@ a.rc-top:hover{text-decoration:none;box-shadow:inset 0 0 0 1px var(--pri)}
 }
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0}}
+
+.nb .erratum{border-left:3px solid var(--mark);padding-left:10px;color:var(--muted)}

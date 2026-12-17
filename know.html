@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#0C111B" media="(prefers-color-scheme: dark)">
 <script>try{var t=localStorage.getItem("st:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=20261216n">
+<link rel="stylesheet" href="assets/style.css?v=20261216p">
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 </head>
@@ -60,7 +60,7 @@
       <ul class="skills" id="skills"></ul>
       <p class="key"><span><i style="background:var(--violet)"></i>Reached on every part</span><span><i style="background:var(--violet);opacity:.4"></i>Reached on some parts</span><span>3 is correct with help, 4 with no hints</span></p>
     </section>
-    <div id="know"><details class="sec levels" id="k-levels-to-know-today"><summary><h2>Levels to know today</h2></summary><div class="secbody"><p>Interviewers open with these. Fill the table in from the daily note every Sunday. A level within about 5% of the real one is fine; a blank is not.</p>
+    <div id="know"><details class="sec levels" id="k-levels-to-know-today"><summary><h2>Levels to know today</h2></summary><div class="secbody"><p>Interviewers open with these. Fill the table in from the daily note every Sunday. For each one, know the source and when it was taken, the level, the latest change in its own units (basis points for yields and spreads, percent for prices) and what it implies. Close is fine, blank is not; but a 5% relative miss on a 4% yield is 20 bp, which is a large miss for a rate, so learn yields to the basis point.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -123,13 +123,13 @@
 <td>10-year breakeven inflation</td>
 <td></td>
 <td></td>
-<td>Market-implied inflation</td>
+<td>Inflation compensation: expected inflation plus inflation-risk and liquidity premia, so not a pure forecast</td>
 </tr>
 <tr>
 <td>10-year real yield (TIPS)</td>
 <td></td>
 <td></td>
-<td>The true cost of money after inflation</td>
+<td>A market real yield; it also carries liquidity and term premia</td>
 </tr>
 <tr>
 <td>S&amp;P 500 and year-to-date change</td>
@@ -207,7 +207,7 @@
 <td>Core PCE, year on year</td>
 <td></td>
 <td></td>
-<td>The Fed's preferred inflation measure; target is 2%</td>
+<td>The Fed's 2% goal is for headline PCE inflation; core PCE, without food and energy, is the better guide to the trend</td>
 </tr>
 <tr>
 <td>Unemployment rate</td>
@@ -268,9 +268,14 @@
 <td>Relationship driven; less price sensitive</td>
 </tr>
 <tr>
-<td>Central banks and sovereign wealth funds</td>
+<td>Central bank reserve managers</td>
 <td>Safe, liquid reserve assets</td>
-<td>Very large, conservative, mostly government bonds and FX</td>
+<td>Very large and conservative: mostly government bonds and FX</td>
+</tr>
+<tr>
+<td>Sovereign wealth funds</td>
+<td>Long-term returns on national savings</td>
+<td>Mandates vary by fund; many hold equities, credit and private assets, not only reserves</td>
 </tr>
 <tr>
 <td>Banks and other dealers</td>
@@ -317,12 +322,12 @@
 <tr>
 <td>Agency vs principal</td>
 <td>An agent finds the other side for a commission; a principal trades from its own book</td>
-<td>Principal takes inventory risk. "Riskless principal" buys only when the offsetting sale is already arranged</td>
+<td>A principal takes price risk on its inventory and can lose on it. "Riskless principal" buys only when the offsetting sale is already arranged</td>
 </tr>
 <tr>
 <td>Market making vs proprietary trading</td>
 <td>A market maker quotes both sides for clients; a prop trader bets the firm's own money</td>
-<td>The Volcker Rule (Dodd-Frank, 2010) bars banks from prop trading and exempts market making and hedging</td>
+<td>The Volcker Rule (Dodd-Frank, 2010) generally bars banks from proprietary trading. Market making and risk-mitigating hedging are permitted activities only when they meet the rule's conditions</td>
 </tr>
 <tr>
 <td>Exchange vs OTC</td>
@@ -389,7 +394,7 @@
 <tr>
 <td>Market</td>
 <td>Trades now at the best available price</td>
-<td>Certain execution, uncertain price</td>
+<td>Near-certain execution while the market is open and liquid, uncertain price; it can walk through several levels in a thin book</td>
 </tr>
 <tr>
 <td>Limit</td>
@@ -429,7 +434,7 @@
 <tr>
 <td>Iceberg (reserve)</td>
 <td>Shows a small part of a larger order</td>
-<td>Hides size, loses queue priority on the hidden part</td>
+<td>Hides size; the hidden part usually ranks behind displayed orders at the same price, but priority rules vary by venue</td>
 </tr>
 <tr>
 <td>Not-held</td>
@@ -493,7 +498,7 @@
 <tbody>
 <tr>
 <td>Volcker Rule</td>
-<td>Banks cannot trade for their own account, but can make markets and hedge</td>
+<td>Banks generally cannot trade for their own account; market making and hedging are permitted only within the rule's conditions</td>
 </tr>
 <tr>
 <td>Dodd-Frank (2010)</td>
@@ -505,7 +510,7 @@
 </tr>
 <tr>
 <td>Reg NMS</td>
-<td>US stock orders must trade at the best displayed price across venues (the NBBO)</td>
+<td>The Order Protection Rule stops US trading venues from executing through a better protected displayed quote elsewhere (a trade-through). A broker's separate duty of best execution (FINRA Rule 5310) covers price, speed and likelihood of fill for its customer</td>
 </tr>
 <tr>
 <td>Reg T</td>
@@ -588,6 +593,7 @@
 </tr>
 </tbody>
 </table></div></div></details>
+<p class="fine" id="k-2-mental-math">Section 2, mental math, is practice rather than facts: the Zetamac and 80-in-8 runs on Today, the bond voice drill, and Study steps 1, 2 and 5 (<a href="study.html?chapter=units">units</a>, <a href="study.html?chapter=quotes">quotes</a>, <a href="study.html?chapter=fast-checks">fast checks</a>).</p>
 <details class="sec" id="k-3-macro-data-and-central-banks"><summary><h2><span class="num">3</span>Macro data and central banks</h2></summary><div class="secbody"><p>Markets move on the surprise against consensus, not on the level. For each release know who publishes it, when, and which number traders read first.</p>
 <h3>US data releases</h3>
 <div class="tw"><table>
@@ -616,7 +622,7 @@
 <td>PCE price index</td>
 <td>BEA, monthly, near month end, 8:30 AM</td>
 <td>Prices of everything households consume</td>
-<td>Core PCE. The Fed's 2% target is on PCE, which usually runs a few tenths below CPI</td>
+<td>Core PCE for the trend. The Fed's 2% goal is for headline PCE, which usually runs a few tenths below CPI</td>
 </tr>
 <tr>
 <td>PPI</td>
@@ -697,7 +703,7 @@
 <tbody>
 <tr>
 <td>Mandate</td>
-<td>Maximum employment and stable prices, defined as 2% PCE inflation</td>
+<td>Maximum employment and stable prices. The FOMC's longer-run goal is 2% inflation in the annual change of the headline PCE price index</td>
 </tr>
 <tr>
 <td>FOMC voters</td>
@@ -717,11 +723,11 @@
 </tr>
 <tr>
 <td>Overnight reverse repo rate (ON RRP)</td>
-<td>What the Fed pays money market funds; acts as the floor</td>
+<td>What the Fed pays money market funds and other eligible counterparties; it helps hold a floor under overnight rates while take-up is meaningful</td>
 </tr>
 <tr>
 <td>Discount rate</td>
-<td>What the Fed charges banks to borrow from it; acts as the ceiling</td>
+<td>What the Fed charges banks to borrow from it; a soft ceiling, because banks are reluctant to be seen using it</td>
 </tr>
 <tr>
 <td>SOFR</td>
@@ -729,7 +735,7 @@
 </tr>
 <tr>
 <td>Quantitative easing (QE)</td>
-<td>The Fed buys Treasuries and mortgage bonds, adding reserves and lowering long yields</td>
+<td>The Fed buys Treasuries and mortgage bonds, adding reserves; the aim is lower long yields, though the effect depends on what was already priced</td>
 </tr>
 <tr>
 <td>Quantitative tightening (QT)</td>
@@ -761,7 +767,7 @@
 </tr>
 <tr>
 <td>Reading market pricing</td>
-<td>Fed funds futures price = 100 − expected rate. Chance of a 25 bp move ≈ (implied rate − current rate) ÷ 0.25</td>
+<td>Fed funds futures price = 100 − the average effective rate over the contract month. If a meeting falls mid-month, the month's average mixes the old and new rates, so solve for the rate after the meeting first: post-meeting rate = (days in month × implied average − days before the change × current rate) ÷ days after. Example: a price of 95.90 implies a 4.10% average. With 15 days at 4.00% and 15 days after the effective date, the post-meeting rate is (30 × 4.10 − 15 × 4.00) ÷ 15 = 4.20%. If only hold or +25 bp are possible, the hike probability is (4.20 − 4.00) ÷ 0.25 = 80%, not the 40% that dividing the monthly average change would give. State the assumed effective rate, use calendar days, and see CME's FedWatch method for the details</td>
 </tr>
 </tbody>
 </table></div>
@@ -808,6 +814,7 @@
 </tbody>
 </table></div>
 <h3>How a surprise moves markets</h3>
+<p class="fine">The usual first reaction, not a rule. It depends on what was already priced, where the shock came from and how people are positioned; say which condition you are assuming.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -945,7 +952,7 @@
 </tr>
 <tr>
 <td>TIPS</td>
-<td>5, 10 and 30 years; principal rises with CPI, so the yield is a real yield</td>
+<td>5, 10 and 30 years; principal rises with CPI, so the yield is a real yield, though it also carries a liquidity premium</td>
 </tr>
 <tr>
 <td>Floating-rate notes</td>
@@ -995,6 +1002,7 @@
 </table></div>
 <h3>Pricing and quoting</h3>
 <div class="tex">P = \sum_{t=1}^{2n} \frac{C/2}{(1+y/2)^{t}} + \frac{100}{(1+y/2)^{2n}}</div>
+<p class="fine">C is the annual coupon per $100 face, y the annual yield compounded twice a year and n the years to maturity, priced on a coupon date. Between coupon dates the price also carries accrued interest.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1009,7 +1017,7 @@
 </tr>
 <tr>
 <td>Yield to maturity</td>
-<td>The single discount rate that makes the cash flows' present value equal the price. Assumes you hold to maturity and reinvest coupons at that rate</td>
+<td>The internal rate of return: the single discount rate that makes the cash flows' present value equal the price. It is a quote; the compound return you realise matches it only if you hold to maturity, the issuer pays in full and every coupon is reinvested at that same yield</td>
 </tr>
 <tr>
 <td>Current yield</td>
@@ -1101,7 +1109,7 @@
 </tr>
 <tr>
 <td>Hedge ratio</td>
-<td>Hedge face = position face × position DV01 ÷ hedge DV01. $10 million of 10-years needs about $43 million of 2-years</td>
+<td>Hedge face = position face × position DV01 ÷ hedge DV01, with both DV01s quoted per the same face (say per $1 million). $10 million of 10-years at about $817.60 per million needs about $10m × 817.60 ÷ 190.39 = $42.94 million of 2-years, traded the opposite way</td>
 </tr>
 <tr>
 <td>Carry</td>
@@ -1152,7 +1160,7 @@
 </tr>
 <tr>
 <td>Steepener trade</td>
-<td>Buy the short maturity and sell the long one, sized so the DV01s match. A flattener is the reverse</td>
+<td>Buy the short maturity and sell the long one, sized so the DV01s match. A parallel move roughly cancels; what is left is the spread between the two, plus carry, roll-down, convexity and financing. A flattener is the reverse</td>
 </tr>
 <tr>
 <td>Butterfly</td>
@@ -1160,7 +1168,7 @@
 </tr>
 <tr>
 <td>Inversion</td>
-<td>Short yields above long yields; the market expects cuts. Historically it has preceded recessions</td>
+<td>Short yields above long yields; usually the market expects cuts, though a low term premium can also do it. Historically it has preceded US recessions, with long and variable lags and at least one false signal</td>
 </tr>
 <tr>
 <td>Breakeven inflation</td>
@@ -1168,7 +1176,7 @@
 </tr>
 <tr>
 <td>Real yield</td>
-<td>The TIPS yield; the return after inflation</td>
+<td>The TIPS yield: the return after CPI inflation if held to maturity, plus or minus a liquidity premium</td>
 </tr>
 </tbody>
 </table></div>
@@ -1287,11 +1295,11 @@
 </tr>
 <tr>
 <td>Cross-currency basis</td>
-<td>The gap between actual forwards and parity. A negative basis means dollars cost extra to borrow</td>
+<td>The gap between the rate implied by FX forwards and the rate in covered parity. It is quoted as a spread on the non-dollar leg of a cross-currency swap that exchanges principal in both currencies, for example euro rate + basis against dollar SOFR. A negative basis means borrowing dollars through the FX market costs more than the dollar rate itself</td>
 </tr>
 <tr>
 <td>Non-deliverable forward (NDF)</td>
-<td>A forward settled in dollars, used where the local currency is restricted</td>
+<td>A forward with no exchange of principal. On the fixing date the difference between the contract rate and the official fixing (JISDOR for rupiah) is paid on the notional, in dollars. Used where the local currency is restricted offshore</td>
 </tr>
 <tr>
 <td>Uncovered interest parity</td>
@@ -1354,7 +1362,7 @@
 </tr>
 <tr>
 <td>FX options quoting</td>
-<td>In implied volatility. The three standard quotes: at-the-money volatility, 25-delta risk reversal, 25-delta butterfly</td>
+<td>In implied volatility. The three standard quotes: at-the-money volatility; the 25-delta risk reversal, which is the implied vol of the 25-delta call minus that of the 25-delta put for the same expiry (positive means calls on the base currency are richer); and the 25-delta butterfly, the average of those two vols minus at-the-money</td>
 </tr>
 </tbody>
 </table></div>
@@ -1401,7 +1409,7 @@
 </tr>
 </tbody>
 </table></div></div></details>
-<details class="sec" id="k-6-credit"><summary><h2><span class="num">6</span>Credit</h2></summary><div class="secbody"><p>A credit spread is the extra yield investors demand for the chance of not being repaid. It roughly equals the probability of default times the loss if default happens, plus a premium for illiquidity.</p>
+<details class="sec" id="k-6-credit"><summary><h2><span class="num">6</span>Credit</h2></summary><div class="secbody"><p>A credit spread is the extra yield investors demand for the chance of not being repaid. Keep three things apart: the expected loss under real-world default rates, the compensation the market actually prices (expected loss plus premia for risk and illiquidity, so usually larger), and the hazard rate you back out of a spread with the shortcut below, which is a risk-neutral number, not a forecast.</p>
 <h3>Ratings scale</h3>
 <div class="tw"><table>
 <thead>
@@ -1500,7 +1508,7 @@
 </tr>
 <tr>
 <td>Rule of thumb</td>
-<td>Annual default probability ≈ spread ÷ (1 − recovery). 200 bp with 40% recovery implies about 3.3% a year</td>
+<td>Implied annual hazard rate ≈ spread ÷ (1 − recovery), if the whole spread is pay for default. 200 bp with 40% recovery gives 0.02 ÷ 0.60 = 3.33% a year. It overstates the real-world default rate, because part of the spread is premium</td>
 </tr>
 <tr>
 <td>G-spread</td>
@@ -1528,7 +1536,7 @@
 </tr>
 <tr>
 <td>Yield to worst</td>
-<td>The lowest yield across all the dates the issuer could call the bond</td>
+<td>The lowest yield across every date the issuer could redeem the bond, the maturity date included</td>
 </tr>
 <tr>
 <td>Long-run levels</td>
@@ -1557,7 +1565,7 @@
 <tr>
 <td>1</td>
 <td>Senior secured loans (revolver, first-lien term loan), then second lien</td>
-<td>Highest, often 60% to 70% for first lien</td>
+<td>Highest, often 60% to 70% for first lien, depending on the collateral's value in default</td>
 </tr>
 <tr>
 <td>2</td>
@@ -1705,7 +1713,7 @@
 </tr>
 <tr>
 <td>DIP financing</td>
-<td>A new loan to a company in Chapter 11 that ranks ahead of existing debt</td>
+<td>A new loan to a company in Chapter 11. With court approval it usually ranks ahead of existing unsecured claims, and it can be primed ahead of existing liens only if those lenders are adequately protected</td>
 </tr>
 <tr>
 <td>Fulcrum security</td>
@@ -1868,7 +1876,8 @@
 </tbody>
 </table></div>
 <h3>Put-call parity</h3>
-<div class="tex">C - P = S - K e^{-rT}</div>
+<div class="tex">C - P = S e^{-qT} - K e^{-rT}</div>
+<p class="fine">For European options on the same stock, strike and expiry, with q the continuous dividend yield and r the continuously compounded rate. With no dividends q = 0 and the first term is just S.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1879,15 +1888,15 @@
 <tbody>
 <tr>
 <td>Meaning</td>
-<td>A call minus a put at the same strike and expiry equals owning the stock financed by a loan of the strike's present value</td>
+<td>Long call plus short put pays S − K at expiry: you end up owning the stock and paying the strike. Add a zero-coupon bond paying K at expiry and you hold the stock's payoff. So the call minus the put is worth the stock (less the dividends you would miss) minus the strike's present value</td>
 </tr>
 <tr>
 <td>Example</td>
-<td>S = 100, K = 100, r = 5%, one year: C − P = 100 − 95.12 = 4.88</td>
+<td>S = 100, K = 100, r = 5% continuous, no dividend, one year: C − P = 100 − 100 e^{−0.05} = 100 − 95.12 = 4.88</td>
 </tr>
 <tr>
 <td>Synthetic stock</td>
-<td>Long call + short put at the same strike behaves like owning the stock</td>
+<td>Long call + short put at the same strike and expiry behaves like owning the stock bought forward at the strike: the same payoff, with the strike paid at expiry</td>
 </tr>
 <tr>
 <td>Consequence</td>
@@ -1895,7 +1904,7 @@
 </tr>
 <tr>
 <td>Deltas</td>
-<td>Call delta minus put delta at the same strike equals 1</td>
+<td>For European options with no dividend, call delta minus put delta at the same strike equals 1 (e^{−qT} with a dividend yield)</td>
 </tr>
 </tbody>
 </table></div>
@@ -1916,7 +1925,7 @@
 <td>Price change per $1 move in the underlying</td>
 <td>0 to +1</td>
 <td>−1 to 0</td>
-<td>About 0.5 at the money; roughly the chance of finishing in the money; the hedge ratio in shares</td>
+<td>About 0.5 at the money; the hedge ratio in shares. It is an exposure, not a probability: it differs from the chance of finishing in the money (N(d1) against N(d2) in Black-Scholes), by more for long-dated or high-volatility options</td>
 </tr>
 <tr>
 <td>Gamma</td>
@@ -1935,9 +1944,9 @@
 <tr>
 <td>Theta</td>
 <td>Price change per day that passes</td>
-<td>Negative</td>
-<td>Negative</td>
-<td>Time decay; fastest at the money close to expiry</td>
+<td>Usually negative</td>
+<td>Usually negative</td>
+<td>Time decay; fastest at the money close to expiry. Exceptions: a deep in-the-money European put, or a call with a large dividend ahead, can gain value as time passes</td>
 </tr>
 <tr>
 <td>Rho</td>
@@ -1970,7 +1979,7 @@
 </tr>
 <tr>
 <td>Gamma scalping</td>
-<td>Re-hedging a long option means buying low and selling high. It profits if realised volatility exceeds the implied volatility paid</td>
+<td>Re-hedging a long option means buying low and selling high. It profits if realised volatility beats the implied paid by more than the cost of re-hedging (bid-offer, commissions, financing), and the result also depends on whether the moves happen near the strike, where gamma is largest</td>
 </tr>
 </tbody>
 </table></div>
@@ -2179,11 +2188,11 @@
 </tr>
 <tr>
 <td>Principal-protected note</td>
-<td>A zero-coupon bond that returns 100 at maturity, plus call options bought with what is left over</td>
+<td>A zero-coupon bond that returns 100 at maturity if the issuer pays, plus call options bought with what is left over</td>
 </tr>
 <tr>
 <td>The arithmetic</td>
-<td>A 5-year zero at 4% costs 82.19, leaving 17.81. If the 5-year call costs 22, participation is 17.81 ÷ 22, about 81% of the upside</td>
+<td>A 5-year zero at 4% a year, compounded annually, costs 100 ÷ 1.04<sup>5</sup> = 82.19, leaving 17.81. If the 5-year call costs 22, participation is 17.81 ÷ 22 = 80.94% of the upside. That is before the bank's fee, which comes out of the 17.81, and it assumes the issuer pays; the issuer's own funding spread sets the zero's price</td>
 </tr>
 <tr>
 <td>What improves the terms</td>
@@ -2254,7 +2263,7 @@
 </tr>
 <tr>
 <td>Tranches</td>
-<td>Senior (usually AAA), mezzanine, equity (first loss, highest return)</td>
+<td>Senior (usually AAA), mezzanine, equity. Equity takes the first loss and keeps whatever cash is left after the debt tranches are paid, so it has the upside and the highest expected return</td>
 </tr>
 <tr>
 <td>Attachment and detachment points</td>
@@ -2338,7 +2347,7 @@
 </tr>
 <tr>
 <td>TBA and specified pools</td>
-<td>TBA: a forward trade where the pool is chosen at settlement. Specified pools with slower prepayments trade at a premium</td>
+<td>TBA: a forward trade agreed on a few terms (agency, coupon, maturity, settlement month) before the pools are known. The seller allocates the actual pools to the buyer two business days before settlement. Specified pools with slower prepayments trade at a premium (a "pay-up") to TBA</td>
 </tr>
 <tr>
 <td>Dollar roll</td>
@@ -2398,7 +2407,7 @@
 </tr>
 <tr>
 <td>Internalisation</td>
-<td>Matching one client's buy against another's sell and keeping the whole spread with no market risk</td>
+<td>Matching one client's buy against another's sell and keeping the spread, with little market risk if the two trades arrive together</td>
 </tr>
 <tr>
 <td>Warehousing</td>
@@ -2457,11 +2466,11 @@
 </tr>
 <tr>
 <td>Dice example</td>
-<td>Sum of two dice: fair value 7. Quote 6.5 at 7.5. If they buy at 7.5, move to 7 at 8</td>
+<td>Sum of two dice: fair value 7. Quote 6.5 at 7.5. If they buy at 7.5 you are short one with +0.5 of edge; move to 7 at 8</td>
 </tr>
 <tr>
 <td>Edge</td>
-<td>Fair value minus the price you trade at. Demand more edge for bigger size and for more uncertainty</td>
+<td>Edge on a fill = your signed quantity × (fair value − fill price), with buys positive and sells negative. Fair 7: selling one at 7.5 earns (−1) × (7 − 7.5) = +0.5; buying one at 6.5 earns (+1) × (7 − 6.5) = +0.5. That is edge at the moment of the trade; after each fill, update fair value for what the trade tells you and skew for your whole inventory. Demand more edge for bigger size and more uncertainty</td>
 </tr>
 <tr>
 <td>Too wide</td>
@@ -2512,7 +2521,7 @@
 </tr>
 <tr>
 <td>Front-running</td>
-<td>Trading ahead of a client order you know about; illegal</td>
+<td>Trading ahead of a client order you know about, to profit from it; prohibited by market rules and firm policy. Pre-hedging can be allowed only under disclosed terms and in the client's interest</td>
 </tr>
 <tr>
 <td>Information leakage</td>
@@ -2579,11 +2588,11 @@
 </tr>
 <tr>
 <td>Quick VaR</td>
-<td>Position × daily volatility × 2.33 for 99%, or × 1.65 for 95%</td>
+<td>Position × daily volatility × 2.33 for 99%, or × 1.65 for 95%. An approximation that assumes a linear position, normally distributed daily changes and an expected daily return near zero; options and fat-tailed markets need full revaluation</td>
 </tr>
 <tr>
 <td>Scaling in time</td>
-<td>Multiply by the square root of days: 10-day VaR is about 3.16 × one-day VaR</td>
+<td>Multiply by the square root of days: 10-day VaR is about 3.16 × one-day VaR. That holds only if daily changes are independent with stable volatility and the position is not changed in between</td>
 </tr>
 <tr>
 <td>What VaR misses</td>
@@ -2607,7 +2616,7 @@
 </tr>
 <tr>
 <td>Correlation</td>
-<td>Diversification works while correlations are low; in a crisis they move toward 1</td>
+<td>Diversification works while correlations are low. Correlations shift in a crisis: risky assets often move together toward 1, while a hedge can flip sign (stocks and Treasuries fell together in 2022)</td>
 </tr>
 <tr>
 <td>Sharpe ratio</td>
@@ -2658,7 +2667,7 @@
 </tr>
 <tr>
 <td>Stop-loss</td>
-<td>A pre-agreed exit level; decided before the trade, not during it</td>
+<td>A pre-agreed exit level, decided before the trade, not during it. A stop order can still fill well beyond its level if the price gaps</td>
 </tr>
 </tbody>
 </table></div>
@@ -2701,7 +2710,7 @@
 </tr>
 <tr>
 <td>Collateral agreements</td>
-<td>Over-the-counter trades are margined under a credit support annex; netting offsets what two parties owe each other</td>
+<td>Over-the-counter trades are margined under a credit support annex; netting offsets what two parties owe each other. Neither removes exposure completely: prices can move between margin calls, collateral can fall in value with the exposure, and a clearing house's resources can run out</td>
 </tr>
 </tbody>
 </table></div></div></details>
@@ -2754,11 +2763,11 @@
 </tr>
 <tr>
 <td>Binomial</td>
-<td>P(k successes in n tries) = C(n, k) × p^k × (1 − p)^(n − k). Mean np; variance np(1 − p)</td>
+<td>For n independent tries with the same success chance p: P(k successes) = C(n, k) × p^k × (1 − p)^(n − k). Mean np; variance np(1 − p)</td>
 </tr>
 <tr>
 <td>Waiting time</td>
-<td>Expected tries until the first success = 1 ÷ p</td>
+<td>Expected tries until the first success = 1 ÷ p, for independent tries with a fixed p</td>
 </tr>
 <tr>
 <td>Normal distribution</td>
@@ -2817,15 +2826,15 @@
 </tr>
 <tr>
 <td>Birthday problem</td>
-<td>23 people give a 50.7% chance that two share a birthday</td>
+<td>23 people give a 50.7% chance that two share a birthday, assuming 365 equally likely birthdays and ignoring leap days and twins</td>
 </tr>
 <tr>
 <td>Monty Hall</td>
-<td>Switching wins 2/3 of the time</td>
+<td>Switching wins 2/3 of the time, provided the host knows where the prize is, always opens a goat door you did not pick and always offers the switch</td>
 </tr>
 <tr>
 <td>Two children, at least one is a boy</td>
-<td>Chance both are boys: 1/3. If the older one is a boy: 1/2</td>
+<td>It depends on how you learned it. If you ask a two-child family "is at least one a boy?" and hear yes: both boys 1/3. If you learn that the older one is a boy, or you meet one of the children at random and it is a boy: 1/2. State the protocol before answering</td>
 </tr>
 <tr>
 <td>Two cards, both aces</td>
@@ -2837,7 +2846,7 @@
 </tr>
 <tr>
 <td>Test with a 1% base rate, 99% detection, 5% false positives</td>
-<td>A positive result means about a 17% chance of having the condition</td>
+<td>A positive result means 0.0099 ÷ (0.0099 + 0.0495) = 16.7% chance of having the condition</td>
 </tr>
 <tr>
 <td>Angle between clock hands at 3:15</td>
@@ -2888,7 +2897,11 @@
 </tr>
 <tr>
 <td>Loss aversion</td>
-<td>Holding losers too long and selling winners too early</td>
+<td>A loss hurts more than a gain of the same size feels good</td>
+</tr>
+<tr>
+<td>Disposition effect</td>
+<td>Holding losers too long and selling winners too early; loss aversion is one explanation</td>
 </tr>
 <tr>
 <td>Survivorship bias</td>
@@ -2949,7 +2962,7 @@
 <tr>
 <td>Size</td>
 <td>From the risk budget and the stop</td>
-<td>Risking $15,000 over 15 bp allows a DV01 of $1,000</td>
+<td>Risking $15,000 over 15 bp allows a DV01 of $1,000. At about $190.39 of DV01 per $1 million, that is about $5.25 million face of 2-years. A 30 bp fall in yield then gains about $30,000 and a 15 bp rise loses about $15,000, before financing, carry, roll-down and slippage</td>
 </tr>
 <tr>
 <td>Carry</td>
@@ -3014,7 +3027,7 @@
 </tr>
 <tr>
 <td>Explaining a trade to a non-expert</td>
-<td>What they get, what it costs, when it loses money</td>
+<td>The need it meets, what they get, what it costs, the worst case and when it loses money, and what risk is left after the trade. Client version of the 2-year idea: "If the Fed cuts sooner than priced, this gains; if inflation surprises, it can lose about $15,000 before we exit. It does nothing for your credit exposure."</td>
 </tr>
 <tr>
 <td>Questions to ask a client</td>
@@ -3083,7 +3096,7 @@
 </tr>
 <tr>
 <td>Balance of payments</td>
-<td>Current account + capital and financial account = 0. A current account deficit is funded by foreign capital</td>
+<td>Name the sign convention. Under the IMF's current one: current account + capital account = financial account (net purchases of foreign assets minus net new foreign liabilities), with errors and omissions closing the gap. A current account deficit is matched by net borrowing from, or asset sales to, the rest of the world</td>
 </tr>
 <tr>
 <td>Saving and investment</td>
@@ -3091,7 +3104,7 @@
 </tr>
 <tr>
 <td>Debt sustainability</td>
-<td>Debt to GDP is stable when growth exceeds the interest rate, or when a primary surplus covers the difference</td>
+<td>Growth above the interest rate is not enough on its own. Ignoring other adjustments, debt/GDP this year = last year's ratio × (1 + r) ÷ (1 + g) − primary surplus/GDP, with r the nominal interest rate on the debt and g nominal growth. From 100%, with r = 4%, g = 5% and a primary deficit of 3% of GDP: 100 × 1.04 ÷ 1.05 + 3 = 102.05%, so the ratio still rises</td>
 </tr>
 <tr>
 <td>Credit creation</td>
@@ -3118,7 +3131,7 @@
 </tr>
 <tr>
 <td>Three forces</td>
-<td>Productivity growth (the trend), the short-term debt cycle (about 5 to 8 years), the long-term debt cycle (about 75 to 100 years)</td>
+<td>Productivity growth (the trend), the short-term debt cycle (about 5 to 8 years), the long-term debt cycle (about 75 to 100 years). These are Bridgewater's framework and rough lengths, with many exceptions, not laws</td>
 </tr>
 <tr>
 <td>Short-term cycle</td>
@@ -3159,6 +3172,7 @@
 </tbody>
 </table></div>
 <h3>Assets and environments</h3>
+<p class="fine">A framework, with exceptions: in 2022 inflation rose and nominal bonds and equities fell together, and what an asset does depends on what was priced.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -3333,7 +3347,7 @@
 </tr>
 <tr>
 <td>Join two series</td>
-<td><code>both = a.join(b)</code></td>
+<td><code>both = a.join(b, how="inner")</code> keeps only dates both series have</td>
 </tr>
 <tr>
 <td>New column</td>
@@ -3399,16 +3413,20 @@
 <td><code>inverted = both["curve"] &lt; 0</code></td>
 </tr>
 <tr>
+<td>Bring in the policy rate</td>
+<td><code>ff = pd.read_csv("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF", index_col=0, parse_dates=True)</code> then <code>both = both.join(ff, how="left")</code>. DFF has a value for every calendar day; a left join onto the Treasury dates keeps trading days only</td>
+</tr>
+<tr>
 <td>Define the outcome</td>
-<td><code>change = both["DFF"].shift(-252) - both["DFF"]</code></td>
+<td><code>change = both["DFF"].shift(-252) - both["DFF"]</code>, then <code>data = pd.concat([inverted, change], axis=1).dropna()</code> to drop days with a missing signal or no future value yet. 252 trading rows is about a year, not exactly one</td>
 </tr>
 <tr>
 <td>Compare</td>
-<td><code>change[inverted].mean()</code> against <code>change[~inverted].mean()</code></td>
+<td><code>change[inverted].mean()</code> against <code>change[~inverted].mean()</code> and the unconditional <code>change.mean()</code>, all on the same cleaned dates</td>
 </tr>
 <tr>
 <td>Count the cases</td>
-<td><code>inverted.sum()</code>; a result from a handful of episodes proves little</td>
+<td><code>inverted.sum()</code> counts inverted days; distinct episodes are <code>(inverted &amp; ~inverted.shift(1, fill_value=False)).sum()</code>. Report both: hundreds of days can come from three episodes, and a result from a handful of episodes proves little</td>
 </tr>
 <tr>
 <td>Look-ahead bias</td>
@@ -3438,7 +3456,7 @@
 <td>DGS2, DGS10, DGS30</td>
 </tr>
 <tr>
-<td>3-month Treasury bill</td>
+<td>3-month Treasury bill, constant-maturity yield on an investment (bond-equivalent) basis, not the discount rate</td>
 <td>DGS3MO</td>
 </tr>
 <tr>
@@ -3446,7 +3464,7 @@
 <td>T10Y2Y; T10Y3M</td>
 </tr>
 <tr>
-<td>Effective fed funds rate, daily and monthly</td>
+<td>Effective fed funds rate, daily (every calendar day, weekends included) and monthly</td>
 <td>DFF; FEDFUNDS</td>
 </tr>
 <tr>
@@ -3602,12 +3620,12 @@
 </tr>
 <tr>
 <td>13F filing</td>
-<td>Quarterly SEC report of US-listed stock holdings by managers with $100M+ in those securities, due 45 days after quarter-end</td>
+<td>Quarterly SEC report by institutional managers with $100M+ in "13(f) securities", the SEC's official list (mostly US-listed stocks, plus some ETFs, listed options and convertibles), due 45 days after quarter-end</td>
 <td>Shows who the big holders are, not who is buying now; no shorts, bonds or FX</td>
 </tr>
 <tr>
 <td>13D / 13G</td>
-<td>SEC filings required within days of crossing 5% ownership of a company</td>
+<td>SEC filings for crossing 5% of a company's voting shares. Since the 2023 amendments, Schedule 13D is due within 5 business days; 13G is due within 5 business days for passive investors, and 45 days after the quarter in which the 5% was crossed for qualified institutions such as banks and fund managers</td>
 <td>A much faster signal of a big holder building a stake than 13F</td>
 </tr>
 <tr>
@@ -3761,7 +3779,7 @@
 <tbody>
 <tr>
 <td>G10 FX</td>
-<td>The ten most traded currencies: USD, EUR, JPY, GBP, CHF, CAD, AUD, NZD, NOK, SEK</td>
+<td>A conventional grouping of ten heavily traded developed-market currencies: USD, EUR, JPY, GBP, CHF, CAD, AUD, NZD, NOK, SEK. Not a strict top-ten by volume: the yuan, for one, now trades more than several of them</td>
 <td>Deep, liquid markets driven by rate differentials and central banks</td>
 </tr>
 <tr>
@@ -3786,7 +3804,7 @@
 </tr>
 <tr>
 <td>NDF</td>
-<td>Non-deliverable forward: a forward settled in USD instead of the local currency</td>
+<td>Non-deliverable forward: no principal changes hands; at fixing, the gap between the contract rate and the official fixing is paid on the notional in USD</td>
 <td>How offshore investors trade restricted currencies, including the rupiah</td>
 </tr>
 <tr>
@@ -3801,7 +3819,7 @@
 </tr>
 <tr>
 <td>Risk reversal</td>
-<td>The price gap between a call and a put on the same pair at equal delta</td>
+<td>The implied volatility of an out-of-the-money call minus that of a put with the same expiry and absolute delta (usually 25-delta); as a trade, buying one and selling the other. State which currency the call is on and the sign</td>
 <td>Shows which way the market fears a big move</td>
 </tr>
 <tr>
@@ -3858,7 +3876,7 @@
 <tr>
 <td>CLO</td>
 <td>A securitization of leveraged loans, split into tranches from AAA to equity</td>
-<td>Rger who actively trades the loansun by a CLO mana</td>
+<td>A CLO manager selects and trades loans within stated portfolio limits</td>
 </tr>
 <tr>
 <td>CDS</td>
@@ -3913,7 +3931,7 @@
 </tr>
 <tr>
 <td>TBA (to-be-announced)</td>
-<td>A forward trade in agency MBS where the exact pools are chosen at settlement</td>
+<td>A forward trade in agency MBS agreed on a few terms before the pools are known; the seller names the actual pools two business days before settlement</td>
 <td>Makes agency MBS one of the most liquid bond markets in the world</td>
 </tr>
 <tr>
@@ -4031,7 +4049,7 @@
 </tr>
 <tr>
 <td>Spoofing</td>
-<td>Placing orders you intend to cancel to mislead other traders</td>
+<td>Bidding or offering with the intent, at the time of placing, to cancel before execution, so as to mislead other traders. Intent is what makes it spoofing: cancelling orders is normal</td>
 <td>Illegal; a felony in US futures markets since Dodd-Frank</td>
 </tr>
 </tbody>

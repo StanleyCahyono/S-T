@@ -883,15 +883,31 @@ window.TRACKER = {
  "relearn": [
   {
    "t": "Section 3: the overnight rates. Fed funds is bank to bank and unsecured; SOFR is secured against Treasuries; IORB steers fed funds, the reverse repo rate is the floor and the discount rate is the ceiling",
-   "d": true
+   "d": true,
+   "fixes": [
+    {
+     "d": "16 Dec 2026",
+     "t": "IORB is the main tool, but the reverse repo rate is a floor only while counterparties use it in size, and the discount rate is a soft ceiling, because banks are reluctant to borrow there."
+    }
+   ]
   },
   {
    "t": "Interview answers: follow the order of the question. Position, what moved, effect on price and P&amp;L with a number, the hedge, what remains",
-   "d": false
+   "d": false,
+   "model": {
+    "d": "16 Dec 2026",
+    "t": "Start with the position, then the move, the signed P&amp;L, the hedge and what is left; if the question asks for a different order, answer the exact question first. In 20 seconds: \"I'm long $10 million of a near-par ten-year with about $8,176 of DV01. If yields rise 10 basis points, I lose roughly $81,760 before convexity. I'd offset the rate exposure with short Treasury futures sized to their DV01. Curve and basis risk remain.\" For a sales version, start with the client's objective and ask which loss they want to limit."
+   }
   },
   {
    "t": "Section 1: who the informed seller is. A hedge fund, not an insurer; insurers mostly sell for rule-driven reasons (adverse selection). Not front-running, which is trading ahead of a client order you already know about",
-   "d": true
+   "d": true,
+   "fixes": [
+    {
+     "d": "16 Dec 2026",
+     "t": "Fund type alone does not tell you who is informed. Judge the flow: timing before news, size, urgency and whether the client keeps trading the same way."
+    }
+   ]
   },
   {
    "t": "Section 3: rate scare vs risk-off. A hot inflation print sells stocks and Treasuries together; a fear shock buys Treasuries, so yields fall, and lifts the dollar, yen and Swiss franc",
@@ -899,7 +915,13 @@ window.TRACKER = {
   },
   {
    "t": "Sections 4 and 10: hedging a long bond's rate risk. Sell Treasuries or futures, or pay fixed on a swap; receiving fixed doubles the position",
-   "d": true
+   "d": true,
+   "fixes": [
+    {
+     "d": "16 Dec 2026",
+     "t": "Receiving fixed adds duration to a long bond. It doubles the rate risk only if the swap's DV01 matches the bond's."
+    }
+   ]
   },
   {
    "t": "Sections 6 and 10: what is left after a rate hedge. Credit spread risk, the spread widening without any default; hedging it with CDX instead of single-name CDS leaves basis risk",
@@ -907,15 +929,33 @@ window.TRACKER = {
   },
   {
    "t": "Section 1: how each role is paid. An agent earns commission only; a principal earns the spread, not a profit from direction",
-   "d": true
+   "d": true,
+   "fixes": [
+    {
+     "d": "16 Dec 2026",
+     "t": "A principal takes on price risk: between buying and selling, its inventory can gain or lose. The spread is what it aims to earn, not a guarantee."
+    }
+   ]
   },
   {
    "t": "Section 1: the cost of an iceberg order. Each new slice joins the back of the queue",
-   "d": true
+   "d": true,
+   "fixes": [
+    {
+     "d": "16 Dec 2026",
+     "t": "Queue priority for the hidden part depends on the venue's rules; on many, each newly shown slice gets a new time stamp."
+    }
+   ]
   },
   {
    "t": "Section 1: stop vs stop-limit. A stop guarantees the exit, not the price; a stop-limit guarantees the price, not the exit",
-   "d": true
+   "d": true,
+   "fixes": [
+    {
+     "d": "16 Dec 2026",
+     "t": "A stop becomes a market order, which usually fills but can fill far from the trigger, and may not fill at all in a halt or a limit move."
+    }
+   ]
   },
   {
    "t": "Section 1: points to dollars. A quarter point on $20 million is $50,000; one point on $1 million is $10,000",
@@ -987,30 +1027,56 @@ window.TRACKER = {
   },
   {
    "t": "Section 3: why fed funds trades below IORB. The Federal Home Loan Banks hold cash but cannot earn IORB, so they lend in fed funds above the ON RRP floor; banks borrow from them and park the cash at IORB",
-   "d": false
+   "d": false,
+   "model": {
+    "d": "16 Dec 2026",
+    "t": "Some lenders, the Federal Home Loan Banks among them, cannot earn IORB directly. Eligible banks borrow from them below IORB when the gap covers their balance-sheet and other costs. How wide the gap is depends on access, those costs and liquidity."
+   }
   },
   {
    "t": "Section 3: bull or bear. Yields down means prices up, a bull move. A weak payrolls print is a bull steepener (the 2-year falls most), and the dollar falls because US rates drop against everyone else's",
-   "d": false
+   "d": false,
+   "model": {
+    "d": "16 Dec 2026",
+    "t": "Weak payrolls can lower short yields more than long ones if cuts are repriced, a bull steepener. Before calling the dollar, compare that with a risk shock, a supply shock, and what foreign rates are doing at the same time."
+   }
   },
   {
    "t": "Section 3: MAS tightens with the slope of the Singapore dollar band, or by re-centring its level higher. The width only sets how far the currency can swing",
-   "d": false
+   "d": false,
+   "model": {
+    "d": "16 Dec 2026",
+    "t": "Explain the trade-weighted band: its slope, its midpoint and its width. The policy stance is about that basket; it is not a forecast for USD/SGD on its own."
+   }
   },
   {
    "t": "Section 7: put-call parity arbitrage. Put too rich: sell the put, buy the call, short the stock (a reversal), locking in the gap. The mirror, when the call is rich, is a conversion",
-   "d": false
+   "d": false,
+   "model": {
+    "d": "16 Dec 2026",
+    "t": "Include the cash leg. With no dividend and no frictions, if the put is rich: sell the put, buy the call, short the stock and invest the present value of the strike. Check that the cash flows net to zero at expiry and that you can finance the short."
+   }
   },
   {
    "t": "Interview language: \"buy protection\" means buying a CDS. A rates hedge sells DV01 (short futures or pay fixed), sized in DV01, not face amount",
-   "d": false
+   "d": false,
+   "model": {
+    "d": "16 Dec 2026",
+    "t": "Say which risk is being hedged. CDS protection targets credit events; a short duration hedge (futures or paying fixed) targets rates. Size each by its sensitivity and say what is left."
+   }
   }
  ],
  "notes": [
   {
    "date": "16 Dec",
    "title": "The AI dollar, October's flow reversal, and Trump and Xi on chips",
-   "html": "<p><strong>Notes</strong></p><ul><li>The US dollar is on an AI-fuelled run: foreign buying of US stocks, not bonds, is what holds it up.</li><li>Foreign purchases of US financial assets turned net negative in October. Question: was it a bond or an equity selloff?</li><li>Trump and Xi hinted at more chip exports; tech stocks are up.</li></ul><p><strong>Checked against sources</strong></p><ul><li>The $1 trillion figure is equities only: Deutsche Bank estimates foreign purchases of US stocks topped $1 trillion over the past 12 months. The dollar index is up about 6% in 2026, and Bloomberg's dollar index has gained seven weeks in a row, its longest run in two years.</li><li>October capital flows (Treasury, released 15 Dec): both, led by longer-dated Treasuries. Foreigners net sold $29.1 billion of long-term US securities, almost all of it private investors. They net sold $22.8 billion of Treasury notes and bonds (after buying $80.8 billion in September), US equities also flipped to net outflows, and they added $9.4 billion of Treasury bills. Total net inflows fell 92.8% to $19.1 billion. Reported holdings still rose to $9.33 trillion because bond prices rose.</li><li>Read: money moved from long Treasuries into bills, which fits a higher-for-longer rates view. The equity outflow matters more, because equity inflows are what support the dollar. One month is noisy: a warning sign, not yet a trend.</li><li>Chips: the \"hint\" is only in Beijing's readout of the 15 Dec dinner in Florida. It names no chips, the White House has not confirmed it, and no change to export controls has been announced. Chip stocks rallied anyway: AMD about 5% to 7%, STMicro 8.7%, Nvidia about 2%, off its lowest close since May 2025. Nvidia's guidance assumes no China data-centre revenue, so China is upside, not the base case. The US-China trade truce expires on 10 January.</li><li>Correction to the forecast reasoning: loosening chip export controls does not need Congress. The Commerce Department sets them under the Export Control Reform Act (2018), so the administration can loosen them by rule or licence policy; Congress could only block it by passing a law.</li></ul><p><strong>Forecasts:</strong> (1) The US formally announces a loosening of chip export controls for China by 31 Jan 2027: 80%. Formal means a Commerce rule or licence policy, or an official White House or Commerce statement, not a Chinese readout. (2) November capital flow data shows foreigners net sellers of US equities: 75%. The data has no sector breakdown, so \"led by tech and AI\" cannot be scored; it is scored on equities only.</p><p><strong>Effect on earlier forecasts:</strong> Anthropic below $150: slightly for the view, because October shows foreign equity flows can reverse. BoJ and Oracle: no effect.</p><p>Sources: <a href=\"https://www.fsxbusiness.com/us-foreign-investors-sell-291bn\">FSX Business on October flows, 16 Dec 2026</a> · <a href=\"https://finimize.com/content/foreign-demand-for-us-treasuries-picked-up-in-october\">Finimize on October flows</a> · <a href=\"https://longbridge.com/en/news/308860120\">Longbridge on October flows</a> · <a href=\"https://digg.com/world-business/t2chwxn6\">Digg on the dollar streak</a> · <a href=\"https://rallies.ai/news/for-king-dollar-big-tech-is-friend-and-foe-2a7599bbb163896d\">Reuters via Rallies, 2 Dec 2026</a> · <a href=\"https://theinference.org/article/chip-stocks-rallied-on-a-chip-deal-only-beijing-has-described\">The Inference on the readout</a> · <a href=\"https://globaleye24.com/news/trump-and-xis-chip-pledge-sends-semiconductor-stocks-higher-5621\">GlobalEye on chip stocks</a> · <a href=\"https://finance.yahoo.com/markets/stocks/articles/nvidia-stocks-rise-1-68-170026685.html\">Yahoo Finance on Nvidia</a> · <a href=\"https://investinglive.com/stock-market-update/china-says-trump-and-xi-agreed-to-cooperate-on-chips-but-the-details-are-missing/\">investingLive on the truce date</a></p>"
+   "html": "<p><strong>Notes</strong></p><ul><li>The US dollar is on an AI-fuelled run: foreign buying of US stocks, not bonds, is what holds it up.</li><li>Foreign purchases of US financial assets turned net negative in October. Question: was it a bond or an equity selloff?</li><li>Trump and Xi hinted at more chip exports; tech stocks are up.</li></ul><p><strong>Checked against sources</strong></p><ul><li>The $1 trillion figure is equities only: Deutsche Bank estimates foreign purchases of US stocks topped $1 trillion over the past 12 months. The dollar index is up about 6% in 2026, and Bloomberg's dollar index has gained seven weeks in a row, its longest run in two years.</li><li>October capital flows (Treasury, released 15 Dec): both, led by longer-dated Treasuries. Foreigners net sold $29.1 billion of long-term US securities, almost all of it private investors. They net sold $22.8 billion of Treasury notes and bonds (after buying $80.8 billion in September), US equities also flipped to net outflows, and they added $9.4 billion of Treasury bills. Total net inflows fell 92.8% to $19.1 billion. Reported holdings still rose to $9.33 trillion because bond prices rose.</li><li>Read: money moved from long Treasuries into bills, which fits a higher-for-longer rates view. The equity outflow matters more, because equity inflows are what support the dollar. One month is noisy: a warning sign, not yet a trend.</li><li>Chips: the \"hint\" is only in Beijing's readout of the 15 Dec dinner in Florida. It names no chips, the White House has not confirmed it, and no change to export controls has been announced. Chip stocks rallied anyway: AMD about 5% to 7%, STMicro 8.7%, Nvidia about 2%, off its lowest close since May 2025. Nvidia's guidance assumes no China data-centre revenue, so China is upside, not the base case. The US-China trade truce expires on 10 January.</li><li>Correction to the forecast reasoning: loosening chip export controls does not need Congress. The Commerce Department sets them under the Export Control Reform Act (2018), so the administration can loosen them by rule or licence policy; Congress could only block it by passing a law.</li></ul><p><strong>Forecasts:</strong> (1) The US formally announces a loosening of chip export controls for China by 31 Jan 2027: 80%. Formal means a Commerce rule or licence policy, or an official White House or Commerce statement, not a Chinese readout. (2) November capital flow data shows foreigners net sellers of US equities: 75%. The data has no sector breakdown, so \"led by tech and AI\" cannot be scored; it is scored on equities only.</p><p><strong>Effect on earlier forecasts:</strong> Anthropic below $150: slightly for the view, because October shows foreign equity flows can reverse. BoJ and Oracle: no effect.</p><p>Sources: <a href=\"https://www.fsxbusiness.com/us-foreign-investors-sell-291bn\">FSX Business on October flows, 16 Dec 2026</a> · <a href=\"https://finimize.com/content/foreign-demand-for-us-treasuries-picked-up-in-october\">Finimize on October flows</a> · <a href=\"https://longbridge.com/en/news/308860120\">Longbridge on October flows</a> · <a href=\"https://digg.com/world-business/t2chwxn6\">Digg on the dollar streak</a> · <a href=\"https://rallies.ai/news/for-king-dollar-big-tech-is-friend-and-foe-2a7599bbb163896d\">Reuters via Rallies, 2 Dec 2026</a> · <a href=\"https://theinference.org/article/chip-stocks-rallied-on-a-chip-deal-only-beijing-has-described\">The Inference on the readout</a> · <a href=\"https://globaleye24.com/news/trump-and-xis-chip-pledge-sends-semiconductor-stocks-higher-5621\">GlobalEye on chip stocks</a> · <a href=\"https://finance.yahoo.com/markets/stocks/articles/nvidia-stocks-rise-1-68-170026685.html\">Yahoo Finance on Nvidia</a> · <a href=\"https://investinglive.com/stock-market-update/china-says-trump-and-xi-agreed-to-cooperate-on-chips-but-the-details-are-missing/\">investingLive on the truce date</a></p>",
+   "errata": [
+    {
+     "d": "16 Dec 2026",
+     "t": "The first line overstates the reversal. Treasury reports foreign net <em>sales</em> of $29.1 billion of long-term US securities in October, while total net TIC flows were still an <em>inflow</em> of $19.1 billion. \"Foreign purchases of US financial assets turned net negative\" is true of long-term securities only; the checked paragraph below already separates the two. The November release is scheduled for 19 Jan 2027 (<a href=\"https://home.treasury.gov/news/press-releases/sb0712\">Treasury</a>)."
+    }
+   ]
   },
   {
    "date": "15 Dec",
@@ -1051,7 +1117,8 @@ window.TRACKER = {
    "resolves": "30 Sep 2027",
    "outcome": "Open",
    "updates": [
-    "15 Dec 2026: no direct effect. Williams pointed to more Fed hikes in 2027, which works against the narrower US-Japan rate gap in the 13 Dec angle but says nothing about the Bank of Japan's own rate."
+    "15 Dec 2026: no direct effect. Williams pointed to more Fed hikes in 2027, which works against the narrower US-Japan rate gap in the 13 Dec angle but says nothing about the Bank of Japan's own rate.",
+    "16 Dec 2026 (clarification; the original wording and probability stand): the wording does not say whether the rate must reach 2% at any time by 30 Sep 2027 or be at 2% or more on 30 Sep itself. These are different events; choose one before anything resolves. Resolve on the Bank of Japan's short-term policy rate, and compare the view with a dated market path for that rate before calling the market wrong."
    ]
   },
   {
@@ -1064,7 +1131,8 @@ window.TRACKER = {
     "15 Dec 2026: mixed; probability left at 60%. For the view: Williams pointed to more rate hikes in 2027, OpenAI's revenue is reported about 20% below its internal target, and the first lock-up shares unlocked today. Against it: Oracle's cloud revenue rose 80% with $42 billion of new contracts, and Oracle and the neoclouds rallied.",
     "15 Dec 2026, G20 first day: no effect. No AI or chip announcements. Trump and Xi meet on the evening of 15 December.",
     "15 Dec 2026, PPI: slightly for the view. Core PPI rose 0.4% against a 0.2% forecast, which adds to the case for Fed hikes in 2027.",
-    "16 Dec 2026: slightly for the view. October capital flow data shows foreign investors net sold US equities for the month, so the foreign inflows behind AI stocks can reverse."
+    "16 Dec 2026: slightly for the view. October capital flow data shows foreign investors net sold US equities for the month, so the foreign inflows behind AI stocks can reverse.",
+    "16 Dec 2026 (clarification; the original wording and probability stand): the stock was $125.48 when this was made, so a close below $150 on 14 Dec 2027 still allows a rise of up to 19.5%; it is not necessarily a bearish call. Still to fix before resolution: which listing and venue, what counts as the closing price, how a split is handled, and what happens if no comparable price exists."
    ]
   },
   {
@@ -1073,7 +1141,9 @@ window.TRACKER = {
    "p": "75%",
    "resolves": "31 Dec 2027",
    "outcome": "Open",
-   "updates": []
+   "updates": [
+    "16 Dec 2026 (clarification; the original wording and probability stand): still to define: whether \"reports in calendar 2027\" means results published in 2027 or fiscal quarters ending in 2027, and free cash flow as standalone quarterly operating cash flow less cash capital spending, taken by differencing the cumulative year-to-date statements. A quarter with no published result counts as pending, not as negative."
+   ]
   },
   {
    "made": "16 Dec 2026",
@@ -1082,7 +1152,8 @@ window.TRACKER = {
    "resolves": "31 Jan 2027",
    "outcome": "Open",
    "updates": [
-    "16 Dec 2026 (discussion): case for: Trump approved Nvidia H20 (2025) and H200 (Dec 2025) sales to China in exchange for a revenue cut, and the 10 Jan truce expiry forces a negotiation. Case against: the only source is Beijing's readout, Washington still sounds hawkish, and the window is six weeks over the holidays. Still to decide: whether a Trump social media post counts as official. Original 80% stands."
+    "16 Dec 2026 (discussion): case for: Trump approved Nvidia H20 (2025) and H200 (Dec 2025) sales to China in exchange for a revenue cut, and the 10 Jan truce expiry forces a negotiation. Case against: the only source is Beijing's readout, Washington still sounds hawkish, and the window is six weeks over the holidays. Still to decide: whether a Trump social media post counts as official. Original 80% stands.",
+    "16 Dec 2026 (clarification; the original wording and probability stand): a statement and a rule taking effect are different things, and this forecast counts an official statement. Record now the restrictions in force on 16 Dec, which authorities count (Commerce, BIS, the White House), the cutoff (31 Jan 2027) and the primary document that would settle it. A press report alone does not."
    ]
   },
   {
@@ -1092,7 +1163,8 @@ window.TRACKER = {
    "resolves": "Mid-Jan 2027, when November data is released",
    "outcome": "Open",
    "updates": [
-    "16 Dec 2026 (discussion): for: November's tech selloff was bigger than October's (Nasdaq -3.8%, tech sector -9.8%, Nvidia about -26%, Jensen Huang resigned 12 Nov), and October's double-digit chip fall came with foreign net selling of US equities. Against: falling prices do not show who sold, and retail investors made a record opening bid for Nvidia on 12 Nov. Original 75% stands."
+    "16 Dec 2026 (discussion): for: November's tech selloff was bigger than October's (Nasdaq -3.8%, tech sector -9.8%, Nvidia about -26%, Jensen Huang resigned 12 Nov), and October's double-digit chip fall came with foreign net selling of US equities. Against: falling prices do not show who sold, and retail investors made a record opening bid for Nvidia on 12 Nov. Original 75% stands.",
+    "16 Dec 2026 (clarification; the original wording and probability stand): resolve on foreign net purchases of US equities alone, from Treasury's TIC release for November, scheduled for 19 Jan 2027. October showed net sales of about $3.9 billion of US equities in Treasury's tables."
    ]
   }
  ],

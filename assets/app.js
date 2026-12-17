@@ -169,6 +169,12 @@
   function isDone(kind, item) { var o = load(kind, {}), ks = tickKeys(item); for (var i = 0; i < ks.length; i++) if (ks[i] in o) return o[ks[i]]; return !!item.d; }
   function setDone(kind, item, v) { var o = load(kind, {}); o[item.id || hash(item.t)] = v; save(kind, o); }
 
+  function rlHtml(it) {
+    var h = lead(it.t);
+    if (it.model) h += '<span class="rest rl-add"><b>Model answer</b> (' + esc(it.model.d) + "): " + it.model.t + "</span>";
+    (it.fixes || []).forEach(function (f) { h += '<span class="rest rl-add"><b>Correction</b> (' + esc(f.d) + "): " + f.t + "</span>"; });
+    return h;
+  }
   function lead(t) {
     var i = t.indexOf(". ");
     return i < 0 ? "<b>" + t + "</b>" : "<b>" + t.slice(0, i + 1) + '</b> <span class="rest">' + t.slice(i + 2) + "</span>";
@@ -514,7 +520,7 @@
       ol.innerHTML = "";
       var s = relearnSplit();
       if (!s.open.length) { ol.innerHTML = '<li class="empty">Nothing open. New misses from the weekly review land here.</li>'; }
-      s.open.forEach(function (it) { ol.appendChild(checkRow(lead(it.t), false, function (v) { setDone("rl", it, v); hero(); tiles(); })); });
+      s.open.forEach(function (it) { ol.appendChild(checkRow(lead(it.t) + (it.model ? ' <a class="rest" href="log.html#relearn">Model answer in the Log</a>' : ""), false, function (v) { setDone("rl", it, v); hero(); tiles(); })); });
     }
     relearn();
     hero();
@@ -648,8 +654,8 @@
       ro.innerHTML = ""; rd.innerHTML = "";
       var s = relearnSplit(), all = s.open.length + s.done.length;
       if (!s.open.length) ro.innerHTML = '<li class="empty">Nothing open. New misses from the weekly review land here.</li>';
-      s.open.forEach(function (it) { ro.appendChild(checkRow(lead(it.t), false, function (v) { setDone("rl", it, v); relearn(); })); });
-      s.done.forEach(function (it) { rd.appendChild(checkRow(lead(it.t), true, function (v) { setDone("rl", it, v); relearn(); })); });
+      s.open.forEach(function (it) { ro.appendChild(checkRow(rlHtml(it), false, function (v) { setDone("rl", it, v); relearn(); })); });
+      s.done.forEach(function (it) { rd.appendChild(checkRow(rlHtml(it), true, function (v) { setDone("rl", it, v); relearn(); })); });
       $("#relearn-done-sum").textContent = "Cleared (" + s.done.length + ")";
       $("#relearn-sub").textContent = s.done.length + " of " + all + " cleared";
       $("#relearn-bar").innerHTML = pctBar(s.done.length, all, "orange", s.done.length + " of " + all + " cleared");
@@ -664,7 +670,7 @@
       return '<li><span class="p">' + esc(x.p) + '</span><span class="q">' + esc(x.t) + '<span class="st">' + esc(x.outcome || "Open") + '</span></span><span class="m">Made ' + esc(x.made) + " · resolves " + esc(x.resolves) + (open && left != null && left >= 0 ? " · " + left + " days left" : "") + "</span>" + (span ? pctBar(gone, span, "pink", gone + " of " + span + " days elapsed") : "") + ups + "</li>";
     }).join("") + "</ul>" : '<p class="fine">No forecasts yet. Each market note adds one, with a probability and a date.</p>';
     $("#note-list").innerHTML = D.notes.map(function (n) {
-      return '<details class="note"><summary><span class="nd">' + esc(n.date) + "</span><span>" + esc(n.title) + '</span></summary><div class="nb">' + n.html + "</div></details>";
+      return '<details class="note"><summary><span class="nd">' + esc(n.date) + "</span><span>" + esc(n.title) + '</span></summary><div class="nb">' + n.html + (n.errata || []).map(function (e) { return '<p class="erratum"><strong>Correction, ' + esc(e.d) + ":</strong> " + e.t + "</p>"; }).join("") + "</div></details>";
     }).join("");
     renderNetwork();
   }
@@ -832,7 +838,7 @@
   }
   function reasonSummary(st) {
     var lv = st.level, h = '<p class="big">' + st.n + "<small>of " + st.target + " sessions</small></p>" + pctBar(st.n, st.target, "", st.n + " of " + st.target + " sessions");
-    h += '<dl class="pfacts"><div><dt>Level</dt><dd>' + lv + " of 4</dd></div><div><dt>Average, last five</dt><dd>" + (st.avg5 == null ? "No sessions yet" : one(st.avg5) + " of 10") + "</dd></div><div><dt>Mark to reach</dt><dd>7 at Level 4</dd></div></dl>";
+    h += '<dl class="pfacts"><div><dt>Level</dt><dd>' + lv + " of 4</dd></div><div><dt>Average, last five</dt><dd>" + (st.avg5 == null ? "No sessions yet" : one(st.avg5) + " of 10, from " + Math.min(5, st.S.length) + (Math.min(5, st.S.length) === 1 ? " session" : " sessions")) + "</dd></div><div><dt>Mark to reach</dt><dd>7 at Level 4</dd></div></dl>";
     return h;
   }
   function trendChart(el, st) {
