@@ -459,6 +459,7 @@ mark{background:var(--ambert);color:inherit;border-radius:2px;padding:0 1px}
 .btn.kind[aria-pressed="false"]{color:var(--muted);background:none;text-decoration:line-through;text-decoration-color:var(--mark)}
 .btn.kind[aria-pressed="false"] .dot{background:var(--rule)}
 .gantt{margin:0 0 1.2rem}
+.gantt .gend{margin:.7rem 0 0}
 .gantt .gm{display:grid;grid-template-columns:repeat(9,1fr);font-weight:700;font-size:.72rem;line-height:1;color:var(--muted);margin-bottom:.6rem}
 .gantt .gm span{padding-left:4px;border-left:1px solid var(--rule)}
 .gantt .gm span.cur{color:var(--pri)}

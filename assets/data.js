@@ -106,7 +106,7 @@ window.TRACKER = {
   },
   {
    "d": "2026-12-18",
-   "t": "Relearn and cold review: every Know cold section covered so far, no notes",
+   "t": "Optional, the day after your last final: relearn and cold review of every Know cold section covered so far, no notes",
    "k": "plan"
   },
   {

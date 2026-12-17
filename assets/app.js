@@ -900,6 +900,8 @@
       var cls = today > p.e ? " past" : today >= p.d ? " now" : "";
       g += '<div class="gr"><span class="gb' + cls + '" style="left:' + l.toFixed(2) + "%;width:" + (r - l).toFixed(2) + '%">' + esc(p.n) + '<span class="gn">: ' + esc(p.name) + "</span></span>" + (today >= spanStart && today <= spanEnd ? '<i class="gt" style="left:' + pct(today).toFixed(2) + '%"></i>' : "") + "</div>";
     });
+    var later = ev.filter(function (x) { return x.d > spanEnd; }).length;
+    g += '<p class="fine gend">This calendar ends in May 2028. ' + (later ? later + (later === 1 ? " later date is" : " later dates are") + " not drawn here; " : "") + 'later windows, such as Singapore postings for summer 2029 (expected from July 2028), are tracked in <a href="recruiting.html#opportunities">Recruiting</a>.</p>';
     $("#gantt").innerHTML = g;
 
     $("#cal-toc").innerHTML = months.map(function (d) { return '<a href="#m-' + iso(d).slice(0, 7) + '">' + FULL[d.getMonth()] + " " + d.getFullYear() + "</a>"; }).join("");
