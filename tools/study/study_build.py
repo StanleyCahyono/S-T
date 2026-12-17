@@ -5,7 +5,7 @@ import re, json, html, math, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/study-preview/"
 OUT = os.path.join(ROOT, "assets/study/")
-VER = "20261216a"
+VER = "20261216b"
 
 # ------------------------------------------------------------------ bond arithmetic (used by the figures and the self-check)
 def price(c, y, n, f=1):

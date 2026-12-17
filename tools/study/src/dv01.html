@@ -38,7 +38,7 @@
 
 <section id="two-year" data-nav="The first number">
 <h2>The first number</h2>
-<p>{{CS:price-and-yield}} found that the two-year 4% annual bond at par has a modified duration of 1.8861. With $10 million of face at a price of 100, the market value is $10,000,000.</p>
+<p>{{CS:price-and-yield}} found that the two-year 4% bond at par, paying its coupon once a year and compounded annually, has a modified duration of 1.8861. With $10 million of face at a price of 100, the market value is $10,000,000.</p>
 <div class="eq" data-tex="\begin{aligned} \text{DV01} &amp;= 1.8861 \times 10{,}000{,}000 \times 0.0001 \\ &amp;\approx \$1{,}886 \text{ per bp} \end{aligned}">DV01 = 1.8861 × 10,000,000 × 0.0001 ≈ $1,886 per bp</div>
 <p>Never trust a risk number you have computed only one way. Reprice the bond one basis point up and one basis point down, as in {{S:price-and-yield}}:</p>
 <div class="tw" data-scroll><table>
@@ -69,7 +69,7 @@
 <tr><td>+25 bp</td><td class="n">−$47,152</td><td class="n">−$46,984</td><td class="n">+$168</td></tr>
 <tr><td>+100 bp</td><td class="n">−$188,609</td><td class="n">−$185,941</td><td class="n">+$2,668</td></tr>
 </tbody></table></div>
-<p>The difference is always in the holder's favour, and it grows much faster than the move: a move four times as large produces a gap about sixteen times as large. This property is called positive <em>convexity</em>. The price–yield line is not straight. It bends upward, so it sits above its own tangent everywhere except the point of contact.</p>
+<p>The difference is always in the holder's favour, and it grows much faster than the move: a move four times as large produces a gap about sixteen times as large. This property is called positive <em>convexity</em>. A single payment has it too: 100 ÷ (1 + y)<sup>t</sup> is a curve, not a line, because each rise in yield is applied to a value that has already shrunk, so equal yield steps take away less and less. The price–yield line is not straight. It bends upward, so it sits above its own tangent everywhere except the point of contact.</p>
 <p>Why does it bend that way? As yields rise, every payment is worth less, but the distant payments shrink the most. The bond's remaining value therefore shifts toward its nearer payments, which are less sensitive, so each further basis point costs a little less than the one before. The slope itself is easing as you move along it. In the other direction the opposite happens, and each further basis point of rally earns slightly more.</p>
 <p>The practical rule: for a move of a few basis points on an ordinary bond, DV01 times the move is accurate to well under one percent. For a move of a full percentage point, reprice.</p>
 </section>
@@ -115,7 +115,7 @@
 <div class="eq" data-tex="\frac{d}{dy}\left[\frac{CF}{(1+y/2)^{i}}\right] = -\,\frac{i}{2}\times\frac{CF}{(1+y/2)^{i+1}}">slope of CF ÷ (1 + y/2)^i with respect to y = −(i ÷ 2) × CF ÷ (1 + y/2)^(i + 1)</div>
 <p>The i ÷ 2 is simply the time to that payment in years: payment 20 arrives after 10 years. Summing these slopes over all twenty payments and dividing by the price gives a modified duration of <strong>8.175717</strong>. Then</p>
 <div class="eq" data-tex="\begin{aligned} \text{DV01} &amp;= 8.175717 \times 10{,}000{,}000 \times 0.0001 \\ &amp;= \$8{,}175.72 \text{ per bp} \end{aligned}">DV01 = 8.175717 × 10,000,000 × 0.0001 = $8,175.72 per bp</div>
-<p>Two unrelated routes, one answer. Return to the opening question: the ten-year loses about $8,176 for one basis point and the two-year about $1,900 on the same twice-yearly basis, a ratio a little above four to one. The same face amount carries more than four times the interest-rate risk.</p>
+<p>Two unrelated routes, one answer. Return to the opening question: the ten-year, paying twice a year, loses $8,175.72 for one basis point. The two-year is $1,886.09 with annual coupons, or $1,903.86 if it too paid and compounded twice a year. On the same twice-yearly basis the ratio is a little above four to one. The same face amount carries more than four times the interest-rate risk.</p>
 <h3>A larger move, and what the number leaves out</h3>
 <p>For a rise of 25 basis points the straight-line estimate is 25 × $8,175.72 = $204,392.92 lost. Repricing at 4.25% gives a loss of $201,948.65. The gap of $2,444 is convexity again, and it is larger than the two-year's $168 both because the position has more risk and because longer bonds bend more.</p>
 <p>One more boundary. Everything here is an <em>instantaneous revaluation</em>: the same bond, on the same date, at a different yield. It is not the return from holding the bond for a month. A holding-period return also includes the coupon income earned, the cost of financing the position, and the fact that the bond is a month shorter at the end. Those pieces have their own chapter. Keeping them separate is what lets you say precisely which part of a day's profit came from yields moving.</p>
@@ -173,7 +173,7 @@
 <div class="prob" id="p-dv-4">
 <p class="q"><span class="pn">4</span>A colleague reports that the two-year position from this chapter has a DV01 of $188,609 and concludes it is "much riskier than the ten-year". Find the mistake and say what the number they computed actually is.</p>
 <details class="sol"><summary>Full solution</summary>
-<p>They multiplied by 0.01 instead of 0.0001. $188,609 is the straight-line estimate of the loss for a rise of 100 basis points, not one. The correct DV01 is $1,886, against $8,176 for the ten-year, so the ten-year carries more than four times the risk.</p>
+<p>They multiplied by 0.01 instead of 0.0001. $188,609 is the straight-line estimate of the loss for a rise of 100 basis points, not one. The correct DV01 is $1,886 for the annual-coupon two-year ($1,904 on a twice-yearly basis), against $8,176 for the ten-year, so the ten-year carries more than four times the risk.</p>
 <p>The quick check is the per-million figure: about $190 per million for a two-year. Ten million should be near $1,900.</p>
 </details>
 </div>

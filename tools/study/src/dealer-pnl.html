@@ -46,7 +46,7 @@
 <li><strong>Result.</strong> 9,980,000 − 9,997,000 = <strong>−$17,000</strong>.</li>
 </ol>
 <p>The two numbers are reconciled by one line:</p>
-<div class="eq" data-tex="\text{P\&amp;L} = \text{edge captured} + \text{inventory P\&amp;L} = 8{,}000 - 25{,}000 = -17{,}000">P&amp;L = edge captured + inventory P&amp;L = 8,000 − 25,000 = −17,000</div>
+<div class="eq" data-tex="\text{P\&amp;L} = \text{edge captured} + \text{inventory P\&amp;L} = 8{,}000 + (-25{,}000) = -17{,}000">P&amp;L = edge captured + inventory P&amp;L = 8,000 + (−25,000) = −17,000</div>
 <p>The inventory loss can be checked directly. The dealer was long $5 million while the mid fell 8 cents, then long $15 million and then $20 million as the price kept falling:</p>
 <div class="tw" data-scroll><table>
 <thead><tr><th>Between</th><th class="n">Position held</th><th class="n">Move in the mid</th><th class="n">Inventory P&amp;L</th></tr></thead>
@@ -66,7 +66,7 @@
 <h2>Why the flow was one-sided</h2>
 <p>It would be comforting to call that day bad luck. Some of it is not. Ask who the sellers were.</p>
 <p>Some clients sell for reasons that have nothing to do with the bond: a fund has redemptions to meet, an insurer is rebalancing. Their trades tell the dealer nothing about where the price is going. Others sell because they have worked out something the market has not yet absorbed: a weak earnings report coming, a downgrade, a large holder about to liquidate. Their trades are followed, on average, by a lower price.</p>
-<p>The dealer cannot tell them apart at the moment of the trade. But it can see the consequence. When it buys, it is more likely than chance that the price will fall afterwards, because the informed sellers are in the mix. When it sells, the price is more likely to rise. The dealer's fills are tilted against it. This is <em>adverse selection</em>: the trades that reach you are selected, by the people who chose to do them, to be the ones you would have preferred to avoid.</p>
+<p>The dealer cannot tell them apart at the moment of the trade. But it can see the consequence. When it buys, the price falls afterwards on average, because the informed sellers are in the mix; when it sells, it rises on average. An average can come from a few large moves: it does not mean the price moves against the dealer after more than half of its trades. The dealer's fills are tilted against it. This is <em>adverse selection</em>: the trades that reach you are selected, by the people who chose to do them, to be the ones you would have preferred to avoid.</p>
 <p>It is worth separating this from two things it is often confused with.</p>
 <ul>
 <li><strong>It is not bad luck.</strong> Bad luck averages out. Adverse selection is a systematic cost of quoting to people who may know more than you.</li>
@@ -144,11 +144,11 @@
 </details>
 </div>
 <div class="prob" id="p-dp-4">
-<p class="q"><span class="pn">4</span>A desk reviews two clients. Client A's trades earn the desk an average edge of 3 cents, and the mid is on average 5 cents worse for the desk an hour later. Client B's trades earn 1 cent, and the mid is on average unchanged an hour later. Which client is more valuable, and what would you change about the prices shown to each?</p>
+<p class="q"><span class="pn">4</span>A desk reviews two clients. Client A's trades earn the desk an average edge of 3 cents per $100 of face, and the mid is on average 5 cents worse for the desk an hour later. Client B's trades earn 1 cent, and the mid is on average unchanged an hour later. All averages are weighted by trade size. Which client is more valuable, and what would you change about the prices shown to each?</p>
 <details class="sol"><summary>Full solution</summary>
 <p>Per trade, client A is worth 3 − 5 = <strong>−2 cents</strong> and client B is worth 1 − 0 = <strong>+1 cent</strong>. Client B is the valuable one, despite paying a third of the spread.</p>
 <p>Client A's flow is informed, or at least well timed. The desk should quote A wider, quote smaller size, or hedge immediately after A trades, and it should treat A's direction as information for its own mid. Client B can be shown tighter prices to win more of its business, since its trades do not move the market.</p>
-<p>A good answer adds that an hour is one choice of horizon, and that the measurement needs enough trades to be distinguishable from chance.</p>
+<p>A good answer adds that an hour is one choice of horizon, that the measurement needs enough trades to be distinguishable from chance, and that A's −5 cents may come from a few large moves rather than from the mid moving against the desk on most of A's trades.</p>
 </details>
 </div>
 </section>
@@ -168,7 +168,7 @@
 <section id="close" data-nav="Close the loop">
 <h2>Close the loop</h2>
 <p><strong>From memory, in two sentences:</strong> what are the two parts of a dealer's profit, and why is the break-even half-spread equal to the share of informed trades times the loss on each?</p>
-<p><strong>Where this leaves you.</strong> You have followed a trade from order to settlement, compared the ways of finding a price, and split a dealer's day into edge and inventory. The market-making chapters planned later turn this into practice: choosing a width, skewing for inventory, and a quoting game marked round by round.</p>
+<p><strong>Where this leaves you.</strong> You have followed a trade from order to settlement, compared the ways of finding a price, and split a dealer's day into edge and inventory. The market-making chapters planned later turn this into practice: choosing a width, skewing for inventory, and a quoting game. The game is played and scored in the chat with Claude, not on this site.</p>
 <p><strong>Next.</strong> <a data-s-link href="?chapter=overnight-rates">{{CS:overnight-rates}}</a> returns to rates, starting from the overnight rate that every yield is built on.</p>
 <p><strong>If something did not hold.</strong> For edge against the mid, return to <a data-s-link href="?chapter=order-to-settlement#trade">{{S:order-to-settlement}}</a>. For why resting orders are filled at bad times, <a data-s-link href="?chapter=venues#queue">who gets filled first</a>.</p>
 <h3>Where this sits on the site</h3>

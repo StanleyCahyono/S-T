@@ -64,7 +64,7 @@
 <li><strong>Hedge with something liquid.</strong> Sell ten-year futures, or another government bond, with the same sensitivity. This takes seconds, costs little, and removes most of the exposure to the level of yields. It leaves the residual risks that {{S:curve-risk}} named: this bond can move differently from the hedge.</li>
 <li><strong>Hold it.</strong> If the desk was short the bond, or the trader expects yields to fall, the position may be welcome. That is now a view, with a limit set by the desk's risk manager.</li>
 </ul>
-<p>Suppose the trader hesitates and the market falls three thirty-seconds before any hedge is in place. The position, marked at the new mid of 99-14, is worth 3 × 15,625 = $46,875 less. Against an edge of $15,625, the trade is $31,250 under water, ten minutes old. Nothing was wrong with the price. The loss came from holding $41,000 per basis point with no hedge.</p>
+<p>Suppose the trader hesitates and the market falls three thirty-seconds before any hedge is in place. Count it as edge plus the profit or loss on the inventory, signed: the edge is +$15,625, and the bank is long 500,000 units of $100 whose mid fell three thirty-seconds, so inventory P&amp;L is +500,000 × (−3 ÷ 32) = −$46,875. Together: +15,625 − 46,875 = −$31,250, ten minutes old. Nothing was wrong with the price. The loss came from holding $41,000 per basis point with no hedge.</p>
 <p>This is the first idea to carry into every later chapter on trading: a dealer's profit is the edge it is paid <em>minus</em> what its inventory does while it holds it. The two are different in kind, and the second is usually larger.</p>
 </section>
 
@@ -82,9 +82,9 @@
 
 <section id="settle" data-nav="Settlement">
 <h2>The next day: settlement</h2>
-<p>Government bonds in the United States settle on the business day after the trade, written T+1. On that day the bond moves from the pension fund's custodian to the bank's, and the cash moves the other way, at the same instant. Neither leg can happen without the other. That arrangement, <em>delivery versus payment</em>, means neither side is ever in the position of having handed over its asset and received nothing.</p>
+<p>Government bonds in the United States settle on the business day after the trade, written T+1. On that day the bond moves from the pension fund's custodian to the bank's, and the cash moves the other way, at the same instant. Neither leg can happen without the other. That arrangement, <em>delivery versus payment</em>, means neither side is ever in the position of having handed over its asset and received nothing. It is not the same thing as central clearing: delivery versus payment removes the risk of losing the whole amount at settlement, while a clearing house, where there is one, also takes on the risk that one side fails before settlement and the trade has to be replaced.</p>
 <p>The pension fund receives its cash on the settlement date, not when the trader said "done". Between the two dates each side is exposed to the other failing to perform, and to the price moving in the meantime. The exposure is not the full $50 million: if the bank failed, the fund would still have its bond and would need to sell it again, perhaps at a worse price. The risk is the cost of replacing the trade.</p>
-<p>Sometimes the seller cannot deliver, typically because it was relying on receiving the bond from someone else who did not deliver. This is a <em>fail</em>. The trade is not cancelled. The seller simply does not get paid until it delivers, and so loses the interest on the cash. On $49.75 million at 4.10%, one day's fail costs about 49,750,000 × 0.0410 ÷ 360 = $5,666. Fails cascade: one missing delivery can hold up a chain of trades in the same bond.</p>
+<p>Sometimes the seller cannot deliver, typically because it was relying on receiving the bond from someone else who did not deliver. This is a <em>fail</em>. The trade is not cancelled. The seller simply does not get paid until it delivers. Keep three effects apart. It forgoes interest on the cash it should have received: on $49.75 million at 4.10%, about 49,750,000 × 0.0410 ÷ 360 = $5,666 a day. It may owe a fails charge, which in Treasuries is a market-practice penalty that matters most when short rates are low. And it still holds the bond, which it can finance in repo, which offsets part of the cost. Fails cascade: one missing delivery can hold up a chain of trades in the same bond.</p>
 </section>
 
 <section id="vary" data-nav="Change one assumption">
@@ -123,7 +123,7 @@
 <p class="q"><span class="pn">3</span>A firm sells $80 million of a bond at par for settlement tomorrow, expecting to receive the bond today from another trade. That delivery does not arrive, and the firm fails for three days, over a weekend. The overnight rate is 4.25%. What does the fail cost in lost interest? Is the original sale cancelled?</p>
 <details class="sol"><summary>Full solution</summary>
 <p>The firm is owed $80,000,000 and does not receive it for three days.</p>
-<p>80,000,000 × 0.0425 × 3 ÷ 360 = <strong>$28,333</strong>.</p>
+<p>80,000,000 × 0.0425 × 3 ÷ 360 = <strong>$28,333</strong> of interest forgone, before any fails charge and before the offsetting value of still holding the bond, which can be financed in repo.</p>
 <p>The sale is not cancelled. It settles at the original price when the bond is finally delivered. The firm that failed to deliver to this one bears the same kind of cost on its own trade.</p>
 </details>
 </div>

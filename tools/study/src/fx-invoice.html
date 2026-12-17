@@ -21,7 +21,7 @@
 <tr><td>Exposure</td><td>An amount in a foreign currency that you will have to pay or will receive</td></tr>
 <tr><td>Break-even rate</td><td>The exchange rate at which the deal's margin is exactly zero</td></tr>
 <tr><td>Deliverable forward</td><td>A forward in which both currencies actually change hands</td></tr>
-<tr><td>Non-deliverable forward (NDF)</td><td>A forward settled by paying only the difference, in dollars, against a published fixing</td></tr>
+<tr><td>Non-deliverable forward (NDF)</td><td>A forward settled by paying only the difference against a published fixing, in the currency the contract names: usually dollars offshore, rupiah for Bank Indonesia's domestic NDF</td></tr>
 </tbody></table></div>
 <p>All figures here are illustrative. Both currencies use 90 days over 360 to keep the arithmetic in view; real rupiah conventions differ, and a bank's quote already includes them.</p>
 </section>
@@ -64,12 +64,12 @@
 </tbody></table></div>
 <p>How each column is built:</p>
 <ul>
-<li><strong>Unhedged:</strong> 37.8 − 2,000,000 × spot.</li>
+<li><strong>Unhedged:</strong> 37.8 − 2,000,000 × spot ÷ 1,000,000,000, converting the cost to billions before subtracting.</li>
 <li><strong>Forward on all:</strong> 37.8 − 35.77, the same in every row.</li>
 <li><strong>Forward on half:</strong> one million dollars at 17,883.7 and one million at spot.</li>
-<li><strong>Option:</strong> the right, but not the obligation, to buy USD 2,000,000 at 18,000, bought today for Rp 160 per dollar, Rp 320 million in all. The importer pays the lower of spot and 18,000, plus the premium.</li>
+<li><strong>Option:</strong> the right, but not the obligation, to buy USD 2,000,000 at 18,000, bought today for Rp 160 per dollar, Rp 320 million in all. The importer pays the lower of spot and 18,000, plus the premium. Keep the strike, 18,000, apart from the most the importer can pay including the premium, 18,160 a dollar.</li>
 </ul>
-<p>Read across a row and the trade-offs are plain. The forward wins only when the rupiah weakens; the unhedged position wins only when it strengthens. The half hedge is the average. The option costs Rp 320 million in every row, protects fully above 18,000, and keeps most of the gain if the rupiah strengthens.</p>
+<p>Read across a row and the trade-offs are plain. The forward on all beats staying open whenever spot ends above the forward itself, 17,883.69; the unhedged position wins only below it. The half hedge is the average. The option costs Rp 320 million in every row, protects fully above 18,000, and keeps most of the gain if the rupiah strengthens.</p>
 <div class="pair">
 <div class="bad"><h3>The tempting wrong judgement</h3><p>"The rupiah strengthened to 17,000. The hedge lost Rp 1.77 billion. Hedging was a mistake."</p><p>The first mistaken step is judging a hedge by the outcome. Its job was to make the margin known, and it did: Rp 2.03 billion, exactly as planned. The Rp 1.77 billion is the gain the importer chose not to bet on.</p></div>
 <div class="bad"><h3>The other tempting mistake</h3><p>"Spot is 17,800 and the forward is 17,884, so the bank is charging 84 rupiah to hedge."</p><p>The first mistaken step is reading the forward points as a fee. They are the rupiah's higher interest rate. An importer who kept the rupiah on deposit for 90 days and bought dollars at the end would earn that interest and face the risk; the forward simply prices the same thing without the risk.</p></div>
@@ -80,9 +80,9 @@
 <h2>How it is done in practice</h2>
 <p>The rupiah is not traded freely offshore in deliverable form, and Bank Indonesia sets rules on who may buy dollars onshore and why.</p>
 <ul>
-<li><strong>Onshore, deliverable.</strong> An Indonesian bank sells the importer dollars forward, and the dollars are paid to the supplier on the date. Bank Indonesia requires domestic foreign exchange purchases above a set size to be backed by documents showing a real underlying need, such as this invoice. In April 2026 it described that threshold as USD 50,000.</li>
+<li><strong>Onshore, deliverable.</strong> An Indonesian bank sells the importer dollars forward, and the dollars are paid to the supplier on the date. Bank Indonesia requires foreign currency purchases against rupiah above set sizes to be backed by documents showing a real underlying need, such as this invoice, and the size depends on the transaction. Its regulation in force from 1 July 2026 (PADG 15/2026, Article 25) sets USD 10,000 a month per party for cash purchases and USD 100,000 a month per party for forward and domestic NDF purchases. Rules like these are amended often, so check the current text before relying on a figure.</li>
 <li><strong>Onshore, non-deliverable.</strong> Bank Indonesia also runs a domestic non-deliverable forward market, settled in rupiah against a reference rate.</li>
-<li><strong>Offshore, non-deliverable.</strong> Investors and banks outside Indonesia trade USD/IDR NDFs: on the date, only the difference between the agreed rate and the fixing is paid, in dollars. The fixing is the Jakarta Interbank Spot Dollar Rate, JISDOR, published by Bank Indonesia.</li>
+<li><strong>Offshore, non-deliverable.</strong> Investors and banks outside Indonesia trade USD/IDR NDFs: on the date, only the difference between the agreed rate and the fixing is paid, usually in dollars; the settlement currency is whatever the contract states. The fixing is the Jakarta Interbank Spot Dollar Rate, JISDOR, published by Bank Indonesia.</li>
 </ul>
 <p>For the importer, the deliverable forward is the natural tool: it needs the actual dollars, and it has the invoice the rules ask for. An NDF hedges the rate but delivers no dollars, so the importer would still have to buy them at spot and settle the NDF's difference separately.</p>
 </section>
@@ -136,7 +136,7 @@
 <div class="prob" id="p-fxi-4">
 <p class="q"><span class="pn">4</span>The importer's CFO says: "The forward is 17,884 and our analysts expect 17,500. Why lock in a worse rate?" Answer in three sentences, using the break-even.</p>
 <details class="sol"><summary>One strong answer</summary>
-<p>The forward is not a worse rate; it is today's rate plus the rupiah's extra interest, and the analysts' 17,500 is a forecast that may be wrong by several percent either way. At 18,900 the whole Rp 2.2 billion margin is gone, and a 6% move in three months has happened before. If the business can absorb a loss on this shipment, leaving it open is a bet worth sizing; if it cannot, the forward buys certainty for about Rp 167 million against today's spot.</p>
+<p>The forward is not a worse rate; it is today's rate plus the rupiah's extra interest, and the analysts' 17,500 is a forecast that may be wrong by several percent either way. At 18,900 the whole Rp 2.2 billion margin is gone. That is a 6.18% rise in USD/IDR from 17,800, which is the same as a 5.82% fall in the rupiah's value in dollars (17,800 ÷ 18,900 − 1), and a move that size in three months has happened before. If the business can absorb a loss on this shipment, leaving it open is a bet worth sizing; if it cannot, the forward buys certainty for about Rp 167 million against today's spot.</p>
 </details>
 </div>
 </section>

@@ -78,7 +78,7 @@
 <li><strong>Convexity.</strong> {{CS:dv01}} showed that the straight-line estimate drifts for larger moves. For moves of 5 to 20 basis points the correction is small next to $123,000, but it is not zero, and the two legs have different convexity.</li>
 <li><strong>Carry and financing.</strong> While the position is open you earn the coupon on the bond you own, pay the coupon on the bond you are short, and pay or receive interest on the cash used to finance both in the repo market. Over a week this can matter as much as a basis point or two.</li>
 <li><strong>The passage of time.</strong> Each day both bonds are a day shorter, which changes their yields and their DV01s even if the curve does not move.</li>
-<li><strong>Transaction costs.</strong> Selling $43 million of two-years costs the bid–offer spread, paid once going in and once coming out.</li>
+<li><strong>Transaction costs.</strong> Crossing an unchanged two-way quote costs half the bid–offer spread against mid on each trade, so going in and coming out costs one whole spread on each leg, before market impact and fees.</li>
 <li><strong>Basis.</strong> If the hedge were a futures contract or a swap instead of the bond itself, the hedge instrument's yield could move differently from the bond's.</li>
 </ul>
 <p>The honest claim is narrow: <em>to a first approximation, and before costs and carry, this book's profit or loss is minus $8,200 times the change in 2s10s.</em> That is true and useful. "This book is hedged" is neither.</p>
@@ -163,8 +163,8 @@
 <p>There is no single right answer. A defensible one checks several things and says what each would show:</p>
 <ul>
 <li><strong>Which leg moved.</strong> A policy repricing shows up mainly in the two-year. A change in the compensation for holding long bonds shows up mainly in the ten-year and beyond.</li>
-<li><strong>Pricing of expected policy rates.</strong> Overnight index swaps and policy-rate futures show the expected path directly. If they moved, expectations moved.</li>
-<li><strong>Real yields and inflation compensation.</strong> Splitting the ten-year move into its inflation-linked yield and the inflation compensation shows whether the market repriced growth and policy, or inflation.</li>
+<li><strong>Pricing of expected policy rates.</strong> Overnight index swaps and policy-rate futures show the expected path, though not purely: their rates also carry risk premia, which the Fed's own research finds can be sizeable beyond a few months. If they moved, expectations probably moved.</li>
+<li><strong>Real yields and inflation compensation.</strong> Splitting the ten-year move into its inflation-linked yield and the inflation compensation shows whether the market repriced growth and policy, or inflation. Breakevens are compensation, not pure expectations: they include an inflation risk premium and a liquidity premium on the inflation-linked bond.</li>
 <li><strong>Supply news.</strong> A large or poorly received auction, or a change in the expected volume of issuance, points at the long end and at compensation for holding it.</li>
 <li><strong>The event window.</strong> If the move happened in the minutes after a data release or a policy statement, that event is the first suspect.</li>
 </ul>

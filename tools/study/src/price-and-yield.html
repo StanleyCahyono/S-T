@@ -78,13 +78,13 @@
 <p>Three things to read off it. The minus sign says value falls when yield rises. The factor t says a payment twice as far away is, to a first approximation, twice as sensitive. And at t = 0, cash paid today, the slope is zero: money you already hold does not care about yields. That boundary case is a quick way to check the formula has the right shape.</p>
 <p>Apply it to the two payments of our bond at a 4% yield:</p>
 <div class="tw" data-scroll><table>
-<thead><tr><th>Payment</th><th class="n">Value today</th><th class="n">Slope (per unit of yield)</th></tr></thead>
+<thead><tr><th>Payment</th><th class="n">Value today</th><th class="n">Size of the slope (per unit of yield; the slope itself is negative)</th></tr></thead>
 <tbody>
 <tr><td>$4 in year 1</td><td class="n">3.846154</td><td class="n">1 × 4 ÷ 1.04² = 3.698</td></tr>
 <tr><td>$104 in year 2</td><td class="n">96.153846</td><td class="n">2 × 104 ÷ 1.04³ = 184.911</td></tr>
 <tr><td>Whole bond</td><td class="n">100.000000</td><td class="n">188.609</td></tr>
 </tbody></table></div>
-<p>Divide the total slope by the price, 188.609 ÷ 100, and you get <strong>1.8861</strong>. This number is the bond's <em>modified duration</em>: the fraction of its value the bond loses for a one-unit rise in yield. A full unit of yield would be 100 percentage points, which never happens, so scale it down. For a move of 0.0025 the estimate is 1.8861 × 0.0025 = 0.4715%, or 0.4715 points on a price of 100. The exact answer was 0.4698 points. The estimate is close but not identical, and the small gap has a cause that {{S:dv01}} draws for you.</p>
+<p>The bond's slope is −188.609, the sum of the two negative slopes. Divide its size by the price, 188.609 ÷ 100, and you get <strong>1.8861</strong>. This number is the bond's <em>modified duration</em>, D = −P′ ÷ P: the fraction of its value the bond loses for a one-unit rise in yield, assuming the issuer pays in full. A full unit of yield would be 100 percentage points, which never happens, so scale it down. For a move of 0.0025 the estimate is 1.8861 × 0.0025 = 0.4715%, or 0.4715 points on a price of 100. The exact answer was 0.4698 points. The estimate is close but not identical, and the small gap has a cause that {{S:dv01}} draws for you.</p>
 </section>
 
 <section id="vary" data-nav="Change one assumption">

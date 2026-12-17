@@ -33,7 +33,7 @@
 <div class="eq" data-tex="\text{spread} \approx p \times (1 - R) \quad\Rightarrow\quad p \approx \frac{\text{spread}}{1 - R}">spread ≈ p × (1 − R), so p ≈ spread ÷ (1 − R)</div>
 <ol class="steps">
 <li><strong>Predict.</strong> A 1.8% spread with 60% lost in default needs a default chance a bit above 1.8%: about 3%.</li>
-<li><strong>Compute.</strong> p ≈ 0.0180 ÷ (1 − 0.40) = <strong>3.0% a year</strong>.</li>
+<li><strong>Compute.</strong> p ≈ 0.0180 ÷ (1 − 0.40) = <strong>3.0% a year</strong>. Strictly this is a hazard rate, a default intensity, under the approximation that the whole spread pays for default. Held constant, it gives a one-year default probability of 1 − e<sup>−0.03</sup> = 2.96%.</li>
 <li><strong>Check.</strong> 3.0% × 60% = 1.8%. Units: percent of face per year.</li>
 <li><strong>Interpret.</strong> This is the default rate the market would be pricing if investors cared only about the average. It is called the "risk-neutral" default probability.</li>
 </ol>
@@ -77,8 +77,8 @@
 <section id="carry" data-nav="Carry and the break-even">
 <h2>What the spread earns while you wait</h2>
 <p>If nothing happens, the bond earns its 180 basis points of spread over the Treasury every year: $180,000 on $10 million. That is the credit version of carry from {{S:carry-roll}}.</p>
-<p>The break-even is the widening that would wipe out a year of it: 180,000 ÷ 4,250 = <strong>about 42 basis points a year</strong>. A spread that widens by less than that over a year still leaves the holder ahead of an equal Treasury position. One that widens by more does not.</p>
-<p>This is the honest way to describe a credit position to a portfolio manager: "We earn about 180 a year, and we can take about 40 of widening before it costs us." It puts the default question, which is rare, beside the spread question, which comes up every week.</p>
+<p>The break-even is the widening that would wipe out a year of it. At today's sensitivity, an <em>immediate</em> widening of 180,000 ÷ 4,254.24 = <strong>42.3 basis points</strong> does it. If the widening comes at the end of the year, the bond has four years left and less sensitivity, so it takes more: about <strong>51.96 basis points</strong>, assuming a flat Treasury curve, unchanged Treasury yields and no reinvestment of the coupons. A spread that widens by less than that over a year still leaves the holder ahead of an equal Treasury position. One that widens by more does not.</p>
+<p>This is the honest way to describe a credit position to a portfolio manager: "We earn about 180 a year, and we can take about 40 of widening straight away, or about 50 by year end, before it costs us." It puts the default question, which is rare, beside the spread question, which comes up every week.</p>
 </section>
 
 <section id="ratings" data-nav="Ratings and forced sellers">
@@ -137,7 +137,7 @@
 <blockquote class="say"><p>A credit spread is a bond's yield over the matching Treasury. On the credit triangle, spread ≈ default probability × loss given default, but for investment grade most of the spread is a premium for risk and illiquidity, not expected loss. A desk measures it by CS01, dollars per basis point of spread.</p></blockquote>
 <h3>In 60 seconds, on a desk</h3>
 <p>A portfolio manager asks: "Is plus 180 on this BBB five-year cheap?"</p>
-<blockquote class="say"><p>On the triangle 180 implies about 3% a year of defaults at 40% recovery, far above what BBB names have historically done, so you are paid mostly for risk and liquidity. On ten million that is about 180 thousand a year of carry, and the CS01 is about 4,250, so you can absorb roughly 40 basis points of widening over a year. The question is whether the name trades wide to other BBB five-years. If it is wide because it is one notch from junk, remember the fallen-angel risk: forced selling if it is cut.</p></blockquote>
+<blockquote class="say"><p>On the triangle 180 implies about 3% a year of defaults at 40% recovery, far above what BBB names have historically done, so you are paid mostly for risk and liquidity, though how much of the spread is premium cannot be read off the price alone. On ten million that is about 180 thousand a year of carry, and the CS01 is about 4,250, so you can absorb roughly 40 basis points of widening over a year. The question is whether the name trades wide to other BBB five-years. If it is wide because it is one notch from junk, remember the fallen-angel risk: forced selling if it is cut.</p></blockquote>
 <h3>The objection</h3>
 <p>"If spreads are far above historical losses, just buy credit and collect the difference."</p>
 <p>That is what many investors do, and over long periods it has paid. But the extra return arrives as steady carry interrupted by sharp losses in recessions, and those losses come when other assets fall too. A credible alternative is to see the premium as payment for that timing, not a mistake by the market. What would change the conclusion is a long period in which default losses and spread widening no longer cluster in downturns.</p>

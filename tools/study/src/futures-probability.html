@@ -32,7 +32,7 @@
 <p>If the rate averages 4.10% in the month, the contract settles at 95.90. No money is lent and no bond changes hands. The two sides simply pay each other the difference between the price they traded at and the price it settles at.</p>
 <p>Who is who. A <strong>buyer</strong> gains if the price goes up, which means the average rate came out <em>lower</em> than the price implied. A <strong>seller</strong> gains if the rate comes out higher. A bank that fears its funding cost will rise can sell the contract, so that a higher rate produces a gain to offset the cost. Someone who thinks the market has too many rate rises built in can buy it.</p>
 <p>Each contract is sized so that one basis point of average rate is worth $41.67. That figure comes from the contract's notional amount of $5 million for one month: 5,000,000 × 0.0001 × 30 ÷ 360 = $41.67.</p>
-<p>Two details of the calendar matter more than they look. Every calendar day counts equally, so a weekend carries Friday's rate for two extra days. And a policy change announced on a given afternoon affects the overnight rate from the following day. Before you calculate anything, count the days.</p>
+<p>Two details of the calendar matter more than they look. Every calendar day counts equally, so a weekend carries Friday's rate for two extra days. And a policy change announced on a given afternoon affects the overnight rate from its effective date, normally the following day. Before you calculate anything, count the calendar days before and after that effective date. This chapter is the full version of the shortcut in Know cold and the Fed tool in Markets; where they differ, this one governs.</p>
 <p>Before the month is over, the price is whatever buyers and sellers agree on. Read backwards, 100 minus the price is the average rate that the market is willing to trade at, the <em>implied average</em>. At 95.90 it is 4.10%.</p>
 </section>
 
@@ -72,7 +72,7 @@
 <tr><td>Hold</td><td class="n">4.000%</td><td class="n">96.000</td><td class="n">+10.0 bp</td><td class="n">+$41,670</td></tr>
 <tr><td>Rise of 25 bp</td><td class="n">4.125%</td><td class="n">95.875</td><td class="n">−2.5 bp</td><td class="n">−$10,417.50</td></tr>
 </tbody></table></div>
-<p>Weight the two by 20% and 80%: 0.2 × 41,670 − 0.8 × 10,417.50 = 8,334 − 8,334 = 0. At the implied probabilities the trade has no expected profit, which is exactly what "implied" means. And here is the obvious trade that barely pays: a seller who is certain of a rise, and is right, earns 2.5 basis points, about $10,400 on 100 contracts, while risking four times that. Being right about an outcome that is already priced is worth very little.</p>
+<p>These are cumulative gains from 95.90 to final settlement. Along the way the exchange pays and collects them day by day as variation margin, so the cash arrives in pieces as the price moves. Weight the two outcomes by 20% and 80%: 0.2 × 41,670 − 0.8 × 10,417.50 = 8,334 − 8,334 = 0. At the implied probabilities the trade has no expected profit, which is exactly what "implied" means. And here is the obvious trade that barely pays: a seller who is certain of a rise, and is right, earns 2.5 basis points, about $10,400 on 100 contracts, while risking four times that. Being right about an outcome that is already priced is worth very little.</p>
 </section>
 
 <section id="assumptions" data-nav="What had to be true">

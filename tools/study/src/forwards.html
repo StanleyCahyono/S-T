@@ -74,7 +74,7 @@
 <tr><td>5.0024%, the forward</td><td class="n">95.2359</td><td class="n">4.00%</td><td>Level</td></tr>
 <tr><td>5.50%</td><td class="n">94.7867</td><td class="n">3.51%</td><td>Behind</td></tr>
 </tbody></table></div>
-<p>Three things to take from the table. First, the longer bond beats the short one exactly when the future rate comes in <em>below the forward</em>. The comparison that matters is not "will rates rise?" but "will they rise by more than is already built in?" In the second row rates rose by half a point and the long bond still won.</p>
+<p>Each row assumes the one-year rate at which you sell. That assumed resale yield, not anyone's forecast, is what fixes the return in the row. Three things to take from the table. First, the longer bond beats the short one exactly when the future rate comes in <em>below the forward</em>. The comparison that matters is not "will rates rise?" but "will they rise by more than is already built in?" In the second row rates rose by half a point and the long bond still won.</p>
 <p>Second, look at the top row. If nothing changes, the two-year bond earns 5.00%, not its own yield of 4.50%. A bond on an upward-sloping curve picks up extra return simply by getting shorter and being valued at a lower rate. Traders call this <em>rolling down the curve</em>, and it is one of the pieces of carry that {{S:curve-risk}} set aside.</p>
 <p>Third, this is the obvious trade that loses. "Rates are going up, so I will stay in the one-year." Rates do go up, from 4.00% to 4.50%, exactly as forecast. The cautious investor earned 4.00%. The one who bought the two-year earned 4.50%. Being right about the direction was not enough, because the curve had already charged for a larger rise.</p>
 </section>
@@ -93,7 +93,7 @@
 <p>Every number you can observe is identical. The difference is entirely in the split of the forward into two parts you cannot see directly:</p>
 <div class="eq" data-tex="\text{forward rate} = \text{expected future short rate} + \text{term premium}">forward rate = expected future short rate + term premium</div>
 <p>This equation is a definition, not a discovery: the term premium is whatever is left after you subtract the expected rate. That makes it honest and slippery at the same time. It can be positive, when investors need to be paid to hold longer bonds. It can also be negative, when they value long bonds for other reasons, such as protection in a downturn or a regulatory need to hold them, and accept less than they expect to earn by rolling.</p>
-<p>The split matters for a trade. In World A, buying the two-year and waiting gives you nothing extra on average: if expectations are right, the rate arrives at the forward and you earn 4.00%. In World B the same position earns an expected 4.50%, half a point more, as payment for bearing the risk. Same curve, different expected profit.</p>
+<p>The split matters for a trade. In World A, buying the two-year and waiting gives you nothing extra on average: if the rate arrives at the forward, you earn 4.00%. In World B, if the rate arrives at the expected 4.50%, the same position earns 4.50%, half a point more, as payment for bearing the risk. Strictly, an expected yield does not fix an expected price: because price is a curved function of yield, the average of the possible resale prices is not the price at the average yield, so these are approximations that ignore that small convexity effect. Same curve, different expected profit.</p>
 </section>
 
 <section id="evidence" data-nav="Telling them apart">

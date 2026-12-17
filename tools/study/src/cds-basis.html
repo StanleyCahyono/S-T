@@ -32,7 +32,7 @@
 <ol class="steps">
 <li><strong>Predict.</strong> Par minus 40% recovery on $10 million is $6 million.</li>
 <li><strong>Payout.</strong> 10,000,000 × (1 − 0.40) = <strong>$6,000,000</strong>.</li>
-<li><strong>Who sets recovery.</strong> After a credit event, an industry committee confirms that it counts, and an auction among dealers sets a single recovery price for the company's debt. Every contract settles at that price, so recovery is not argued contract by contract.</li>
+<li><strong>Who sets recovery.</strong> After a credit event, an industry committee confirms that it counts, and an auction among dealers sets a single recovery price for the obligations the auction terms say can be delivered, which may not include every bond the company has. Every contract settles at that price, so recovery is not argued contract by contract.</li>
 <li><strong>Interpret.</strong> Long the bond and long protection, a default costs you the bond's fall to recovery and pays you the same amount back. You are left with the premium you paid and any gap between the auction price and your bond's own value.</li>
 </ol>
 <p>Signs, because they trip people up: <strong>buying protection is short credit</strong>. If the company's spread widens, protection becomes more valuable and the buyer gains, just as a short bond gains. Selling protection is long credit, like owning the bond without paying for it.</p>
@@ -45,7 +45,7 @@
 <li><strong>The gap.</strong> Market 180, coupon 100: the buyer underpays by 80 basis points a year.</li>
 <li><strong>Value it.</strong> Each basis point a year, paid until maturity or default, is worth about 4.15 years of payments today, once discounted for interest and for the chance the payments stop early. This number, the <strong>risky annuity</strong>, is the CDS version of DV01 per unit of spread.</li>
 <li><strong>Upfront.</strong> 0.0080 × 4.15 ≈ 3.32% of notional: the buyer pays about <strong>$332,000</strong> now.</li>
-<li><strong>Running.</strong> Then 100 basis points a year: $100,000 a year, <strong>$25,000 a quarter</strong>.</li>
+<li><strong>Running.</strong> Then 100 basis points a year: $100,000 a year, paid quarterly on actual/360, so <strong>$25,000</strong> for a 90-day quarter and $25,555.56 for a 92-day one.</li>
 <li><strong>Check.</strong> Upfront plus running is worth about what 180 running would be: 332,000 ≈ 80 × $4,150, the value of one basis point a year on $10 million.</li>
 </ol>
 <p>For a high-yield company the standard coupon is usually 500. A company trading at 300 would then have a negative upfront: the seller pays the buyer at the start, because 500 a year is more than the protection is worth.</p>
@@ -73,7 +73,7 @@
 <li><strong>Different contracts.</strong> The CDS covers events that may not match the bond's losses exactly, and it pays the auction price, not the value of your particular bond.</li>
 </ul>
 <p>In 2008 the basis on many investment-grade companies went deeply negative, far beyond what funding would usually explain, because banks were forced to shrink and could not hold the bonds. The trade that looked riskless lost money for months before it paid.</p>
-<p>A positive basis, CDS wider than the bond, often appears when many buyers want protection at once and few want to own the bonds, for example when a company is about to issue a lot of debt.</p>
+<p>A positive basis, CDS wider than the bond, often appears when many buyers want protection at once, for example lenders hedging a company that is about to borrow heavily; stronger demand for protection pushes the CDS spread up and raises the basis. Weaker demand for the bonds works the other way: with the basis defined as CDS minus bond spread, a wider bond spread <em>lowers</em> the basis, other things equal.</p>
 </section>
 
 <section id="index" data-nav="Index hedges">
@@ -87,7 +87,7 @@
 <tr><td>Your company alone widens 80</td><td class="n">−$340,000</td><td class="n">+$2,700</td><td class="n">−$337,300</td></tr>
 <tr><td>Your company defaults, 40 recovery</td><td class="n">bond falls to 40</td><td class="n">+$45,300</td><td class="n">most of the loss remains</td></tr>
 </tbody></table></div>
-<p>The index hedge removes market-wide spread risk and almost none of the company's own risk: your company is 1/125 of the index, so its own widening moves the index by 80 ÷ 125 = 0.64 basis points, and its default pays 1/125 of the index's protection at 60%. What is left is <strong>basis risk</strong>, the gap between one name and the market. That is the same conclusion as hedging a bond's rate risk with futures: the hedge takes out the part you share with everyone and leaves the part that is yours.</p>
+<p>The index hedge removes market-wide spread risk and almost none of the company's own risk: your company is 1/125 of the index, so its own widening moves the index by 80 ÷ 125 = 0.64 basis points, and its default pays 1/125 of the index's protection at 60%: 9,444,444 × 0.60 ÷ 125 = about $45,333 on the hedge, or $48,000 if you had bought a round $10 million. What is left is <strong>basis risk</strong>, the gap between one name and the market. That is the same conclusion as hedging a bond's rate risk with futures: the hedge takes out the part you share with everyone and leaves the part that is yours.</p>
 </section>
 
 <section id="vary" data-nav="Change one assumption">
@@ -118,7 +118,7 @@
 <p class="q"><span class="pn">3</span>A bond trades at a spread of 145 and its CDS at 160. Your desk funds bonds at 40 basis points over the benchmark rate. What is the basis, which trade does it suggest, and does it make money after funding?</p>
 <details class="sol"><summary>Full solution</summary>
 <p>Basis = 160 − 145 = <strong>+15</strong>. A positive basis suggests the opposite of the negative basis trade: <strong>sell protection and short the bond</strong>, earning 160 − 145 = 15 a year.</p>
-<p>The funding cost of 40 applies to buying bonds, not shorting them, so it does not enter this trade directly. Shorting a corporate bond has its own cost: borrowing it can be expensive or impossible, which is why positive bases can persist.</p>
+<p>The funding cost of 40 applies to buying bonds, not shorting them, so it does not enter this trade directly. Shorting a corporate bond has its own cost: borrowing it can be expensive or impossible, which is why positive bases can persist. So a 15 basis point gross edge does not by itself show a profit: subtract the cost of borrowing the bond, the collateral both legs require and the bid–offer on each, and the edge can disappear.</p>
 </details>
 </div>
 <div class="prob" id="p-cds-4">

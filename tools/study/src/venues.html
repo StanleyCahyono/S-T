@@ -45,7 +45,7 @@
 
 <section id="queue" data-nav="Who gets filled first">
 <h2>Who gets filled first</h2>
-<p>Suppose instead you had placed a limit order to buy at 100.00, joining the 3,000 already bid there. You would save the spread, if you got filled. Whether you do depends on the book's rule for who goes first, which on most exchanges is <em>price, then time</em>:</p>
+<p>Suppose instead you had placed a limit order to buy at 100.00, joining the 3,000 already bid there. Assume, here and in the problems, that the book shows every order (no hidden size), nobody ahead of you cancels and no new orders arrive at better prices. You would save the spread, if you got filled. Whether you do depends on the book's rule for who goes first, which on most exchanges is <em>price, then time</em>:</p>
 <ul>
 <li>A better price always goes ahead of a worse one.</li>
 <li>At the same price, the order that arrived first is filled first.</li>
@@ -68,7 +68,7 @@
 <tr><td>E</td><td class="n">No bid</td><td>Declines</td></tr>
 </tbody></table></div>
 <p>The fund sells at 99.40, the best of the five. Competition gave it a better price than any single dealer would have. That is the benefit.</p>
-<p>The cost is information. Five dealers now know that a fund is selling $20 million of this bond. Four of them did not buy it. If the fund has more to sell, or if dealer A now needs to sell the bond on, the other four can lower their own bids, or sell the bond themselves ahead of A. The winner bought at the highest price among five informed competitors and must now trade out among the same people. This is <em>information leakage</em>, and the winner's problem is called the winner's curse.</p>
+<p>The cost is information. Five dealers now know that a fund is selling $20 million of this bond. Four of them did not buy it. If the fund has more to sell, or if dealer A now needs to sell the bond on, the other four can lower their own bids for it. Whether a losing dealer may also trade on what it learned is not a free choice: the request is confidential client information, firm policy and market rules restrict its use, and FINRA Rule 5270 bars trading ahead of a customer's imminent block transaction in defined cases. The winner bought at the highest price among five informed competitors and must now trade out among the same people. This is <em>information leakage</em>, and the winner's problem is called the winner's curse.</p>
 <p>Clients manage the trade-off deliberately. Asking more dealers improves the price on this trade and worsens the leakage. For a small trade in a liquid bond, ask many. For a large trade in an illiquid one, ask one or two dealers you trust, or split it over days. Dealers price it in as well: a dealer who knows it is one of ten being asked will bid less aggressively, because winning tells it that nine others thought the bond was worth less.</p>
 </section>
 
@@ -136,7 +136,7 @@
 <div class="prob" id="p-vn-4">
 <p class="q"><span class="pn">4</span>A fund has $100 million of an illiquid bond to sell. Its trader sends a request for quotes to twelve dealers for the first $10 million and gets a good price. An hour later the next $10 million gets a bid 30 cents lower. Explain what happened, and describe two ways the fund could have handled it.</p>
 <details class="sol"><summary>Full solution</summary>
-<p>Twelve dealers learned that a seller was active in the bond. Eleven of them did not buy it and were free to lower their bids, or to sell what they held, ahead of further sales. The dealer who won now holds $10 million it must sell into that same group. An hour later every bid reflects the expectation of more supply.</p>
+<p>Twelve dealers learned that a seller was active in the bond. Eleven of them did not buy it, and every one of them now expects more supply and can quote lower bids. The dealer who won holds $10 million it must sell into that same group. An hour later every bid reflects the expectation of more supply. Be careful not to pin the whole 30 cents on the request: the market may have moved for other reasons in that hour, and the leakage is the part you can control.</p>
 <p>Alternatives: approach one or two trusted dealers with the full size and negotiate a single price for all of it, accepting a wider spread in exchange for discretion; or spread the sales over days in sizes too small to attract attention, accepting the risk of the price moving meanwhile. Some venues also let a client show an order to other investors anonymously.</p>
 <p>A good answer notes the trade-off: more competition improved the first price and cost far more on the remaining $90 million.</p>
 </details>
@@ -149,7 +149,7 @@
 <blockquote class="say"><p>In an order book you trade against displayed limit orders in price and time priority, and a large order walks through several prices. In a request for quotes you get dealers competing on the whole size, and the ones who lose learn what you are doing. Either way you choose between paying for certainty and keeping the risk.</p></blockquote>
 <h3>In 60 seconds, to a client</h3>
 <p>A client asks: "Why not put every trade out to as many dealers as possible?"</p>
-<blockquote class="say"><p>For a small trade in a liquid bond, do. More dealers means a better price and nobody learns much. For a large or illiquid trade it works against you. Every dealer you ask finds out your direction and size, and all but one of them is then free to trade on it. The winner knows that too and bids lower to protect itself. So the first clip gets a good price and the rest of the order gets a worse one. For size, I would go to one or two dealers for the whole amount, or work it quietly over time, and judge the result against the price when you decided to sell.</p></blockquote>
+<blockquote class="say"><p>For a small trade in a liquid bond, do. More dealers means a better price and nobody learns much. For a large or illiquid trade it works against you. Every dealer you ask finds out your direction and size, and even where rules and confidentiality limit what they may do with it, all of them will price the next request knowing there is a seller. The winner knows that too and bids lower to protect itself. So the first clip gets a good price and the rest of the order gets a worse one. For size, I would go to one or two dealers for the whole amount, or work it quietly over time, and judge the result against the price when you decided to sell.</p></blockquote>
 <h3>The objection</h3>
 <p>"An order book is fairer than dealers, so everything should trade on exchanges."</p>
 <p>A book is transparent and treats orders by a public rule, which is a real virtue. It needs many participants interested in the same instrument at the same time. There are tens of thousands of distinct bonds and most trade rarely, so a book for each would be empty. Dealers exist to hold inventory across that gap. A credible middle position, and the direction markets have moved, is electronic requests for quotes and trading among investors for the more liquid bonds, with dealers for the rest. What would move a market toward a book: standardised instruments, frequent trading and many small participants.</p>
