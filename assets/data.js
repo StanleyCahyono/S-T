@@ -762,7 +762,7 @@ window.TRACKER = {
   },
   {
    "day": "17 Dec",
-   "score": 63,
+   "score": 73,
    "note": "First attempt, ECON 1120 final day",
    "run": 1
   },
@@ -774,21 +774,15 @@ window.TRACKER = {
   },
   {
    "day": "17 Dec",
-   "score": 73,
-   "note": "Third attempt",
+   "score": 82,
+   "note": "Third attempt; 82 matches the second-best run ever, 1 below the 83 best",
    "run": 3
   },
   {
    "day": "17 Dec",
-   "score": 82,
-   "note": "Fourth attempt; 82 matches the second-best run ever, 1 below the 83 best",
-   "run": 4
-  },
-  {
-   "day": "17 Dec",
    "score": 69,
-   "note": "Fifth attempt",
-   "run": 5
+   "note": "Fourth attempt",
+   "run": 4
   }
  ],
  "eighty": [
