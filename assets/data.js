@@ -1,5 +1,5 @@
 window.TRACKER = {
- "updated": "16 Dec 2026",
+ "updated": "17 Dec 2026",
  "daily": [
   {
    "id": "note",
@@ -1450,7 +1450,7 @@ window.TRACKER = {
    }
   ]
  },
- "noticeFrom": "2026-12-16",
+ "noticeFrom": "2026-12-17",
  "noticeUntil": "2026-12-17",
  "prepEnd": "2027-08-31"
 };
