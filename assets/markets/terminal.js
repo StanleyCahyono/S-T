@@ -162,7 +162,7 @@
           <div class="rate-controls"><button id="curve-view" aria-pressed="${shape}">Curve</button>${spreadTabs}</div>
           <div class="rate-legend"><span>${shape?to:(spr?signedBp(levels.at(-1)):pct(levels.at(-1)))}</span>${shape?`<span>${from}</span>`:`<span>${fmtDate(data[0][0])} – ${to}</span>`}<small>${shape?"Change since "+from:"Daily change"} · bp</small></div>
           <div id="rate-chart" role="slider" aria-label="${title}. Use arrow keys to read observations.${shape?" Press Enter to open a maturity.":""}" aria-valuemin="0" tabindex="0"></div>
-          <div class="rate-foot small">${shape?"Select a maturity for its daily history. Tenors are equally spaced.":`Daily observations over ${data.length} sessions. Select Curve to compare maturities.`}<a href="#labs/curve">Curve lab →</a></div>
+          <div class="rate-foot small">${shape?"Select a maturity for its daily history. Tenors are equally spaced.":`Daily observations over ${data.length} sessions. Select Curve to compare maturities.`} Source: US Treasury daily par yield curve, ${fmtDate(data[0][0])} – ${to}.<a href="#labs/curve">Curve lab →</a></div>
         </section>
         <aside class="panel term-boardlist">
           <div class="between"><h3>Par yields</h3><span class="mono small muted">${date(last[0])}</span></div>
@@ -207,7 +207,7 @@
     function paint(){
       const a=data.map(row=>cross(row,pair)),n=a.at(-1),m=relative(n,a.at(-2));
       const [base,quote]=pair.split("/");
-      host.innerHTML=`<div class="term-board"><div class="stack">${chartCard(pair,"ECB · "+date(latest[0]),pretty(n,pair),delta(m,"%",2),{series:[{name:pair,values:a}],labels:data.map(r=>fmtDate(r[0])),title:pair+" daily cross",format:v=>pretty(v,pair),height:233},`One ${base} buys ${pretty(n,pair)} ${quote}. ${base} ${m>0?"strengthened":m<0?"weakened":"was unchanged"} against ${quote} since the previous fixing. Calculated from euro reference rates.`)}
+      host.innerHTML=`<div class="term-board"><div class="stack">${chartCard(pair,"ECB reference rates · "+date(data[0][0])+" – "+date(latest[0]),pretty(n,pair),delta(m,"%",2),{series:[{name:pair,values:a}],labels:data.map(r=>fmtDate(r[0])),title:pair+" daily cross",format:v=>pretty(v,pair),height:233},`One ${base} buys ${pretty(n,pair)} ${quote}. ${base} ${m>0?"strengthened":m<0?"weakened":"was unchanged"} against ${quote} since the previous fixing. Calculated from euro reference rates.`)}
         <div class="panel between"><label class="field">Amount in ${base}<input id="amount" type="number" min="0" max="1000000000000" value="${amount}" step="any"></label><div><div class="kicker">Equivalent · ${quote}</div><output class="mono" id="converted" for="amount"></output></div></div></div>
         <aside class="stack"><div class="panel term-boardlist"><div class="between"><h3>Currency pairs</h3><span class="tag">${data.length} sessions</span></div>
           <div class="term-labels"><span>Pair</span><span>Rate</span><span>1 day</span><span>History</span></div>${pairs.map(p=>{

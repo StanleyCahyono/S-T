@@ -69,7 +69,7 @@
             ["Slope change",bp(diff),shape],["5s30s",bp(y[3]-y[1]),"30Y minus 5Y"]],
           chart:{xs, ticks:xs, xLabel:"Maturity · equal spacing", yLabel:"Annual yield", xf:x=>terms[x], yf:x=>pct(x),
             lines:[series("Shifted",i=>y[i]/100),series("Initial",i=>base[i]/100,"blue",true)],dots:true},
-          read:(diff===0?"Equal moves leave 2s10s unchanged.":"The 10Y minus 2Y spread "+(diff>0?"widens":"narrows")+" by "+Math.abs(diff)+" bp.")+" The common shift cancels out of both spreads. "+(slope<0?"The 2Y now yields more than the 10Y.":""),
+          read:"2s10s ends at "+bp(slope)+", a change of "+bp(diff)+": read the level and the change together. "+(diff===0?"Equal moves leave 2s10s unchanged.":"The 10Y minus 2Y spread "+(diff>0?"widens":"narrows")+" by "+Math.abs(diff)+" bp.")+" The common shift cancels out of both spreads. "+(slope<0?"The 2Y now yields more than the 10Y.":""),
           math:"2s10s = "+pct(y[2]/100)+" − "+pct(y[0]/100)+" = "+bp(slope)+". Initial spread = +12 bp. The 5Y and 30Y finish at "+pct(y[1]/100)+" and "+pct(y[3]/100)+"."
         };
       }
@@ -119,7 +119,7 @@
             ["Vega",greek(a.vega),"USD per vol point"],["Theta",greek(a.theta),"USD per calendar day"],["Rho",greek(a.rho),"USD per rate point"]],
           chart:{xs:points(lo,hi,[p.k,p.spot]),focus:p.spot,xLabel:"Underlying price · USD",yLabel:"USD per share",xf:x=>usd(x,0),yf:x=>usd(x,2),
             lines:[series("Model today",x=>model(x).price),series("Expiry payoff",payoff,"blue",true)]},
-          read:"If the underlying finishes at "+usd(p.spot)+", the "+(d===1?"call":"put")+" pays "+usd(payoff(p.spot))+" per share before premium. "+(d===1?"Above":"Below")+" the "+usd(p.k)+" strike, each additional $1 "+(d===1?"rise":"fall")+" adds $1 of payoff.",
+          read:"If the underlying finishes at "+usd(p.spot)+", the "+(d===1?"call":"put")+" pays "+usd(payoff(p.spot))+" per share before premium. "+(d===1?"Above":"Below")+" the "+usd(p.k)+" strike, each additional $1 "+(d===1?"rise":"fall")+" adds $1 of payoff. The premium is a price paid today; the payoff arrives at expiry.",
           math:"Payoff = max("+(d===1?"expiry spot − strike":"strike − expiry spot")+", 0). The Black–Scholes model assumes no dividends, constant volatility and a continuously compounded rate. The Greeks are local changes with other inputs fixed. One volatility or rate point means 1 percentage point. Time uses days ÷ 365."
         };
       }
@@ -137,7 +137,7 @@
         return {
           ladder:["FX Δ","USD/IDR","USD end","Gap, pp",grid([-5,-2,0,2,5],p.move,x=>[sign(x,1)+"%",fmt(p.spot*(1+x/100),0),fmt(I/(1+x/100),4),sign(excess(x),2)])],
           equation:"$1 → "+fmt(p.spot,0)+" IDR → "+fmt(p.spot*I,2)+" IDR ÷ "+fmt(end,2)+" = "+usd(I/(1+p.move/100),4),
-          stats:[["Parity forward",fmt(F,2),"IDR per USD"],["Break-even move",sign(be,2)+"%","In USD/IDR"],["Return gap",sign(excess(p.move),2)+" pp","IDR route less USD"]],
+          stats:[["Parity forward",fmt(F,2),"IDR per USD"],["Break-even move",sign(be,2)+"%",be>=0?"Rise in USD/IDR · weaker rupiah":"Fall in USD/IDR · stronger rupiah"],["Return gap",sign(excess(p.move),2)+" pp","IDR route less USD"]],
           chart:{xs:points(-20,20,[p.move,be]),focus:p.move,xLabel:"Change in USD/IDR",yLabel:"Return gap · percentage points",xf:x=>sign(x)+"%",yf:x=>sign(x,1),
             lines:[series("Unhedged",excess),series("At parity forward",()=>0,"blue",true)]},
           read:"At "+fmt(end,2)+" IDR per dollar, the IDR deposit converts to "+usd(I/(1+p.move/100),4)+" versus "+usd(U,4)+" in USD. A rising USD/IDR means a weaker rupiah. "+(be>0?"A rise above "+pct(be)+" erases the local rate advantage.":be<0?"The rupiah must strengthen to offset the lower IDR rate.":"The rates match, so only the exchange rate drives the difference."),
@@ -182,7 +182,7 @@
           stats:[[p.term+"Y cumulative PD",pct(prob(p.term)),"At least one default"],["Expected loss",pct(el(p.term)),p.term+"Y · % of face"],["Model spread",fmt(spread,1)+" bp","Annual CDS premium"]],
           chart:{xs:points(0,10),ticks:[0,2,4,6,8,10],focus:p.term,xLabel:"Horizon · years",yLabel:"Cumulative · %",xf:x=>fmt(x,0)+"Y",yf:x=>pct(x,1),percentLimits:true,
             lines:[series("Default probability",prob),series("Loss / face",el,"blue",true)]},
-          read:"A default costs "+usd(100-p.rec)+" per $100 face. Weight that loss by "+pct(prob(p.term))+" cumulative default probability and the undiscounted expected loss is "+usd(el(p.term))+" per $100. A change in recovery affects severity only.",
+          read:"A default costs "+usd(100-p.rec)+" per $100 face. Weight that loss by "+pct(prob(p.term))+" cumulative default probability and the undiscounted expected loss is "+usd(el(p.term))+" per $100. A change in recovery affects severity only. The model spread is the hazard rate times the loss given default, λ × (1 − recovery); traded spreads are usually wider, because they also pay for risk and illiquidity.",
           math:"Treat PD as a risk-neutral probability. With constant hazard λ = −ln(1 − PD) = "+pct(hazard*100,3)+" per year, cumulative PD = 1 − exp(−λ × years). For continuous premiums ending at default, the fair credit default swap spread is λ × (1 − recovery). This simplified model ignores liquidity and counterparty risk."
         };
       }
@@ -205,7 +205,7 @@
           chart:{xs:points(-100,100,[best,p.b]),focus:p.b,xLabel:"Exposure B · units",yLabel:"Standard deviation · units",xf:x=>sign(x),yf:x=>fmt(x,1),
             lines:[series("Combined",risk),series("A alone",()=>p.a,"blue",true)]},
           read:"With A fixed at "+p.a+", B at "+sign(p.b,2)+" "+(gap===0?"leaves risk unchanged.":(gap<0?"reduces":"increases")+" risk by "+fmt(Math.abs(gap),2)+" units.")+" "+(p.rho===0?"Zero correlation leaves no offset between factors.":p.a===0?"There is no exposure A to offset.":"At this correlation, the strongest offset requires "+(best<0?"negative":"positive")+" exposure to B."),
-          math:"Standard deviation = √(A² + B² + 2ρAB). Completing the square gives minimum risk at B = −ρA. The remaining risk is |A| × √(1 − ρ²). This assumes a stable correlation and linear responses to both shocks."
+          math:"Standard deviation = √(A² + B² + 2ρAB). Completing the square gives minimum risk at B = −ρA. The remaining risk is |A| × √(1 − ρ²). This assumes a stable correlation and linear responses to both shocks. If the correlation shifts, the \"optimal\" B can add risk instead of removing it; position limits and trading costs can also make a smaller hedge the better choice."
         };
       }
     }

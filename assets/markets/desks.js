@@ -33,7 +33,7 @@
         ['Initial DV01', '$' + n(dv * y * 10000) + '/bp']
       ],
       explain: (x, y, a, b) => 'The straight line uses the initial DV01. ' +
-        (a - b < 0.5 ? 'At this scale the two estimates agree to the nearest dollar.' : 'Repricing every payment adds $' + n(a - b) + ' to that estimate.') +
+        (a - b < 0.5 ? 'At this scale the two estimates agree to the nearest dollar.' : 'Repricing every payment adds $' + n(a - b) + ' to that estimate, because each further basis point moves the price a little less than the one before: convexity.') +
         ' Widen the move to see convexity.',
       method: 'Price starts at par on a coupon date. Discount 20 payments of $2 plus $100 principal at half the annual yield per period. No elapsed time or funding cost.',
       clients: 'Insurers, pension funds and asset managers need liquidity across maturities.',
@@ -68,7 +68,7 @@
         ['Original spread', '$' + n(200 * y)],
         ['Inventory move', dollars(x * y * 100)]
       ],
-      explain: x => 'The desk buys at 1.0850 and sells at ' + n(1.0852 + x / 10000, 4) + '. ' +
+      explain: x => 'Size is in euros, the base currency; profit and loss is in dollars. The desk buys at 1.0850 and sells at ' + n(1.0852 + x / 10000, 4) + '. ' +
         (x === -2 ? 'The two exchange rates match. The round trip breaks even.' :
           x < -2 ? 'The euro fell by more than the two-pip spread.' : 'The second client pays more dollars per euro than the desk paid.'),
       method: 'Each pip is $0.0001 per euro. Both sides of the quote move together. Two equal client orders, no intervening hedge, fees or slippage.',
@@ -96,7 +96,7 @@
         ['Spot at payment', 15000, 17200, 25, 16600, x => n(x) + ' IDR', x => n(x)],
         ['Invoice hedged', 0, 100, 5, 60, percent]
       ],
-      key: 'Importer savings vs spot', series: ['Savings in Rp millions'],
+      key: 'Importer saving vs staying unhedged', series: ['Saving in Rp millions'],
       values: (x, y) => [(x - 16100) * y / 100],
       result: a => signed(a, 2, 'Rp ') + 'm',
       tick: a => signed(a, Number.isInteger(a) ? 0 : 1) + 'm',
@@ -109,7 +109,7 @@
         'For every Rp 100 rise in USD/IDR, the invoice now costs Rp ' + n(100 - y) + 'm more. ' +
         (x < 16100 ? 'The forward costs extra because the dollar is cheaper at settlement.' :
           x > 16100 ? 'The importer pays below spot on the hedged amount.' : 'Spot and forward costs match.'),
-      method: 'A deliverable forward fixes the dollar cost in rupiah for the covered portion. The balance converts at payment-day spot. Assumes a known invoice and no fees.',
+      method: 'A deliverable forward fixes the dollar cost in rupiah for the covered portion. The balance converts at payment-day spot. The saving is measured against buying every dollar at payment-day spot, not against any other plan, and the unhedged balance is still payable at that spot. Assumes a known invoice and no fees.',
       clients: 'Importers buy dollars to pay invoices. Exporters sell expected dollar receipts. Bond investors manage currency exposure.',
       risk: 'A shipment delay can leave a mismatch between the forward date and the actual payment. Offshore and domestic prices can also diverge.',
       day: [
@@ -174,7 +174,7 @@
         ['Break-even price', '$' + n(100 + y, 2)]
       ],
       explain: (x, y, a) => x <= 100 ? 'The call expires without value. The buyer loses the premium.' :
-        a < 0 ? 'The call finishes in the money. Its exercise value covers only part of the premium.' :
+        a < 0 ? 'The call finishes in the money but not in profit: its exercise value covers only part of the premium.' :
           a === 0 ? 'Exercise value covers the premium exactly.' : 'Above break-even, each extra dollar in the stock adds $100 to the buyer’s result.',
       method: 'At expiry, take the larger of zero and stock price minus strike. Subtract the premium and multiply by 100 shares. Ignores fees and financing.',
       clients: 'Funds buy upside or protection. Asset managers also sell options to collect premium.',
@@ -220,7 +220,7 @@
       day: [
         ['06:30', 'Compare overnight crude moves with shipping updates and refinery outages.'],
         ['09:00', 'Quote a hedge matching a refiner’s cargo size and purchase window.'],
-        ['10:30', 'On inventory days, compare reported stock changes with estimates and check calendar spreads.'],
+        ['09:30', 'On Wednesdays the EIA publishes weekly inventories at 10:30 ET, 09:30 in Houston. Compare reported stock changes with estimates and check calendar spreads.'],
         ['14:30', 'Reconcile futures with physical barrels and review contracts approaching delivery.']
       ],
       terms: [
@@ -249,7 +249,7 @@
       ],
       explain: (x, y) => 'Relative to pricing, a hike would surprise by ' + signed(25 - y / 4, 2) + ' bp and a hold by ' +
         signed(-y / 4, 2) + ' bp. ' + (x === y ? 'The team and market agree.' : 'The team assigns a ' + (x > y ? 'higher' : 'lower') + ' probability to a hike.'),
-      method: 'Two outcomes only. Multiply each probability by 25 bp. This simplified expectation gap ignores risk premia and meeting dates. Real Fed funds futures settle on monthly averages.',
+      method: 'Two outcomes only. Multiply each probability by 25 bp. This simplified expectation gap ignores risk premia and meeting dates. Real Fed funds futures settle on monthly averages. A gap in basis points is not a dollar result: that needs an instrument, a size and the costs of trading it.',
       clients: 'Researchers advise portfolio managers and risk teams who manage capital for fund investors.',
       risk: 'A correct policy call can still lose money if the market anticipated it or reacts to new guidance about later meetings.',
       day: [
@@ -326,8 +326,9 @@
       presets: [['Rates rally', 0, -25], ['Downgrade', 80, 0], ['Flight to quality', 50, -35]],
       lines: (x, y) => [
         ['09:42:01', 'Fund', 'Need a bid for $2m of the five-year industrials.'],
-        ['09:42:18', 'Credit', 'Treasury plus 120. That’s 5.20% all in.'],
-        ['09:42:21', 'Sales', 'Done. We bought the bonds and sold $880 per bp of Treasury risk.'],
+        ['09:42:18', 'Credit', 'Treasury plus 120 bid. That’s 5.20% all in.'],
+        ['09:42:20', 'Fund', 'Yours at plus 120. Selling $2m.'],
+        ['09:42:24', 'Sales', 'Done. We bought the bonds and sold $880 per bp of Treasury risk.'],
         ['12:14:55', 'Risk', `Benchmark at ${n(4 + y / 100, 2)}%, bonds at plus ${120 + x}. What did the hedge cover?`]
       ],
       ledger: (x, y, a) => [
@@ -358,7 +359,9 @@
       presets: [['At benchmark', null, 0], ['$3 premium', null, 3], ['$2 discount', null, -2]],
       lines: (x, y) => [
         ['08:45:01', 'Refiner', 'Buying 10,000 barrels next month. Can we fix the WTI leg?'],
-        ['08:45:26', 'Oil', 'Bought ten contracts for you at $72.00. The local differential is still open.'],
+        ['08:45:26', 'Oil', 'Ten contracts, 1,000 barrels each, at $72.00. Want them?'],
+        ['08:45:31', 'Refiner', 'Yes. Buy ten.'],
+        ['08:45:40', 'Oil', 'Done: bought ten at $72.00. The local differential is still open.'],
         ['+1 month', 'Broker', `Closed the ten at ${usd(x, 2)}.`],
         ['Delivery', 'Refiner', `Cargo priced at ${usd(x + y, 2)} a barrel. What’s our effective cost?`]
       ],

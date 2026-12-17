@@ -33,7 +33,7 @@
     velocity: ["Faster money circulation", 1, 1, 2.5, 1,
       "Assume households spend more of an increase in money balances. The demand response to money growth rises to 2.5 times the central case."],
     margins: ["Firms absorb costs", 1, 1, 1, 0.5,
-      "Assume firms protect market share by absorbing half the usual cost increase. The direct price response halves, with more pressure on profit margins."]
+      "Assume firms protect market share by absorbing half the usual cost change. The direct price response halves. When input costs rise, profit margins are squeezed; when they fall, firms pass on only half the saving and margins widen."]
   };
   const metrics = {
     rate: ["Policy rate", "%", "Nominal", "The policy adjustment uses last quarter's inflation and output gap. The rate shock itself expires in Q5."],
@@ -245,7 +245,7 @@
             <div class="between"><h3>Output gap attribution</h3><span id="em-gap" class="em-tag"></span></div>
             <div class="em-contrib" id="em-bars"></div>
             <div id="em-reaction" class="em-detail em-line"></div>
-            <p class="em-note">Positive values lift output above capacity. Bars share one scale across all quarters.</p>
+            <p class="em-note">Positive values lift output above capacity. The bars add up to the <em>level</em> of this quarter’s output gap, including the 72% carried over from last quarter, not to its change. The change from last quarter is −0.28 × last quarter’s gap plus this quarter’s other contributions. Bars share one scale across all quarters.</p>
           </section>
         </div>
         <details class="panel em-method">

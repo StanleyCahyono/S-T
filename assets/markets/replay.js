@@ -55,10 +55,10 @@
         ["Fed liquidity facility","https://www.federalreserve.gov/newsevents/pressreleases/monetary20080919a.htm"]
       ],
       events: [
-        ["2008-09-12","Dealer funding comes under stress","Lehman’s primary dealer has $18.5bn outstanding under the Fed’s Term Securities Lending Facility as the week ends.","On a funding desk, collateral quality determines how much cash a firm can raise against its assets overnight."],
+        ["2008-09-12","Dealer funding comes under stress","Lehman’s primary dealer has $18.5bn outstanding under the Fed’s Term Securities Lending Facility as the week ends.","The TSLF lent dealers Treasury securities against less liquid collateral; a dealer could then raise cash by financing those Treasuries in repo. On a funding desk, collateral quality determines how much cash a firm can raise overnight."],
         ["2008-09-15","Lehman files for bankruptcy","Weekend talks fail to find a buyer. Lehman Brothers Holdings files for bankruptcy early Monday. The three-month bill rate falls 43 basis points from Friday.","Investors pay up for short government paper. Any firm relying on unsecured lenders now has to show how it can refinance."],
         ["2008-09-16","A money fund breaks the buck","Losses on Lehman commercial paper push a major money market fund below its usual $1 share value. The Fed also authorizes support for AIG.","Redemptions force funds to raise cash. Corporate borrowers can lose a source of short-term funding even when their own credit is unchanged."],
-        ["2008-09-17","Bill rate approaches zero","The three-month Treasury bill discount rate reaches 0.03% as withdrawals spread through money funds.","The 143 bp fall since Friday measures demand for government bills. Corporate funding can get more expensive at the same time."],
+        ["2008-09-17","Bill rate approaches zero","The three-month Treasury bill discount rate reaches 0.03% as withdrawals spread through money funds.","The 143 bp fall since Friday is consistent with a rush into government bills, though one price series cannot isolate a single cause. Corporate funding can get more expensive at the same time."],
         ["2008-09-19","Fed backs money fund liquidity","The Fed announces loans to help banks buy high-quality asset-backed commercial paper from money market funds.","Funds gain another route to cash for redemptions. This reduces pressure to sell other holdings into thin markets."],
         ["2008-09-22","Bill rates rebound","The three-month rate returns to 1.29%, up 126 bp from September 17 in just three trading sessions.","The scarcity premium on bills has faded. Unsecured funding spreads and counterparty limits still need separate checks."]
       ],
@@ -178,7 +178,7 @@
         ["2020-03-12","Cash demand overtakes safety","The 10-year yield rebounds to 0.88%. Investors needing cash are selling longer-dated Treasuries alongside riskier holdings.","A bond can be sound credit and still be hard to sell in size. A wider bid–ask spread raises the cost of immediate execution."],
         ["2020-03-16","Fed purchases begin to expand","On Sunday the Fed directed purchases of at least $500bn in Treasuries and $200bn in agency mortgage securities. Monday’s 10-year yield is 0.73%.","Direct purchases move securities off dealer balance sheets. A repo loan leaves the borrower exposed to changes in the bond’s value."],
         ["2020-03-18","The sell-off resumes","The 10-year reaches 1.18%, 64 bp above March 9, even as the economy weakens.","A long Treasury position now adds to losses on falling equities. A hedge based on historical correlations can fail during a rush for cash."],
-        ["2020-03-23","Fed removes purchase limits","The Fed commits to buying Treasuries and agency mortgage securities in the amounts needed to restore market functioning. The yield falls to 0.76%.","To judge whether trading conditions are improving, a desk also watches bid–ask spreads, market depth and the cost of financing inventory."]
+        ["2020-03-23","Fed moves from minimums to amounts needed","The Fed moves from announced purchase minimums to buying Treasuries and agency mortgage securities in the amounts needed to support smooth market functioning. The yield falls to 0.76%.","To judge whether trading conditions are improving, a desk also watches bid–ask spreads, market depth and the cost of financing inventory."]
       ],
       history: [
         ["2020-02-18",1.55], ["2020-02-19",1.56], ["2020-02-20",1.52], ["2020-02-21",1.46], ["2020-02-24",1.38],
@@ -263,7 +263,7 @@
       ],
       events: [
         ["2024-07-10","Dollar buys over 161 yen","One dollar buys ¥161.73. A wide rate gap makes borrowing yen to hold higher-yielding assets attractive.","The borrower owes yen at repayment. If the yen strengthens, the same foreign assets buy fewer yen to pay back that loan."],
-        ["2024-07-31","Bank of Japan raises rates","The Bank of Japan raises its overnight call rate target to around 0.25%. The dollar now buys ¥150.38.","The expected funding advantage narrows. The stronger yen also raises the dollar cost of repaying existing yen debt."],
+        ["2024-07-31","Bank of Japan raises rates","The Bank of Japan decides to raise its overnight call rate target to around 0.25%, effective from August 1. The dollar now buys ¥150.38.","The expected funding advantage narrows. The stronger yen also raises the dollar cost of repaying existing yen debt."],
         ["2024-08-02","US jobs data disappoint","A softer US labor report sends short Treasury yields lower. USD/JPY falls below 147 in the New York observation.","Lower US yields and higher Japanese rates both compress the income available from a dollar carry trade."],
         ["2024-08-05","Unwind spreads to equities","The yen appreciates further as Japanese stocks sell off sharply. The BIS identifies a broad unwinding of leveraged trades.","Selling foreign assets and buying yen to repay borrowing can reinforce the currency move. The funding currency and the asset can both hurt at once."],
         ["2024-08-07","Dollar recovers to ¥147.42","The dollar rebounds over two sessions as the surge in volatility begins to subside.","A forced buyer of yen on August 5 cannot benefit from today’s reversal. Leverage can shorten the time available to wait out a shock."],
@@ -399,7 +399,7 @@
             <div class="rp-chart"><div class="rp-plot"></div><div class="rp-tip" hidden></div></div>
             <div class="rp-caption">
               <span>${esc(ep.units)}</span>
-              <label class="rp-options"><input type="checkbox" class="rp-all" checked>Show future events</label>
+              <label class="rp-options" title="Before revealing what comes next, say what evidence would change your view"><input type="checkbox" class="rp-all">Show future events</label>
             </div>
             <div class="rp-player" role="group" aria-label="Replay controls">
               <button type="button" class="rp-prev" aria-label="Previous event" title="Previous event (←)">Prev</button>

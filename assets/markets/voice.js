@@ -62,6 +62,12 @@
     const amount = size + " million dollars";
     const dv = size * 1000;
     const q = question;
+    // Oil and USD/IDR moves for the macro deck, tied to the size so each round changes. Directions vary:
+    // the rupiah cost of a barrel can fall (−10/+11: −0.10%), stay flat (−20/+25: 0.00%) or rise (−10/+12: +0.80%).
+    const pairs = [[-10, 11], [-20, 25], [-10, 12], [-8, 5], [10, -4], [-5, 8], [-15, 10], [6, 3]];
+    const [oil, fx] = pairs[[2, 3, 4, 5, 6, 8, 10, 12].indexOf(size)] || pairs[0];
+    const oilText = `Oil ${oil < 0 ? "falls" : "rises"} ${Math.abs(oil)}% in dollars`;
+    const fxText = fx > 0 ? `the rupiah weakens, with USD/IDR up ${fx}%` : `the rupiah strengthens, with USD/IDR down ${Math.abs(fx)}%`;
     const decks = {
       analyst: [
         q("Opening bell", `A fund wants to sell ${amount} of Treasuries. Our price is 99-12 bid, 99-14 offered. Which price does it trade at?`, `A fund wants to sell ${amount} of Treasuries. Our price is 99 dash 12 bid, 99 dash 14 offered. Which price does it trade at?`),
@@ -99,9 +105,9 @@
         q("Operations", "The first trade appears twice on your screen. How do you confirm your true exposure before trading again?")
       ],
       macro: [
-        q("Hypothesis", `Oil falls ${size}% in dollars while the rupiah weakens ${size + 2}% against the dollar, measured as a rise in rupiah per dollar. What happens to the rupiah cost of a barrel?`),
+        q("Hypothesis", `${oilText} while ${fxText}. What happens to the rupiah cost of a barrel, exactly?`),
         q("Transmission", "Now suppose retail fuel prices are fixed for three months. Who might absorb the change, and when would consumers feel it?"),
-        q("Challenge", "You have assumed that oil moved because of supply. What evidence would instead suggest weaker global demand?"),
+        q("Challenge", "What caused the oil move in your explanation? What observation would distinguish weaker global demand from greater supply?"),
         q("Pricing", "Suppose the local yield curve already prices a rate cut. What would you need to believe about inflation and growth to disagree?"),
         q("Revision", "Name one observable result over the next month that would change your view. Explain why it would matter.")
       ]

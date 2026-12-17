@@ -258,15 +258,16 @@
     if (index < 2) {
       const spread = deltas[1] - deltas[0];
       return 'The 10Y minus 2Y spread ' + (spread ? (spread > 0 ? 'widens' : 'narrows') + ' by ' + change(Math.abs(spread), 0).replace(/^\+/, '') : 'holds steady') + '. ' +
-        (v ? 'The price of this bond ' + (v > 0 ? 'falls' : 'rises') + ' as its yield ' + (v > 0 ? 'rises.' : 'falls.') : '');
+        (v ? 'The price of this bond ' + (v > 0 ? 'falls' : 'rises') + ' as its yield ' + (v > 0 ? 'rises. ' : 'falls. ') : '') +
+        'A nominal move alone does not show the real yield: real = nominal − breakeven, so +12 bp nominal with +4 bp of breakeven is +8 bp real.';
     }
     if (index === 5 || index === 6) {
       const bill = 100 * ((1 + deltas[5] / 100) * (1 + deltas[6] / 100) - 1);
-      return 'At a fixed volume, a Brent-linked invoice in rupiah changes by ' + number(bill, 2) + '%. This combines the oil and FX moves before freight, taxes and hedges.';
+      return 'At a fixed volume, a Brent-linked invoice in rupiah changes by ' + number(bill, Math.abs(bill) < .1 ? 3 : 2) + '%. The two moves compound, from their unrounded values: +1.1% in USD/IDR with −1.0% in oil gives 1.011 × 0.99 − 1 = +0.089%. Before freight, taxes and hedges.';
     }
     if (index === 2) return 'A hypothetical index level of 6,000 moves to ' + number(6000 * (1 + v / 100), 1, false) + '. Sector moves can differ sharply.';
     if (index === 3) return 'The same session gives ' + change(deltas[5], 5) + ' in USD/IDR. Local capital flows can push the two quotes in different directions.';
-    if (index === 7) return 'Inverting the quote, the yen’s dollar value changes by ' + number(100 * (1 / (1 + v / 100) - 1), 2) + '.';
+    if (index === 7) return 'Inverting the quote, the yen’s dollar value changes by ' + number(100 * (1 / (1 + v / 100) - 1), 2) + '%. A 3% fall in USD/JPY raises it about 3.09%: the reciprocal move is larger than the quoted one.';
     return 'For an Indonesian buyer, gold in rupiah changes by ' + number(100 * ((1 + v / 100) * (1 + deltas[5] / 100) - 1), 2) + '% when both moves are included.';
   }
 
