@@ -759,6 +759,36 @@ window.TRACKER = {
    "score": 83,
    "note": "Eighth attempt; new best, 1 above the 82 set earlier today; five runs in a row at 77 or above",
    "run": 8
+  },
+  {
+   "day": "17 Dec",
+   "score": 63,
+   "note": "First attempt, ECON 1120 final day",
+   "run": 1
+  },
+  {
+   "day": "17 Dec",
+   "score": 73,
+   "note": "Second attempt",
+   "run": 2
+  },
+  {
+   "day": "17 Dec",
+   "score": 73,
+   "note": "Third attempt",
+   "run": 3
+  },
+  {
+   "day": "17 Dec",
+   "score": 82,
+   "note": "Fourth attempt; 82 matches the second-best run ever, 1 below the 83 best",
+   "run": 4
+  },
+  {
+   "day": "17 Dec",
+   "score": 69,
+   "note": "Fifth attempt",
+   "run": 5
   }
  ],
  "eighty": [
