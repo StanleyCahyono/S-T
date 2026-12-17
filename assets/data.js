@@ -264,14 +264,20 @@ window.TRACKER = {
      "id": "ms-1-04"
     },
     {
-     "t": "Apply to two virtual freshman insight programs, such as Goldman's Virtual Insight Series",
+     "t": "Check two freshman programs in Recruiting, such as BNY Freshman Jumpstart or Goldman's Possibilities Series, and apply only where eligible",
      "d": false,
-     "id": "ms-1-05"
+     "id": "ms-1-05",
+     "aka": [
+      "Apply to two virtual freshman insight programs, such as Goldman's Virtual Insight Series"
+     ]
     },
     {
-     "t": "Add Information Science as a second major. Still needed to declare: CS 1110 or CS 1112 and one INFO core course, each with a C or better",
+     "t": "Verify the Information Science declaration requirements with advising: 2.3 cumulative GPA, 2.5 across the declaration courses with a C or better in each, programming, calculus or statistics, one INFO core course, and Dyson permission for the double major",
      "d": false,
-     "id": "ms-1-06"
+     "id": "ms-1-06",
+     "aka": [
+      "Add Information Science as a second major. Still needed to declare: CS 1110 or CS 1112 and one INFO core course, each with a C or better"
+     ]
     },
     {
      "t": "Watch How the Economic Machine Works and start Principles (Bridgewater track)",
@@ -487,14 +493,20 @@ window.TRACKER = {
      "id": "ms-5-03"
     },
     {
-     "t": "Apply to sophomore programs (Citi Early ID Markets, Morgan Stanley Early Insights, Jefferies)",
+     "t": "Check the sophomore programs (Citi Early ID Markets, Morgan Stanley Early Insights, Jefferies) and apply where eligible",
      "d": false,
-     "id": "ms-5-04"
+     "id": "ms-5-04",
+     "aka": [
+      "Apply to sophomore programs (Citi Early ID Markets, Morgan Stanley Early Insights, Jefferies)"
+     ]
     },
     {
-     "t": "Apply to Discover Citadel and Citadel Securities in the 2027 to 2028 cycle",
+     "t": "Check the next Discover Citadel edition (one application across both Citadel sites) and apply if eligible",
      "d": false,
-     "id": "ms-5-05"
+     "id": "ms-5-05",
+     "aka": [
+      "Apply to Discover Citadel and Citadel Securities in the 2027 to 2028 cycle"
+     ]
     },
     {
      "t": "Apply to summer 2029 roles the week each opens",
@@ -1223,14 +1235,14 @@ window.TRACKER = {
     "id": "n1",
     "d": "2027-01-01",
     "e": "2027-01-14",
-    "name": "Nomura and research",
+    "name": "Research and applications",
     "outreach": false,
-    "who": "Nomura Freshman Summit sessions; research potential contacts.",
+    "who": "Winter session and research: a short introduction and one specific question per desk. Check application deadlines that fall before cold outreach starts on 15 Jan.",
     "tasks": [
      {
       "id": "nomura",
-      "t": "Attend the Nomura Freshman Summit sessions",
-      "u": "recruiting.html#opportunities/nomura-freshman-summit"
+      "t": "Check application deadlines before 15 Jan in the Recruiting catalog",
+      "u": "recruiting.html#opportunities"
      },
      {
       "id": "research",
@@ -1254,7 +1266,7 @@ window.TRACKER = {
     "e": "2027-01-24",
     "name": "Cornell upperclassmen",
     "outreach": true,
-    "who": "Cornell upperclassmen who have secured Global Markets internships. Ask about the recruiting process and how they chose a desk."
+    "who": "Cornell upperclassmen who have secured Global Markets internships. The ECON 1110 oral window (19 to 22 Jan) and final (22 Jan) fall here, so keep it light. A useful question: what did you misunderstand about the desk before the internship, and what changed your mind?"
    },
    {
     "id": "n3",

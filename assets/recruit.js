@@ -131,7 +131,7 @@
       if (today > o.deadline.d) status = "Closed"; else if (daysBetween(today, o.deadline.d) <= 14) status = "Closing soon";
     }
     var next = mine.next || o.next || null, verified = mine.verified || o.checked || null;
-    var estPassed = o.opens && o.opens.d && o.opens.kind !== "confirmed" && o.opens.d <= today && !/Confirmed open|Closing soon|Closed|Enrolled|Ineligible/.test(status);
+    var estPassed = o.opens && o.opens.d && o.opens.kind !== "confirmed" && o.opens.d <= today && !(verified && verified >= o.opens.d) && !/Confirmed open|Closing soon|Closed|Enrolled|Ineligible/.test(status);
     var due = next && next <= today;
     return { o: o, mine: mine, status: status, prio: mine.prio || o.prio || "", next: next, verified: verified, check: !!(due || estPassed), estPassed: !!estPassed, action: mine.action || o.action || "" };
   }
@@ -694,7 +694,7 @@
         return "<li" + (cur ? ' class="now"' : "") + '><span class="when">' + esc(monthName(mk)) + '</span><span class="whom">Target ' + t.lo + " to " + t.hi + (past ? "" : cur ? ", this month" : "") + "</span>" + ST.pctBar(Math.min(n, t.hi), t.hi, "aqua", n + " completed in " + monthName(mk) + ", target " + t.lo + " to " + t.hi) + '<span class="v">' + n + "</span></li>";
       }).join("") + "</ul>";
       var bw = windows().filter(function (x) { return x.bw; })[0];
-      if (bw) { var nb = bridgewaterHeld(bw.d, bw.e).length; h += '<p class="fine">Bridgewater conversations ' + esc(range(bw.d, bw.e)) + ": " + nb + " of about " + bw.bw[0] + " to " + bw.bw[1] + ", inside the monthly targets. These are planning targets, not grades.</p>"; }
+      if (bw) { var bwFrom = (windows().filter(function (x) { return x.chats; })[0] || bw).d, nb = bridgewaterHeld(bwFrom, bw.e).length; h += '<p class="fine">Bridgewater conversations ' + esc(range(bwFrom, bw.e)) + ": " + nb + " of about " + bw.bw[0] + " to " + bw.bw[1] + ", inside the monthly targets. These are planning targets, not grades.</p>"; }
     } else if (!withCounts) h += '<p class="fine">Planning targets, not grades: ' + esc(NW.rule || "") + "</p>";
     return h + "</section>";
   }
@@ -797,8 +797,8 @@
   }
   function viewDesk(d) {
     var h = '<p class="crumb"><a href="#firms">Firms and desks</a></p><article class="card rc-detail"><header><h2>' + esc(d.name) + "</h2><p>" + tag(d.focus) + "</p></header>";
-    h += dl([["Clients", esc(d.clients)], ["Principal products", esc(d.products)], ["Revenue sources", esc(d.revenue)], ["Risks", esc(d.risks)], ["Typical market discussions", esc(d.talk)], ["Technical knowledge", esc(d.tech)], ["Interview preparation", esc(d.prep)]]);
-    h += "<h3>Study it here</h3><ul class=\"rc-links\">" + (d.study || []).map(function (s) { return "<li>" + link("study.html?chapter=" + s, "Study: " + s.replace(/-/g, " ")) + "</li>"; }).join("") +
+    h += dl([["Clients", esc(d.clients)], ["Principal products", esc(d.products)], ["Revenue sources", esc(d.revenue)], ["Risks", esc(d.risks)], ["Typical market discussions", esc(d.talk)], ["Technical knowledge", esc(d.tech)], ["Interview preparation", esc(d.prep)], ["What can go wrong", esc(d.wrong || "")], ["A question for a call", esc(d.ask || "")]].filter(function (x) { return x[1]; }));
+    h += "<h3>Study it here</h3>" + (d.cover ? '<p class="sub">' + esc(d.cover) + "</p>" : "") + "<ul class=\"rc-links\">" + (d.study || []).map(function (s) { return "<li>" + link("study.html?chapter=" + s, "Study: " + s.replace(/-/g, " ")) + "</li>"; }).join("") +
       (d.know || []).map(function (k) { return "<li>" + link("know.html#" + k, "Know cold: " + k.replace(/^k-[0-9-]+(to-[0-9]+-|and-[0-9]+-)?/, "").replace(/-/g, " ")) + "</li>"; }).join("") +
       (d.markets || []).map(function (m) { return "<li>" + link("markets.html#" + m[1], "Markets: " + m[0]) + "</li>"; }).join("") + "</ul>";
     return h + "</article>";
@@ -808,8 +808,16 @@
   function seqOf(a) { return a.seq && a.seq.length ? a.seq : ["Submitted", "Online assessment", "First round", "Superday", "Offer"]; }
   function capWarning(a) {
     var f = FIRMS[a.firm]; if (!f || !f.caps || f.caps.kind !== "confirmed" || !f.caps.n) return "";
-    var n = apps().filter(function (x) { return x.firm === a.firm && x.cycle === a.cycle && x.status !== "Withdrawn" && x.status !== "Considering"; }).length;
-    return n > f.caps.n ? "Over " + f.name + "'s limit of " + f.caps.n + " for this cycle (" + n + ")" : n === f.caps.n ? "At " + f.name + "'s limit of " + f.caps.n + " for this cycle" : "";
+    // Only submitted applications count: drafts (Considering, Preparing, Ready) and withdrawn ones do not.
+    // One business-and-location unit counts once, so a duplicate record cannot inflate the total.
+    var DRAFT = { "Considering": 1, "Preparing": 1, "Ready to submit": 1, "Withdrawn": 1 }, seen = {};
+    var n = apps().filter(function (x) {
+      if (x.firm !== a.firm || x.cycle !== a.cycle || DRAFT[x.status]) return false;
+      var unit = (x.desk || x.role || "").toLowerCase().trim() + "|" + (x.loc || "").toLowerCase().trim();
+      if (seen[unit]) return false; seen[unit] = 1; return true;
+    }).length;
+    var note = ". Check " + f.name + "'s current rules before deciding anything";
+    return n > f.caps.n ? "Over " + f.name + "'s limit of " + f.caps.n + " submitted for this cycle (" + n + ")" + note : n === f.caps.n ? "At " + f.name + "'s limit of " + f.caps.n + " submitted for this cycle" + note : "";
   }
   function viewApps(sub) {
     var h = lockBar();
@@ -893,8 +901,8 @@
     h += '<div class="tw"><table><thead><tr><th>Measure</th><th class="n">Value</th><th>Definition</th></tr></thead><tbody>' + [
       ["Unique contacts", identified, "People you identified in the period, counted once each. Personal connections are left out."],
       ["Outreach sent", sent.length, "People whose first outreach went out in the period."],
-      ["Responses received", replied.length, "Of those, people who have replied."],
-      ["Response rate", rate(replied.length, sent.length), "Responses ÷ outreach sent in the period."],
+      ["Replies so far", replied.length, "Of those, people who have replied so far. A message sent last week may still be answered."],
+      ["Reply rate so far", rate(replied.length, sent.length), "Replies so far ÷ outreach sent in the period. Recent messages lower it until they have had time to be answered."],
       ["Conversations scheduled", sched.length, "Conversations dated in the period that were not cancelled, held or not."],
       ["Conversations completed", done.length, "Conversations dated in the period that you marked held."],
       ["Repeat conversations", repeat, "Completed conversations with someone you had already spoken with."],
@@ -962,7 +970,7 @@
       if (a === "new-opp") return editCustomOpp(null);
       if (a === "edit-custom") return editCustomOpp(id);
       if (a === "overlay") return editOverlay(id);
-      if (a === "checked") { var cur = JSON.parse(JSON.stringify(rec("o:" + id) || { id: "o:" + id, t: "opp" })); cur.verified = today; cur.next = addDays(today, 14); put(cur); return; }
+      if (a === "checked") { var cur = JSON.parse(JSON.stringify(rec("o:" + id) || { id: "o:" + id, t: "opp" })); cur.verified = today; cur.next = addDays(today, (OPPS[id] && OPPS[id].every) || 30); put(cur); return; }
       if (a === "new-contact") return editContact(null);
       if (a === "edit-contact") return editContact(id);
       if (a === "new-conv") { if (!contacts().length) { editContact(null); return; } return editConv(null, b.dataset.contact); }
@@ -1001,13 +1009,20 @@
   }
 
   // ================================================================== Today
+  function chatWeekTarget(w) {
+    var mk = today.slice(0, 7), held = PS.data ? heldInMonth(mk).filter(function (c) { return c.date < iso(ST.mondayOf(fromIso(today))); }).length : 0;
+    var left = Math.max(0, w.chats[0] - held), end = iso(new Date(+today.slice(0, 4), +today.slice(5, 7), 0)), weeks = 0;
+    for (var m = iso(ST.mondayOf(fromIso(today))); m <= end; m = addDays(m, 7)) if (!examWeek(m < today ? today : m)) weeks++;
+    return weeks ? Math.floor(left / weeks) : left;
+  }
   function weekTargets() {
     var mon = iso(ST.mondayOf(fromIso(today))), sun = addDays(mon, 6), exam = examWeek(today), w = windowAt(today);
     var st = ST.load("rk:" + mon, {});
     return { mon: mon, sun: sun, exam: exam, st: st, list: (NW.week || []).filter(function (t) { return !t.until || today <= t.until; }).map(function (t) {
-      // a week's chat target follows the month's: 3 to 4 a month is about one a week, 5 to 6 about two
-      var base = t.id === "chat" && w && w.chats ? Math.ceil(w.chats[0] / 4.33) : t.n;
-      var n = exam ? Math.max(1, Math.ceil(base / 2)) : base, got = null;
+      // The chat target spreads what is left of the month's minimum over the weeks left in it, counting each call by
+      // its date: five across four weeks comes out 1, 1, 1, 2. A finals week can be zero, and a skipped week is never a debt.
+      var base = t.id === "chat" && w && w.chats ? chatWeekTarget(w) : t.n;
+      var n = exam ? (t.id === "chat" ? 0 : Math.max(1, Math.ceil(base / 2))) : base, got = null;
       if (PS.data && t.auto) {
         if (t.auto === "identified") got = contacts().filter(function (p) { return p.identified >= mon && p.identified <= sun; }).length;
         if (t.auto === "contacted") got = contacts().filter(function (p) { return p.contacted >= mon && p.contacted <= sun; }).length;
@@ -1078,10 +1093,12 @@
     var wl = $("#rc-week", sec);
     if (wl && week) week.list.forEach(function (x) {
       if (x.got != null) {
-        var li = document.createElement("li"); li.className = x.got >= x.n ? "is-done" : "";
-        li.innerHTML = '<span class="t">' + esc(x.t.t) + '</span><span class="logged' + (x.got >= x.n ? "" : " part") + '">' + (x.t.auto === "followups" ? (x.got ? "All clear" : "Some open") : x.got + " of " + x.n) + "</span>"; wl.appendChild(li);
+        var li = document.createElement("li"); li.className = x.n > 0 && x.got >= x.n ? "is-done" : "";
+        li.innerHTML = '<span class="t">' + esc(x.t.t) + '</span><span class="logged' + (x.got >= x.n ? "" : " part") + '">' + (x.t.auto === "followups" ? (x.got ? "All clear" : "Some open") : x.n === 0 ? (x.got ? x.got + " done, optional" : "Optional this week") : x.got + " of " + x.n) + "</span>";
+        if (x.t.id === "chat") { var mt = monthTarget(today.slice(0, 7)); if (mt) li.innerHTML += '<span class="fine">' + heldInMonth(today.slice(0, 7)).length + " of " + mt.lo + " to " + mt.hi + " this month</span>"; }
+        wl.appendChild(li);
       } else {
-        wl.appendChild(ST.checkRow(esc(x.t.t) + (x.n > 1 ? " (" + x.n + ")" : ""), !!week.st[x.t.id], function (v) { week.st[x.t.id] = v; ST.save("rk:" + week.mon, week.st); }));
+        wl.appendChild(ST.checkRow(esc(x.t.t) + (x.n === 0 ? " (optional this week)" : x.n > 1 ? " (" + x.n + ")" : ""), !!week.st[x.t.id], function (v) { week.st[x.t.id] = v; ST.save("rk:" + week.mon, week.st); }));
       }
     });
   }
@@ -1107,7 +1124,8 @@
         var months = w.chats ? Math.round(daysBetween(w.d, w.e) / 30.4) : 0, hi = w.chats ? w.chats[1] * months : 0;
         return '<li><span class="when">' + esc(range(w.d, w.e)) + '</span><span class="whom">' + esc(w.who) + "</span>" + (n != null && hi ? ST.pctBar(Math.min(n, hi), hi, "aqua", n + " completed, " + tgt) : '<span class="fine">' + esc(tgt) + "</span>") + '<span class="v">' + (n != null ? n : "") + "</span></li>";
       }).join("");
-      if (heldEl) heldEl.textContent = PS.data ? convs().filter(function (c) { return counts(c) && c.date >= "2027-02-01"; }).length + " completed since 1 Feb 2027, of 29 to 36 planned" : "29 to 36 planned for February to August; counts are in Recruiting";
+      var cw = windows().filter(function (x) { return x.chats; }), p0 = cw.length ? cw[0].d : "2027-02-01", p1 = cw.length ? cw[cw.length - 1].e : "2027-08-31";
+      if (heldEl) heldEl.textContent = PS.data ? convs().filter(function (c) { return counts(c) && c.date >= p0 && c.date <= p1; }).length + " completed between " + fmt(p0) + " and " + fmt(p1) + ", of 29 to 36 planned" : "29 to 36 planned for February to August; counts are in Recruiting";
     }
     draw(); onChange(draw); boot();
   }

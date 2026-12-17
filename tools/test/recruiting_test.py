@@ -105,7 +105,7 @@ with sync_playwright() as p:
     # ---------------------------------------------------------------- the schedule on Today and Calendar, by date
     expect = {
         "2026-12-15": {"where": "Prepare", "prep": 5, "week": False, "notice": True, "phase": "Phase 1"},
-        "2027-01-14": {"where": "Nomura and research", "prep": 4, "week": False, "notice": False, "phase": "Phase 1"},
+        "2027-01-14": {"where": "Research and applications", "prep": 4, "week": False, "notice": False, "phase": "Phase 1"},
         "2027-01-15": {"where": "Cornell upperclassmen", "prep": 0, "week": True, "phase": "Phase 1"},
         "2027-01-24": {"where": "Cornell upperclassmen", "prep": 0, "week": True, "bofa": "none"},
         "2027-01-25": {"where": "Bank of America", "week": True, "bofa": "due"},
@@ -157,6 +157,21 @@ with sync_playwright() as p:
     check("Spring classes begin" in text(pg, "#m-2027-01"), "Calendar: school events unchanged")
     ctx.close()
 
+    # real deadlines reach Today and Calendar before cold outreach starts, with the store locked
+    ctx, pg, errs = new_page(br, hub, "2027-01-12")
+    pg.goto(BASE + "index.html"); pg.wait_for_selector("#dates li")
+    check("Central Bank Challenge, New York 2027 deadline" in text(pg, "#dates"), "Today (locked): the 14 Jan Citadel deadline is coming up on 12 Jan")
+    pg.goto(BASE + "calendar.html#m-2027-01"); pg.wait_for_selector(".month")
+    check("Central Bank Challenge, New York 2027 deadline" in text(pg, "#m-2027-01"), "Calendar: the 14 Jan deadline is in January")
+    check("Discover Citadel and Citadel Securities, US 2027 deadline" in text(pg, "#m-2027-03"), "Calendar: the 5 Mar Discover deadline is in March")
+    ctx.close()
+    # the month's chat minimum is spread over the weeks left, never rounded up every week
+    for day, want in (("2027-02-01", "optional this week"), ("2027-02-22", "Complete a coffee chat (3)")):
+        ctx, pg, errs = new_page(br, hub, day)
+        pg.goto(BASE + "index.html"); pg.wait_for_selector("#rc-week li", timeout=15000)
+        check(want in text(pg, "#rc-week"), day + " Today: weekly chat target reads " + want)
+        ctx.close()
+
     # ---------------------------------------------------------------- saved progress survives
     ctx, pg, errs = new_page(br, hub, "2026-12-15")
     pg.goto(BASE + "plan.html"); pg.wait_for_selector("#phase-1 li")
@@ -179,7 +194,7 @@ with sync_playwright() as p:
     ctx, pg, errs = new_page(br, hub2, "2027-02-03")
     pg.goto(BASE + "recruiting.html#networking"); pg.wait_for_selector("#rc-unlock")
     check("Schedule" in text(pg, "#rc-view"), "Recruiting locked: schedule still visible")
-    pg.fill("#rc-p", "wrong passphrase"); pg.click("#rc-unlock button[type=submit]"); pg.wait_for_function("document.querySelector('#rc-unlock .msg').textContent.length>0")
+    pg.fill("#rc-p", "wrong passphrase"); pg.click("#rc-unlock button[type=submit]"); pg.wait_for_selector("#rc-unlock .msg.bad", timeout=90000)  # 'Unlocking' shows first; polling a function would need eval, which the CSP refuses
     check("does not open" in text(pg, "#rc-unlock .msg"), "Wrong passphrase refused")
     pg.fill("#rc-p", PASS); pg.check("#rc-keep"); pg.click("#rc-unlock button[type=submit]")
     pg.wait_for_selector("text=Avery Mockperson", timeout=20000)
