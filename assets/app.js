@@ -193,26 +193,45 @@
     if (!m[3] && dt - now > 7 * 864e5) dt = new Date(now.getFullYear() - 1, mo, +m[1]);
     return iso(dt);
   }
-  var AUTO = { note: {}, zeta: {}, e80: {} };
-  (D.zeta || []).forEach(function (r) { var k = dayIso(r.day); if (k) AUTO.zeta[k] = 1; });
+  // AUTO counts what the log proves: runs per day, and whether a note came with a forecast.
+  var AUTO = { note: {}, zeta: {}, e80: {} }, FDAY = {}, EXAMDAY = {};
+  (D.zeta || []).forEach(function (r) { var k = dayIso(r.day); if (k) AUTO.zeta[k] = (AUTO.zeta[k] || 0) + 1; });
   (D.eighty || []).forEach(function (r) { var k = dayIso(r.day); if (k) AUTO.e80[k] = 1; });
   (D.notes || []).forEach(function (r) { var k = dayIso(r.date); if (k) AUTO.note[k] = 1; });
-  function dayAuto(d, id) { return !!(AUTO[id] && AUTO[id][d]); }
+  (D.forecasts || []).forEach(function (f) { var k = dayIso(f.made); if (k) FDAY[k] = 1; });
+  // exam days (school events named final, exam, prelim or midterm) ask for the market note and one Zetamac run only
+  (D.calendar || []).forEach(function (x) {
+    if (x.k !== "school" || !/final|exam|prelim|midterm/i.test(x.t)) return;
+    for (var c = fromIso(x.d), e = fromIso(x.e || x.d); c <= e; c.setDate(c.getDate() + 1)) EXAMDAY[iso(c)] = 1;
+  });
+  var FORECAST_RULE = "2026-12-13";  // from this day every market note carries a forecast
+  function examDay(d) { return !!EXAMDAY[d]; }
+  function runsNeeded(d) { return examDay(d) ? 1 : 3; }
+  function need(d) { return examDay(d) ? D.daily.filter(function (it) { return it.id !== "e80"; }) : D.daily; }
+  function dayAuto(d, id) {
+    if (id === "zeta") return (AUTO.zeta[d] || 0) >= runsNeeded(d);
+    if (id === "note") return !!AUTO.note[d] && (d < FORECAST_RULE || !!FDAY[d]);
+    return !!(AUTO[id] && AUTO[id][d]);
+  }
   function dayState(d) { return load("d:" + d, {}); }
-  function dayCount(d) { var s = dayState(d); return D.daily.filter(function (it) { return s[it.id] || dayAuto(d, it.id); }).length; }
+  function dayCount(d) { var s = dayState(d); return need(d).filter(function (it) { return s[it.id] || dayAuto(d, it.id); }).length; }
+  function dayAll(d) { return need(d).length; }
   function streak() {
     var run = 0, cur = new Date(now);
-    if (dayCount(today) < D.daily.length) cur.setDate(cur.getDate() - 1);
-    while (dayCount(iso(cur)) === D.daily.length && run < 400) { run++; cur.setDate(cur.getDate() - 1); }
+    if (dayCount(today) < dayAll(today)) cur.setDate(cur.getDate() - 1);
+    while (dayCount(iso(cur)) === dayAll(iso(cur)) && run < 400) { run++; cur.setDate(cur.getDate() - 1); }
     return run;
   }
   function mondayOf(d) { var m = new Date(d); m.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return m; }
   function fillDaily(ul, d, after) {
-    var st = dayState(d);
-    D.daily.forEach(function (it) {
-      var auto = dayAuto(d, it.id);
-      var extra = auto ? '<span class="logged">Logged</span>' : '<span class="min">' + esc(it.min) + "</span>" + (it.u ? '<a class="go" href="' + it.u + '" target="_blank" rel="noopener">' + esc(it.a) + ARROW + "</a>" : "");
-      ul.appendChild(checkRow(esc(it.t), auto || !!st[it.id], function (v) { st[it.id] = v; save("d:" + d, st); if (after) after(); }, extra, auto));
+    var st = dayState(d), ex = examDay(d);
+    need(d).forEach(function (it) {
+      var auto = dayAuto(d, it.id), runs = AUTO.zeta[d] || 0;
+      // partial progress stays visible: two of three runs, or a note still waiting for its forecast
+      var part = it.id === "zeta" && !auto && runs ? runs + " of " + runsNeeded(d) + " runs logged" : it.id === "note" && !auto && AUTO.note[d] ? "Note logged; forecast still to add" : "";
+      var label = it.id === "zeta" && ex ? "Zetamac, one run (exam day)" : it.t;
+      var extra = auto ? '<span class="logged">Logged</span>' : (part ? '<span class="logged part">' + esc(part) + "</span>" : "") + '<span class="min">' + esc(it.min) + "</span>" + (it.u ? '<a class="go" href="' + it.u + '" target="_blank" rel="noopener">' + esc(it.a) + ARROW + "</a>" : "");
+      ul.appendChild(checkRow(esc(label), auto || !!st[it.id], function (v) { st[it.id] = v; save("d:" + d, st); if (after) after(); }, extra, auto));
     });
   }
   function fillWeekly(ul, d, after) {
@@ -408,7 +427,7 @@
 
     // today's three
     function three() {
-      var n = dayCount(today), all = D.daily.length;
+      var n = dayCount(today), all = dayAll(today);
       $("#ring").innerHTML = ring(n, all);
       $("#three-sub").innerHTML = n === all ? '<span class="all">All done today.</span>' : (all - n) + " left today";
     }
@@ -478,14 +497,14 @@
         for (var dI = 0; dI < 7; dI++) {
           var dt = new Date(m); dt.setDate(m.getDate() + dI); var ds = iso(dt), c = dayCount(ds);
           var pre = D.phaseSpans && D.phaseSpans[0] && ds < D.phaseSpans[0].d, fut = ds > today;
-          if (!pre && !fut) { days++; if (c === D.daily.length) full++; }
-          h += '<span class="c' + (pre ? " pre" : fut ? " fut" : c ? " l" + Math.min(3, c) : "") + (ds === today ? " tod" : "") + '" title="' + dt.getDate() + " " + MONTHS[dt.getMonth()] + (fut || pre ? "" : ": " + c + " of " + D.daily.length) + '"></span>';
+          if (!pre && !fut) { days++; if (c === dayAll(ds)) full++; }
+          h += '<span class="c' + (pre ? " pre" : fut ? " fut" : c ? " l" + Math.min(3, c) : "") + (ds === today ? " tod" : "") + '" title="' + dt.getDate() + " " + MONTHS[dt.getMonth()] + (fut || pre ? "" : ": " + c + " of " + dayAll(ds)) + '"></span>';
         }
         h += "</div>";
       }
       $("#heat").innerHTML = h + "</div>";
-      $("#heat").setAttribute("aria-label", "All three done on " + full + " of " + days + " days so far");
-      $("#heat-sub").textContent = "All three on " + full + " of " + days + " days";
+      $("#heat").setAttribute("aria-label", "The full daily list done on " + full + " of " + days + " days so far");
+      $("#heat-sub").textContent = "Full list on " + full + " of " + days + " days";
     }
     heat();
 
@@ -619,7 +638,8 @@
     var zt = $("#zeta-table"); zt.setAttribute("data-scroll", "");
     zt.innerHTML = table(["Date", "Run", "Score", "Note"], D.zeta.slice().reverse().map(function (r) { return [esc(r.day), r.run, r.score, esc(r.note)]; }), [0, 1, 1, 0]);
     var et = $("#e80-table"); et.setAttribute("data-scroll", "");
-    et.innerHTML = table(["Date", "Net", "Right", "Wrong", "Answered", "Accuracy", "Sec per question"], D.eighty.map(function (r) { return [esc(r.day), r.net, r.right, r.wrong, r.answered, esc(r.acc), esc(r.sec)]; }), [0, 1, 1, 1, 1, 1, 1]);
+    et.innerHTML = table(["Date", "Net", "Right", "Wrong", "Answered", "Accuracy", "Sec per question"], D.eighty.map(function (r) { return [esc(r.day), r.net + (r.note ? '<sup title="' + esc(r.note) + '">*</sup>' : ""), r.right, r.wrong, r.answered, esc(r.acc), esc(r.sec)]; }), [0, 1, 1, 1, 1, 1, 1]);
+    var en = D.eighty.filter(function (r) { return r.note; }).map(function (r) { return "<p class=\"fine\">* " + esc(r.day) + ": " + esc(r.note) + "</p>"; }).join(""); if (en) et.insertAdjacentHTML("beforeend", en);
     drawSkills($("#skills"));
     $("#review-table").innerHTML = table(["Date", "Section", "Level", "Solid"], D.review.slice().reverse().map(function (r) { return [esc(r.date), esc(r.section), esc(r.level), esc(r.solid)]; }));
 
@@ -898,8 +918,8 @@
             if (x.e) { if (ds >= x.d && ds <= x.e) { names.push(x.t); if ((x.k === "school" || x.k === "recruit") && cls.indexOf(" r-") < 0) cls += " r-" + x.k; } }
             else if (x.d === ds) { names.push(x.t); if (!seen[x.k]) { seen[x.k] = 1; pips += '<i class="' + x.k + '"></i>'; } }
           });
-          var c = dayCount(ds), done = c === D.daily.length;
-          var label = n + " " + FULL[mo] + (ds === today ? ", today" : "") + (names.length ? ": " + names.join("; ") : "") + (done ? ". Daily list done" : c ? ". " + c + " of " + D.daily.length + " done" : "");
+          var c = dayCount(ds), done = c === dayAll(ds);
+          var label = n + " " + FULL[mo] + (ds === today ? ", today" : "") + (names.length ? ": " + names.join("; ") : "") + (done ? ". Daily list done" : c ? ". " + c + " of " + dayAll(ds) + " done" : "");
           cells += '<button type="button" class="' + cls + '" data-d="' + ds + '" aria-pressed="' + (ds === sel) + '" aria-label="' + esc(label) + '">' + n + (done ? CHECK : "") + (pips ? '<span class="pips">' + pips + "</span>" : "") + "</button>";
         }
         var items = list.map(function (x) {
@@ -923,14 +943,14 @@
       var rel = sel === today ? "Today" : sel < today ? "Past day" : daysBetween(today, sel) === 1 ? "Tomorrow" : "";
       var h = '<div class="head"><h3>' + DAYS[d.getDay()] + ", " + d.getDate() + " " + FULL[d.getMonth()] + (rel ? ' <span class="rel">' + rel + "</span>" : "") + '</h3><p class="sub" id="day-meter" aria-live="polite"></p></div>';
       if (todays.length) h += '<ul class="on">' + todays.map(function (x) { return '<li><i class="dot ' + x.k + '"></i>' + esc(x.t) + "</li>"; }).join("") + "</ul>";
-      if (exam) h += '<p class="notice">Exam period: the market note and one Zetamac run are enough, about 20 minutes.</p>';
+      if (examDay(sel)) h += '<p class="notice">Exam period: the market note with its forecast and one Zetamac run are the whole list, about 20 minutes.</p>';
       h += '<ul class="checks" id="day-daily"></ul><details class="wk"><summary>This week\'s list</summary><ul class="checks" id="day-weekly"></ul></details>';
       box.innerHTML = h;
       function meter() {
         var c = dayCount(sel);
-        $("#day-meter").innerHTML = c === D.daily.length ? '<span class="all">All done</span>' : c + " of " + D.daily.length + " done";
+        $("#day-meter").innerHTML = c === dayAll(sel) ? '<span class="all">All done</span>' : c + " of " + dayAll(sel) + " done";
         var cell = $('.dy[data-d="' + sel + '"]');
-        if (cell) { var ok = $(".ok", cell); if (c === D.daily.length && !ok) cell.insertAdjacentHTML("beforeend", CHECK); if (c < D.daily.length && ok) ok.remove(); }
+        if (cell) { var ok = $(".ok", cell); if (c === dayAll(sel) && !ok) cell.insertAdjacentHTML("beforeend", CHECK); if (c < dayAll(sel) && ok) ok.remove(); }
       }
       fillDaily($("#day-daily"), sel, meter); fillWeekly($("#day-weekly"), sel); meter();
       if (focusPanel) { box.focus({ preventScroll: true }); box.scrollIntoView({ block: "nearest" }); }

@@ -2549,73 +2549,85 @@ window.RECRUIT = {
   ],
   "research": {
    "q": "Under what conditions does rupiah depreciation outweigh the benefits of declining global oil prices for Indonesian fuel distributors?",
-   "data": "Public sources: Bank Indonesia's JISDOR reference rate (USD/IDR), Brent crude prices from the US Energy Information Administration, the monthly non-subsidized fuel prices Indonesian fuel retailers publish, and inflation from Statistics Indonesia (BPS). Company data only if anonymized and explicitly authorized.",
+   "data": "Public sources: Bank Indonesia's JISDOR reference rate for USD/IDR, published since 20 May 2013 (so full months start in June 2013); Brent and refined-product prices from the US Energy Information Administration; published non-subsidized fuel prices; inflation from Statistics Indonesia (BPS). Align oil and FX by date before averaging: the monthly mean of daily products can differ from the product of two monthly means. Company data only if anonymized and explicitly authorized. Any earlier exchange-rate series is a different series: compare the overlap and disclose the break, never splice silently.",
    "steps": [
     {
      "id": "r1",
      "t": "Research question and hypotheses",
-     "what": "Write the question, two or three testable hypotheses, and what result would prove each wrong",
+     "what": "Separate three questions: the rupiah value of an imported barrel, how much reaches retail prices, and what happens to a distributor's margin. Give each a hypothesis and the result that would prove it wrong",
      "due": "2027-01-31"
     },
     {
      "id": "r2",
      "t": "USD/IDR and oil price data",
-     "what": "Build a monthly series from 2010: JISDOR, Brent in dollars and in rupiah, published fuel prices",
+     "what": "Daily JISDOR from June 2013 (first published 20 May 2013), Brent and a refined-product benchmark in dollars and rupiah, matched by date, and published fuel prices. A pre-2013 baseline needs a different series, with the break disclosed",
      "due": "2027-02-28"
     },
     {
      "id": "r3",
      "t": "Exchange-rate pass-through",
-     "what": "How much and how fast a rupiah move shows up in rupiah fuel costs and in retail prices",
+     "what": "Start from the identity: rupiah per barrel = dollars per barrel × rupiah per dollar. A 10% fall in oil with a 10% rise in USD/IDR gives 0.90 × 1.10 − 1 = −1%; it takes an 11.11% rise (1 ÷ 0.90 − 1) to offset the fall. Keep this identity apart from any estimate of how domestic prices respond",
      "due": "2027-03-31"
     },
     {
      "id": "r4",
      "t": "Inventory timing",
-     "what": "Cargoes bought at one price and exchange rate, sold weeks later at another: model the lag",
+     "what": "Compare same-day, 30-day and 60-day lags from purchase to sale, and keep invoice date, currency fixing, payment and retail price reset apart",
      "due": "2027-04-15"
     },
     {
      "id": "r5",
      "t": "Contract structures",
-     "what": "Price formulas, when prices reset, who carries the exchange-rate risk in supply and sales contracts",
+     "what": "Compare a fixed fee per litre, delayed cost pass-through and an open price exposure. Use a refined-product benchmark where possible: Brent alone is only a proxy for crude cost",
      "due": "2027-04-30"
     },
     {
      "id": "r6",
      "t": "Working capital",
-     "what": "Dollar payables against rupiah receivables: how a weaker rupiah ties up cash",
+     "what": "Inventory and receivables less payables, in their currencies, with days outstanding and the cost of financing them. Funding needs can rise while margin per litre is unchanged",
      "due": "2027-06-15"
     },
     {
      "id": "r7",
      "t": "Sensitivity analysis",
-     "what": "A grid of oil and USD/IDR moves: where does a distributor's margin turn negative?",
+     "what": "A grid of oil and USD/IDR moves. Label the break-even for the raw invoice separately from the point where a distributor's margin reaches zero, which needs the selling price, landed cost, freight, fees and other variable costs, and says which taxes and regulated parts pass through",
      "due": "2027-06-30"
     },
     {
      "id": "r8",
      "t": "Possible hedging mechanisms",
-     "what": "Forwards and non-deliverable forwards, natural hedges, price pass-through clauses, and what each costs",
+     "what": "Unhedged, partly hedged and matched scenarios against the same baseline, including forward points, timing, basis and cash settlement. Show what still moves after each hedge",
      "due": "2027-07-15"
     },
     {
      "id": "r9",
      "t": "Historical case studies",
-     "what": "Episodes such as the 2013 taper tantrum, the 2015 to 2016 oil slump and the 2018 and 2022 dollar rallies",
+     "what": "The 2015 to 2016 oil decline and the 2018 and 2022 dollar rallies over the same windows; 2013 only with a defensible baseline. Record at least one counterexample",
      "due": "2027-07-31"
     },
     {
      "id": "r10",
      "t": "Limitations",
-     "what": "What public data cannot show, regulated prices, and the gap between a model and a real company",
+     "what": "Fuel regulation, product mix, missing invoices, publication lags and common global drivers. Co-movement in history cannot by itself show cause",
      "due": "2027-08-10"
     },
     {
      "id": "r11",
      "t": "Final written research output",
-     "what": "A paper of about 3,000 words with charts, plus a one-page summary for interviews",
+     "what": "A paper of about 3,000 words, a one-page summary and a data dictionary, with three charts: indexed local cost, the oil and FX break-even curve, and lagged margin scenarios. One chart for a 60-second macro pitch, one for explaining it to a client",
      "due": "2027-08-31"
+    }
+   ],
+   "src": [
+    {
+     "t": "Bank Indonesia: JISDOR published since 20 May 2013",
+     "u": "https://www.bi.go.id/en/fungsi-utama/moneter/informasi-kurs/default.aspx",
+     "kind": "official"
+    },
+    {
+     "t": "US EIA petroleum prices",
+     "u": "https://www.eia.gov/petroleum/prices/",
+     "kind": "official"
     }
    ]
   }

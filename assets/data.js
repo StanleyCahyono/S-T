@@ -25,33 +25,33 @@ window.TRACKER = {
   {
    "id": "debate",
    "t": "Three debates with Claude as interviewer",
-   "min": "20 to 30 min each"
+   "min": "20 min each"
   },
   {
    "id": "review",
-   "t": "Technical review: one Know cold section",
-   "min": "30 min",
+   "t": "Technical review: two blocks across everything learned so far",
+   "min": "2 × 20 min",
    "u": "know.html",
    "a": "Know cold"
   },
   {
    "id": "relearn",
    "t": "Clear the open relearn items",
-   "min": "15 min",
+   "min": "inside the technical review",
    "u": "log.html#relearn",
    "a": "Relearn list"
   },
   {
    "id": "score",
    "t": "Score forecasts whose date has passed",
-   "min": "5 min",
+   "min": "inside the trade note",
    "u": "log.html#notes",
    "a": "Forecast log"
   },
   {
    "id": "trade",
-   "t": "Look ahead: the two or three events that matter next week",
-   "min": "15 min"
+   "t": "Weekend trade note on a market history episode, with next week's calendar",
+   "min": "60 min"
   }
  ],
  "notice": "Finals week until 17 Dec: keep this to the market note and one Zetamac run, about 20 minutes.",
@@ -329,9 +329,12 @@ window.TRACKER = {
      "id": "ms-2-03"
     },
     {
-     "t": "Choose a home asset class",
+     "t": "Pick a starting home desk, rates or FX and emerging markets, as a hypothesis: compare how much you enjoy market making, client problems and research before settling",
      "d": false,
-     "id": "ms-2-04"
+     "id": "ms-2-04",
+     "aka": [
+      "Choose a home asset class"
+     ]
     },
     {
      "t": "Start the market history series: 1997 Asian crisis and 2013 taper tantrum first",
@@ -344,9 +347,12 @@ window.TRACKER = {
      "id": "ms-2-06"
     },
     {
-     "t": "Enter Bridgewater's Metaculus forecasting competition when it opens (Bridgewater track)",
+     "t": "Enter Bridgewater's forecasting competition if its rules allow you to: check the age and eligibility terms of the new edition (Bridgewater track)",
      "d": false,
-     "id": "ms-2-07"
+     "id": "ms-2-07",
+     "aka": [
+      "Enter Bridgewater's Metaculus forecasting competition when it opens (Bridgewater track)"
+     ]
     },
     {
      "t": "Reach 36 debate sessions by 30 Apr 2027, with every domain covered at least twice",
@@ -389,6 +395,11 @@ window.TRACKER = {
      "t": "Explain all eighteen toolkit frameworks from memory, each with your own example",
      "d": false,
      "id": "ms-3-05"
+    },
+    {
+     "t": "From 1 May the coffee chat target rises to 5 to 6 a month, counted in Recruiting; protect May finals first",
+     "d": false,
+     "id": "ms-3-06"
     }
    ]
   },
@@ -399,14 +410,20 @@ window.TRACKER = {
    "when": "Jun to Aug 2027",
    "items": [
     {
-     "t": "Write 10 weekly trade ideas and track their P&amp;L",
+     "t": "Write 10 trade ideas and track their P&amp;L; they are the pool the three pitches are chosen from",
      "d": false,
-     "id": "ms-4-01"
+     "id": "ms-4-01",
+     "aka": [
+      "Write 10 weekly trade ideas and track their P&amp;L"
+     ]
     },
     {
-     "t": "Three polished pitches in three asset classes",
+     "t": "Three polished pitches in three asset classes, chosen from the ten ideas",
      "d": false,
-     "id": "ms-4-02"
+     "id": "ms-4-02",
+     "aka": [
+      "Three polished pitches in three asset classes"
+     ]
     },
     {
      "t": "Two written macro views of about 500 words each, one of them polished as Bridgewater's optional writing sample",
@@ -419,9 +436,12 @@ window.TRACKER = {
      "id": "ms-4-04"
     },
     {
-     "t": "One Python project that tests a macro rule on real data (both tracks)",
+     "t": "One Python project that tests a macro rule on real data; the Indonesia research data work can be it (both tracks)",
      "d": false,
-     "id": "ms-4-05"
+     "id": "ms-4-05",
+     "aka": [
+      "One Python project that tests a macro rule on real data (both tracks)"
+     ]
     },
     {
      "t": "Hold 5 to 6 coffee chats a month from May to August, with more time on priority banks and desks (bank track)",
@@ -440,14 +460,20 @@ window.TRACKER = {
      "id": "ms-4-07"
     },
     {
-     "t": "Ten mock interviews, including two market-making games",
+     "t": "Ten mock interviews; a market-making game counts toward the ten",
      "d": false,
-     "id": "ms-4-08"
+     "id": "ms-4-08",
+     "aka": [
+      "Ten mock interviews, including two market-making games"
+     ]
     },
     {
-     "t": "80-in-8 simulator score of 55 or more",
+     "t": "80-in-8: 55 is the pass mark and 70 the competitive mark; hold 70",
      "d": false,
-     "id": "ms-4-09"
+     "id": "ms-4-09",
+     "aka": [
+      "80-in-8 simulator score of 55 or more"
+     ]
     },
     {
      "t": "Resume updated; four fit stories with numbers",
@@ -509,9 +535,12 @@ window.TRACKER = {
      ]
     },
     {
-     "t": "Apply to summer 2029 roles the week each opens",
+     "t": "Apply to summer 2029 roles the week each opens. US programs open from late 2027; Singapore postings are expected from July 2028, after this calendar ends in May 2028, so they are tracked in Recruiting",
      "d": false,
-     "id": "ms-5-06"
+     "id": "ms-5-06",
+     "aka": [
+      "Apply to summer 2029 roles the week each opens"
+     ]
     },
     {
      "t": "One-evening desk prep before every superday",
@@ -803,7 +832,8 @@ window.TRACKER = {
    "wrong": 3,
    "answered": 48,
    "acc": "94%",
-   "sec": "9.9"
+   "sec": "9.9",
+   "note": "As recorded on the day: 45 right and 3 wrong gives 39 at two points off per wrong answer. Later entries take one point off, which would make this 42. The original is kept"
   }
  ],
  "review": [
