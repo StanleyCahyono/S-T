@@ -1,0 +1,160 @@
+<section id="predict" data-nav="Before you calculate">
+<h2>Before you calculate</h2>
+<div class="ask">
+<p>A company earns $5 a share and pays out $3 of it as a dividend. Investors expect the dividend to grow 5% a year, forever, and want an 8% return for holding the shares. The shares trade at 100.</p>
+<p>Overnight, real interest rates rise by half a percentage point, and investors now want 8.5%. Nothing about the company has changed: same earnings, same dividend, same growth.</p>
+<p><strong>Decide first.</strong> Roughly how far should the shares fall: about half a percent, about 5%, or more than 10%? And which would fall further, this company or one that pays almost nothing out today but grows faster?</p>
+</div>
+<p>Equities are not your target desk, but every macro view runs through them. A rate rise reprices the stock market, a falling stock market changes what a central bank does, and an equity index is the first thing a portfolio manager asks about after a data release. This step treats a share the way {{S:price-and-yield}} treated a bond: as a stream of promised payments, discounted. The difference is that the payments are not promised and do not stop.</p>
+</section>
+
+<section id="need" data-nav="What you need first">
+<h2>What you need first</h2>
+<ol class="diag">
+<li>A payment of $104 in one year, discounted at 5%, is worth what today?
+<details><summary>Check</summary><p>104 ÷ 1.05 = 99.05. {{CS:price-and-yield}}.</p></details></li>
+<li>A bond has a modified duration of 8.2. Yields rise 50 basis points. Roughly what happens to its price?
+<details><summary>Check</summary><p>About −8.2 × 0.5% = −4.1%, a little less in practice because of convexity. {{CS:dv01}}.</p></details></li>
+</ol>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Symbol</th><th>Meaning</th><th>In the example</th></tr></thead>
+<tbody>
+<tr><td>E</td><td>Earnings per share over the next year</td><td>$5.00</td></tr>
+<tr><td>D</td><td>Dividend per share over the next year</td><td>$3.00</td></tr>
+<tr><td>g</td><td>Growth rate of the dividend, a year, assumed constant</td><td>5%</td></tr>
+<tr><td>r</td><td>Required return: what investors demand to hold the share</td><td>8%</td></tr>
+<tr><td>P</td><td>Price per share today</td><td>100</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="stream" data-nav="A share as a stream">
+<h2>A share is a stream that never ends</h2>
+<p>Owning a share gives you a slice of what the company pays its owners, for as long as it exists. Most of that arrives as dividends and buybacks; to keep the arithmetic in one line, this step counts it all as a dividend. Unlike a coupon, the dividend is not promised. It depends on how the company does, and the board can cut it. And unlike a bond, there is no maturity: no final principal, just payments that, if the company survives and grows, keep getting larger.</p>
+<p>So the price today is the value of every future dividend, each discounted at the return an investor needs for the risk of waiting for it:</p>
+<div class="eq" data-tex="P = \frac{D}{1+r} + \frac{D(1+g)}{(1+r)^2} + \frac{D(1+g)^2}{(1+r)^3} + \cdots">P = D ÷ (1 + r) + D(1 + g) ÷ (1 + r)² + D(1 + g)² ÷ (1 + r)³ + …</div>
+<p>Each term is the dividend in that year, grown from today, divided by one plus the required return, once for every year of waiting. It is the bond formula with two changes: the payment grows, and the sum never stops.</p>
+<p>Who is on each side? The buyer pays P now and receives the dividends. The seller gives up the dividends and receives P now. Neither knows the future dividends; what they trade is a price that makes them indifferent, given their own estimates of D, g and r. When the market price moves with no news about the company, at least one of those three estimates moved.</p>
+</section>
+
+<section id="gordon" data-nav="The one-line formula">
+<h2>Collapsing the sum to one line</h2>
+<p>An endless sum sounds hopeless, but each term is the one before multiplied by the same factor, (1 + g) ÷ (1 + r). When g is below r, that factor is less than one, the terms shrink, and the sum has a finite value. Call it P. Multiply both sides by that factor and you get every term except the first. Subtract:</p>
+<div class="eq" data-tex="P - P\,\frac{1+g}{1+r} = \frac{D}{1+r} \;\Rightarrow\; P\,\frac{r-g}{1+r} = \frac{D}{1+r} \;\Rightarrow\; P = \frac{D}{r-g}">P − P(1 + g) ÷ (1 + r) = D ÷ (1 + r), so P(r − g) ÷ (1 + r) = D ÷ (1 + r), so P = D ÷ (r − g)</div>
+<p>Read it aloud: <strong>the price is next year's dividend divided by the gap between the return investors want and the rate the dividend grows.</strong> This is the Gordon growth model. It is a pricing model built on assumptions, a constant growth rate forever above all, not an identity like a balance sheet.</p>
+<ol class="steps">
+<li><strong>Predict.</strong> A dividend of 3 and a gap of 3 points should give 100.</li>
+<li><strong>Substitute.</strong> P = 3 ÷ (0.08 − 0.05) = 3 ÷ 0.03 = <strong>100</strong>.</li>
+<li><strong>Check at a boundary.</strong> With no growth, g = 0, P = D ÷ r: a share that pays 3 forever at 8% is worth 37.50. With g approaching r, the gap approaches zero and the price has no limit. The formula breaks down if anyone believes a company grows faster than the discount rate forever, which is another way of saying that belief is unreasonable.</li>
+<li><strong>Interpret.</strong> Every dollar of the 100 rests on a gap of three percentage points. That is a thin base.</li>
+</ol>
+<p>Two other numbers fall straight out. The <strong>dividend yield</strong> is D ÷ P = 3%. Rearranged, the formula says r = D ÷ P + g: the return you get is the dividend yield plus growth, 3% + 5% = 8%. That is a useful check on any equity story. If an index yields 1.5% in dividends and buybacks, a claim that it will return 10% a year is a claim about 8.5% growth.</p>
+</section>
+
+<section id="rates" data-nav="What a rate rise does">
+<h2>What half a point of rates does</h2>
+<p>The required return is built from a risk-free rate plus a premium for owning equities instead of bonds. Hold the premium fixed and let the real risk-free rate rise half a point. The required return goes from 8% to 8.5%, and nothing else moves:</p>
+<div class="eq" data-tex="P = \frac{3}{0.085 - 0.05} = \frac{3}{0.035} = 85.71">P = 3 ÷ (0.085 − 0.05) = 3 ÷ 0.035 = 85.71</div>
+<p>The shares fall <strong>14.3%</strong>, on half a point of rates, with no change at the company. The prediction "about half a percent" is the most tempting answer, and its first mistaken step is treating the rate change as a change in the share's return, as if the price should move by the 0.5%. It moves by the change in the rate multiplied by how sensitive the price is to the rate, exactly as with a bond.</p>
+<p>That sensitivity has a name you already know. Differentiate P = D ÷ (r − g) with respect to r:</p>
+<div class="eq" data-tex="\frac{dP}{dr} = -\frac{D}{(r-g)^2} \;\Rightarrow\; -\frac{1}{P}\frac{dP}{dr} = \frac{1}{r-g}">dP/dr = −D ÷ (r − g)², so −(1/P) × dP/dr = 1 ÷ (r − g)</div>
+<p>The left-hand side is modified duration, the percentage fall in price per unit rise in the rate. For this share it is 1 ÷ 0.03 = <strong>about 33 years</strong>. The ten-year bond in {{S:dv01}} had a duration of 8.2. This share reacts to its discount rate four times as much as a ten-year Treasury does to its yield, because its payments stretch out forever and most of its value sits far in the future.</p>
+<ol class="steps">
+<li><strong>Straight-line estimate.</strong> −33.3 × 0.005 = −16.7%, a price of 83.33.</li>
+<li><strong>Exact.</strong> 85.71, a fall of 14.3%.</li>
+<li><strong>Why they differ.</strong> The price curve bends upward, like a bond's, so the straight line overstates losses and understates gains. A cut to 7.5% gives 3 ÷ 0.025 = 120, a rise of 20%, not 14.3%. The bend is far larger than for a bond because the duration is.</li>
+</ol>
+<!--FIG:eqrate-->
+<p>Which rate matters? A share's dividends grow with prices in the economy, so the honest comparison is with a <strong>real</strong> rate, the yield after inflation from {{S:swaps-real}}. A rise in nominal yields that is all higher expected inflation should, in this model, raise g alongside r and leave the price alone, if the company can pass inflation into its prices. A rise in real yields raises r and leaves g where it was. That is the case in the opening question, and it is the case that hurts.</p>
+</section>
+
+<section id="multiples" data-nav="Multiples">
+<h2>A multiple is the formula, compressed</h2>
+<p>Desks rarely quote dividend models. They quote multiples, above all the price-to-earnings ratio. Divide the formula by earnings. If the company pays out a fixed share of earnings, the payout ratio D ÷ E, then:</p>
+<div class="eq" data-tex="\frac{P}{E} = \frac{D/E}{r-g} = \frac{0.6}{0.03} = 20">P ÷ E = (D ÷ E) ÷ (r − g) = 0.6 ÷ 0.03 = 20</div>
+<p>A P/E of 20 is not a separate fact. It is a payout ratio divided by the gap between required return and growth, squeezed into one number. When "the market's multiple contracted from 20 to 17", the formula says either the gap widened, from 3 points to about 3.5, or investors expect the company to pay out less. After the rate rise the P/E is 85.71 ÷ 5 = <strong>17.1</strong>, with earnings unchanged.</p>
+<p>The inverse, E ÷ P, is the <strong>earnings yield</strong>, here 5%. Strategists compare it with the real ten-year yield as a rough gauge of what equities pay over bonds: an earnings yield of 5% against a real yield of 2% leaves about 3 points. Treat it as a gauge, not a measurement. The earnings yield is not the expected return unless growth comes entirely from reinvested earnings, and the two numbers are measured differently.</p>
+<p>A price move splits cleanly into earnings and multiple: price = E × (P ÷ E). If earnings rise 10% and the multiple falls 10%, the price falls 1%, because 1.10 × 0.90 = 0.99. "Earnings were great and the stock fell" usually means the multiple moved, and the multiple moves with rates and with expected growth.</p>
+</section>
+
+<section id="index" data-nav="Indices and dividends">
+<h2>Indices, weights and dividends</h2>
+<p>Most of what a macro desk calls "equities" is an index. The S&amp;P 500 and most major indices weight each company by its market value of freely traded shares, so a few very large companies carry much of the index.</p>
+<p>Take a hypothetical three-company index worth 3,000, 1,000 and 500 billion. The weights are 3,000 ÷ 4,500 = 66.7%, then 22.2% and 11.1%. One day the largest falls 6% and the other two rise 3%:</p>
+<div class="eq" data-tex="0.667 \times (-6\%) + 0.222 \times 3\% + 0.111 \times 3\% = -4.0\% + 0.67\% + 0.33\% = -3.0\%">0.667 × (−6%) + 0.222 × 3% + 0.111 × 3% = −4.0% + 0.67% + 0.33% = −3.0%</div>
+<p>The index falls 3%, though two of its three companies rose. An equal-weighted version of the same index would be unchanged. When a few long-duration companies dominate a cap-weighted index, the index itself behaves like a long-duration asset, which is why it can react to real yields more than its average member.</p>
+<p><strong>Dividends.</strong> On the day a share goes ex-dividend, the buyer no longer receives the payment, so the price drops by about the dividend. A price index shows that drop as a loss. A <strong>total return</strong> index adds the dividend back as if reinvested. Over a year with a 3% dividend yield the two differ by about 3 points, and comparing a fund's total return with a price index flatters the fund by that much. Dividends will matter again in {{S:option-payoffs}}: a futures price on an index is below "spot plus interest" by the dividends paid before it expires.</p>
+</section>
+
+<section id="vary" data-nav="Change one assumption">
+<h2>Change one assumption</h2>
+<h3>Rates rise for a good reason</h3>
+<p>Suppose real yields rise half a point because investors expect faster growth, and this company shares it: g also rises half a point. The gap r − g stays at 3 and the price stays at 100. The same headline, "yields up 50", can be bad for equities or neutral, depending on whether growth expectations moved with it. Read the reason before reading the sign.</p>
+<h3>A growth company with the same multiple</h3>
+<p>A second company also earns 5 and trades at 100, so it also has a P/E of 20. It pays out only 1 and reinvests the rest, and is expected to grow 7%. At 8%, P = 1 ÷ (0.08 − 0.07) = 100. Its duration is 1 ÷ 0.01 = 100 years. When the required return rises to 8.5%:</p>
+<div class="eq" data-tex="P = \frac{1}{0.085-0.07} = \frac{1}{0.015} = 66.67">P = 1 ÷ (0.085 − 0.07) = 1 ÷ 0.015 = 66.67</div>
+<p>It falls a third, more than twice as far as the first company, with the same P/E, the same earnings and the same news. The multiple does not tell you the duration; the gap between r and g does. This is the trade that looks safe and loses: owning a "reasonably priced" growth company as a hedge against a slowdown, and watching it fall hardest when real yields rise. In 2022, as ten-year real yields went from about −1% to about +1.5%, the technology-heavy Nasdaq Composite lost about a third and the S&amp;P 500 about a fifth.</p>
+<h3>The equity premium moves instead</h3>
+<p>Real yields can stay put while investors demand more for holding equities, after a shock that makes them less willing to bear risk. In the formula, r rises just the same. Rates desks see that as stocks falling while government bonds rally: a "risk-off" day, the same flight from risk that unwinds the carry trades in {{S:fx-carry}}.</p>
+</section>
+
+<section id="turn" data-nav="Your turn">
+<h2>Your turn</h2>
+<div class="prob" id="p-eq-1">
+<p class="q"><span class="pn">1</span>A share pays a dividend of 2 next year, growing 5%, and investors require 9%. Earnings are 4. Fill in the missing line: the price is ___, so the P/E is 50 ÷ 4 = 12.5.</p>
+<details class="sol"><summary>Full solution</summary>
+<p>P = 2 ÷ (0.09 − 0.05) = 2 ÷ 0.04 = <strong>50</strong>. P/E = 12.5.</p>
+</details>
+</div>
+<div class="prob" id="p-eq-2">
+<p class="q"><span class="pn">2</span>A utility pays 4 next year, growing 6%, at a required return of 10%. Its chief executive was praised in the press last month. The real ten-year yield rises 50 basis points and nothing else changes. Estimate the fall with the duration shortcut, then find it exactly.</p>
+<details class="hint"><summary>Hint</summary><p>Duration is one over the gap. The press coverage is not an input.</p></details>
+<details class="sol"><summary>Full solution</summary>
+<p>Price before: 4 ÷ 0.04 = 100. Duration: 1 ÷ 0.04 = 25 years, so the estimate is −25 × 0.005 = <strong>−12.5%</strong>.</p>
+<p>Exact: 4 ÷ (0.105 − 0.06) = 4 ÷ 0.045 = 88.89, a fall of <strong>11.1%</strong>. The estimate overstates the loss because the price curve bends upward.</p>
+<p>If you got −0.5%, you treated the rate change as the price change; if you got −50%, you used 0.5 instead of 0.005 for half a point.</p>
+</details>
+</div>
+<div class="prob" id="p-eq-3">
+<p class="q"><span class="pn">3</span>An index holds three companies worth 2,000, 1,500 and 500 billion. In a day they move +2%, −4% and +10%. What does the cap-weighted index do, and what would an equal-weighted one do?</p>
+<details class="sol"><summary>Full solution</summary>
+<p>Weights 50%, 37.5%, 12.5%. Cap-weighted: 0.5 × 2 − 0.375 × 4 + 0.125 × 10 = 1.0 − 1.5 + 1.25 = <strong>+0.75%</strong>.</p>
+<p>Equal-weighted: (2 − 4 + 10) ÷ 3 = <strong>+2.67%</strong>. The small company's 10% barely registers in the cap-weighted index.</p>
+</details>
+</div>
+<div class="prob" id="p-eq-4">
+<p class="q"><span class="pn">4</span>Over a year a company's earnings were flat and its P/E rose from 20 to 25. It pays out 60% of earnings. In the formula, what changed, and give two events that could have caused it.</p>
+<details class="sol"><summary>Full solution</summary>
+<p>P/E = 0.6 ÷ (r − g), so the gap fell from 0.6 ÷ 20 = 3.0 points to 0.6 ÷ 25 = <strong>2.4 points</strong>.</p>
+<p>Either the required return fell, for example real yields fell or investors demanded a smaller equity premium, or expected growth rose, for example a new product made faster growth credible. Flat earnings say nothing about which; the next question to ask is what real yields did over the year.</p>
+</details>
+</div>
+</section>
+
+<section id="say" data-nav="Say it">
+<h2>Say it</h2>
+<h3>In 20 seconds</h3>
+<blockquote class="say"><p>A share is a growing stream of payments, so its price is next year's dividend over the gap between the return investors want and growth. That gap is small, so the duration is long: three points of gap means about 33 years, and half a point on real rates takes off around 14%. The P/E is the same formula compressed, and it does not tell you the duration.</p></blockquote>
+<h3>In 60 seconds, on a desk</h3>
+<p>A portfolio manager asks: "Real ten-year yields are up fifty basis points this month. What does that do to equities?"</p>
+<blockquote class="say"><p>It depends why they rose. If it is a higher real discount rate with growth expectations unchanged, the arithmetic is harsh: a market priced at a three-point gap between required return and growth has a duration of about thirty years, so fifty basis points is something like a 14% hit to fair value, more for long-duration growth names and less for high-payout ones. If yields rose because growth expectations rose, the gap may not move at all. So I would look at breakevens and earnings revisions before calling it. And the index is cap-weighted, so the few largest, longest-duration names will drive the move.</p></blockquote>
+<h3>The objection</h3>
+<p>"Nobody prices stocks with a growth-forever formula. Prices move on earnings and sentiment."</p>
+<p>Fair: the model's inputs are unknowable and analysts use multi-stage cash-flow models. But the point that survives is the sensitivity. Any valuation whose cash flows lie far in the future has a long duration, whatever model you write it in, and markets behave as if that is true: long-duration stocks fall most when real yields rise. A credible alternative view is that flows and positioning dominate over weeks. What would change the conclusion is a period when real yields rose sharply and long-duration stocks outperformed, with no change in expected growth.</p>
+</section>
+
+<section id="close" data-nav="Close the loop">
+<h2>Close the loop</h2>
+<p><strong>From memory, in two sentences:</strong> why does half a point on real rates move a share far more than half a percent, and why can two companies with the same P/E react differently?</p>
+<p><strong>Next.</strong> {{CS:option-payoffs}} builds contracts on top of a share: a forward that fixes today's price for later delivery, and options that pay only on one side.</p>
+<p><strong>If something did not hold.</strong> For discounting and present value, reread <a data-s-link href="?chapter=price-and-yield#promise">{{S:price-and-yield}}</a>. For duration and the bend in the price curve, <a data-s-link href="?chapter=dv01">{{S:dv01}}</a>. For real yields and breakevens, <a data-s-link href="?chapter=swaps-real">{{S:swaps-real}}</a>.</p>
+<h3>Where this sits on the site</h3>
+<ul>
+<li><a href="know.html#k-7-options-and-derivatives">Know cold, section 7: options and derivatives</a>.</li>
+<li><a href="know.html#k-3-macro-data-and-central-banks">Know cold, section 3: macro data and central banks</a>, for what moves real yields.</li>
+</ul>
+<h3>Reading companions</h3>
+<ul class="src">
+<li>The constant-growth formula is M. J. Gordon's dividend growth model, found in any corporate finance text. Every company, dividend and index in this chapter is hypothetical.</li>
+<li>The 2022 figures are rounded calendar-year index returns and ten-year inflation-protected Treasury yields, and are given only as an illustration of the duration effect.</li>
+</ul>
+</section>

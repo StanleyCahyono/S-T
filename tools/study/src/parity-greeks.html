@@ -1,0 +1,162 @@
+<section id="predict" data-nav="Before you calculate">
+<h2>Before you calculate</h2>
+<div class="ask">
+<p>You have bought 1,000 contracts of the one-year call from {{S:option-payoffs}}: strike 100, share at 100, premium 9.93. That is the right to buy 100,000 shares. Your risk system says the call's <strong>delta</strong> is 0.62.</p>
+<p><strong>Decide first.</strong> To make the position indifferent to a small move in the share, do you sell 100,000 shares, about 62,000, or none? And once hedged, if the share jumps $2 in a day, up <em>or</em> down, do you expect to make money, lose money, or stay flat?</p>
+</div>
+<p>{{CS:option-payoffs}} found that a call minus a put cost the same as a forward and promised a proof. This step gives it, then turns to how an option's price moves before expiry. Four numbers, the Greeks, describe that: how the price moves with the share, how that sensitivity itself moves, what each day costs, and what a change in expected volatility is worth. They are the option version of DV01 and convexity in {{S:dv01}}.</p>
+</section>
+
+<section id="need" data-nav="What you need first">
+<h2>What you need first</h2>
+<ol class="diag">
+<li>A long call and a short put at the same strike and expiry pay what at expiry?
+<details><summary>Check</summary><p>S_T − K, whatever happens: a forward at K. {{CS:option-payoffs}}.</p></details></li>
+<li>A bond's price curve bends upward. Does the straight-line estimate overstate or understate the gain when yields fall?
+<details><summary>Check</summary><p>Understates it; the bond gains more than the line says on a fall and loses less on a rise. {{CS:dv01}}.</p></details></li>
+</ol>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Greek</th><th>Measures</th><th class="n">One-year call at 100</th></tr></thead>
+<tbody>
+<tr><td>Delta</td><td>Change in option price per $1 move in the share</td><td class="n">0.62</td></tr>
+<tr><td>Gamma</td><td>Change in delta per $1 move in the share</td><td class="n">0.019</td></tr>
+<tr><td>Theta</td><td>Change in option price per day that passes</td><td class="n">−0.016</td></tr>
+<tr><td>Vega</td><td>Change in option price per point of implied volatility</td><td class="n">0.38</td></tr>
+</tbody></table></div>
+<p>All numbers in this step come from the standard Black-Scholes model with the share at 100, a 4% continuously compounded rate, no dividends, one year to expiry and 20% volatility. The model's assumptions, above all a share that moves smoothly with no jumps, are what {{S:earnings-call}} breaks.</p>
+</section>
+
+<section id="parity" data-nav="Put-call parity">
+<h2>Why a call minus a put must equal a forward</h2>
+<p>Build two portfolios today and compare what they hold in a year.</p>
+<ol class="steps">
+<li><strong>Portfolio A.</strong> One call at strike 100, plus cash that will grow to exactly 100 by expiry. At 4% continuous for a year, that cash is 100 × e<sup>−0.04</sup> = 96.08.</li>
+<li><strong>Portfolio B.</strong> One put at strike 100, plus one share.</li>
+<li><strong>At expiry, share above 100.</strong> A: use the call, paying the 100 of cash, and own a share worth S_T. B: the put lapses, and you own the share, worth S_T. Equal.</li>
+<li><strong>At expiry, share below 100.</strong> A: the call lapses and you have 100 in cash. B: use the put and sell the share for 100. Equal.</li>
+</ol>
+<p>Two portfolios that are worth the same on every possible date-and-price at expiry, with nothing paid in between, must cost the same today. Otherwise you could buy the cheap one, sell the dear one and keep the difference with no risk:</p>
+<div class="eq" data-tex="C + K e^{-rT} = P + S \;\Rightarrow\; C - P = S - K e^{-rT} = 100 - 96.08 = 3.92">C + K × e^(−rT) = P + S, so C − P = S − K × e^(−rT) = 100 − 96.08 = 3.92</div>
+<p>Read it aloud: <strong>a call minus a put at the same strike is worth the share minus the value today of paying the strike.</strong> That is the value of a forward at the strike, the synthetic forward of {{S:option-payoffs}}. The call at 9.93 and the put at 6.00 differ by 3.93, matching to rounding.</p>
+<p>This is an identity enforced by trading, not a model: it holds whatever anyone thinks about volatility, as long as both options are European, on the same share, strike and date. Add dividends and the share's value is reduced by what it pays before expiry.</p>
+<p><strong>When a screen breaks it.</strong> A dealer's screen shows the call at 9.93 and the put at 5.50. Then C − P = 4.43, more than 3.92: the call is rich relative to the put. Sell the call, buy the put, buy the share and borrow 96.08. Today: +9.93 − 5.50 − 100 + 96.08 = <strong>+0.51</strong>. At expiry, share plus put minus call is worth exactly 100 in every case, which repays the loan. The 0.51 is kept. On a real desk, borrowing costs, dividends and the bid-offer usually absorb gaps this size, which is why parity holds on screens to within cents.</p>
+<p>One useful consequence: a put's delta is a call's delta minus one. Differentiate parity with respect to S: Δ<sub>call</sub> − Δ<sub>put</sub> = 1. The put's delta is 0.62 − 1 = <strong>−0.38</strong>.</p>
+</section>
+
+<section id="delta" data-nav="Delta and the hedge">
+<h2>Delta: how much of a share the option behaves like</h2>
+<p>Move the share from 100 to 101 and reprice the call: it rises from 9.93 to about 10.55, a gain of 0.63. For small moves the call behaves like 0.62 of a share. That ratio is delta. It runs from 0, for a call far below its strike that will almost certainly lapse, to 1, for a call so far above it that it is almost certainly a share minus the strike.</p>
+<p>Delta is also the hedge ratio. Your 1,000 contracts are 100,000 options. To make the position insensitive to small moves, sell:</p>
+<div class="eq" data-tex="0.618 \times 100{,}000 = 61{,}791 \text{ shares}">0.618 × 100,000 = 61,791 shares</div>
+<p>The tempting wrong answer to the opening question is 100,000 shares, the full number the options cover. Its first mistaken step is treating the option as if it were certain to be used. It is not: today it moves like 62% of the shares. Sell 100,000 and you are short 38,000 shares' worth of exposure.</p>
+<p>A useful reading, close but not exact: a call's delta is roughly the market's probability that it finishes above the strike. The precise probability in the model is a little lower, 0.54 here, because delta also reflects how much the call is worth when it does finish above.</p>
+</section>
+
+<section id="gamma" data-nav="Gamma and theta">
+<h2>Gamma: why the hedge makes money on a big move</h2>
+<p>Delta does not stay put. At 102 the call's delta is 0.655, up from 0.618. The rate at which delta changes per dollar is <strong>gamma</strong>, here 0.019. It is the option version of convexity, and it changes everything about a hedged position.</p>
+<p>Suppose the share rises $2. The hedge was sized for a delta of 0.618, but over the move the call behaved like a share whose delta climbed from 0.618 to 0.655. You gained more on the calls than you lost on the 61,791 shares. Suppose instead the share falls $2. Delta shrinks as it falls, so the calls lost less than the short shares gained. <strong>Either way you make money.</strong> To second order:</p>
+<div class="eq" data-tex="\text{Hedged P\&amp;L} \approx \tfrac{1}{2}\,\Gamma\,(\Delta S)^2 + \Theta\,\Delta t">Hedged P&amp;L ≈ ½ × gamma × (move)² + theta × time</div>
+<p>The square makes the first term positive in both directions. The second is the price of that: an option loses value as time passes, other things equal, by <strong>theta</strong> a day. For one call, theta is −0.016. On 100,000 calls the position pays <strong>$1,613 a day</strong> just to exist.</p>
+<ol class="steps">
+<li><strong>No move.</strong> 0 − 1,613 = <strong>−$1,613</strong>.</li>
+<li><strong>A $2 move, either way.</strong> ½ × 0.01907 × 2² × 100,000 = $3,814 of gamma, less $1,613: <strong>+$2,201</strong>.</li>
+<li><strong>Break-even move.</strong> Set the two equal: ½ × 0.01907 × m² × 100,000 = 1,613, so m = <strong>$1.30</strong>.</li>
+<li><strong>Re-hedge.</strong> After the $2 rise, delta is 0.655, so sell another 3,700 or so shares to be flat again, and repeat. Re-hedging after moves is called gamma trading: the long-option holder sells after rises and buys after falls, locking in each move.</li>
+</ol>
+<!--FIG:gamma-->
+<p>The seller of the option has every sign reversed. Short gamma, a hedged seller loses on any large move and collects theta on quiet days, buying after rises and selling after falls to stay hedged. That is the market maker's position in {{S:dealer-pnl}} with a different source of risk.</p>
+</section>
+
+<section id="vol" data-nav="Implied and realized volatility">
+<h2>Implied against realized volatility</h2>
+<p>Where did $1.30 come from? The 20% in the price is the <strong>implied volatility</strong>: the volatility that, put into the model, reproduces the market price. A share with 20% annual volatility moves about 20% ÷ √252 ≈ 20% ÷ 16 = 1.25% on a typical trading day, $1.25 here. This is the <strong>rule of 16</strong>, from √252 ≈ 15.9. The break-even of $1.30 is that typical move plus a little for interest on the hedge.</p>
+<p>So a hedged option is a bet on volatility, not direction. You pay for 20% and earn what the share actually does, its <strong>realized volatility</strong>:</p>
+<div class="tw" data-scroll><table>
+<thead><tr><th>Typical daily move</th><th class="n">Realized, roughly</th><th class="n">Hedged P&amp;L a day</th></tr></thead>
+<tbody>
+<tr><td class="n">$0.80</td><td class="n">13%</td><td class="n">−$1,003</td></tr>
+<tr><td class="n">$1.26</td><td class="n">20%</td><td class="n">about −$100</td></tr>
+<tr><td class="n">$1.60</td><td class="n">25%</td><td class="n">+$828</td></tr>
+</tbody></table></div>
+<p>Buy options at 20% implied and the share realizes 25%: the hedged position earns. It realizes 13%: it bleeds theta. A trader who says "I'm long vol" means this, not that they expect the share to rise.</p>
+<p><strong>Vega</strong> is the other way to make or lose money on volatility: a change in the implied number itself. The call's vega is 0.38 per volatility point. If implied volatility rises from 20% to 22% with the share unchanged, the call goes from 9.93 to 10.69, and 1,000 contracts gain about <strong>$76,000</strong>, with no move in the share at all. Long options are long vega; a sudden fall in implied volatility hurts the holder even when everything else goes right, which is the whole story of {{S:earnings-call}}.</p>
+</section>
+
+<section id="skew" data-nav="Skew">
+<h2>Skew: why puts cost more than the model says</h2>
+<p>If the model were exactly right, one implied volatility would price every strike on the same share. In equity markets it does not. Low-strike puts trade at higher implied volatility than high-strike calls. On an index, a 90 put might be priced at 24% and a 120 call at 17% while the 100 strike is at 20%. This is <strong>skew</strong>, an observed regularity rather than a law.</p>
+<p>Two reasons are usually given. Shares tend to fall faster than they rise, and volatility rises when they fall, so a 10% drop is more likely than a smooth model allows. And investors who own equities buy puts as insurance, while fewer people need to buy far-out calls.</p>
+<p>Return to the collar in {{S:option-payoffs}}. Priced at a flat 20%, the 90 put cost 2.53 and the 120 call brought in 3.00, a small credit. With skew, the put at 24% costs 3.72 and the call at 17% brings in only 2.05. The client now <strong>pays 1.67</strong> a share for the same collar. Protection on equities is dearer than a flat-volatility model says, and the upside you sell to pay for it is cheaper.</p>
+</section>
+
+<section id="vary" data-nav="Change one assumption">
+<h2>Change one assumption</h2>
+<h3>Closer to expiry</h3>
+<p>With a week left, a call at the money has a much larger gamma and a much larger theta. The same hedged position swings harder each day, in both directions. Gamma and theta are two sides of one bet: the more convexity you own, the more each day costs.</p>
+<h3>The share jumps</h3>
+<p>The gamma formula assumes you re-hedge after each small move. If the share gaps $8 overnight, there is no chance to adjust in between. A long-option holder benefits, because a big move pays the square; a short-option holder takes the whole square at once, with no hedge between.</p>
+<h3>The obvious hedge that loses</h3>
+<p>You hedge 1,000 short calls by buying 61,791 shares and walk away for a week. The share rises 10%. Delta was 0.62, but at 110 it is about 0.78: you are short calls on about 78,000 shares' worth of exposure and hedged only 61,791. The last few dollars of the rise cost you as if you had no hedge on the missing 16,000 shares. A delta hedge is good only for the delta at the moment it was set.</p>
+</section>
+
+<section id="turn" data-nav="Your turn">
+<h2>Your turn</h2>
+<div class="prob" id="p-greek-1">
+<p class="q"><span class="pn">1</span>A call is 9.93, the share is 100, and paying 100 in a year is worth 96.08 today. Fill in the missing line: the put must cost 9.93 − ___ = 6.01.</p>
+<details class="sol"><summary>Full solution</summary>
+<p>C − P = S − K e<sup>−rT</sup> = 100 − 96.08 = <strong>3.92</strong>, so P = 9.93 − 3.92 = 6.01.</p>
+</details>
+</div>
+<div class="prob" id="p-greek-2">
+<p class="q"><span class="pn">2</span>You are long 500 put contracts, each on 100 shares, with a delta of −0.38. The company reports next month and its last dividend was 0.75. How many shares do you buy or sell to be delta-neutral?</p>
+<details class="sol"><summary>Full solution</summary>
+<p>500 × 100 = 50,000 puts. Delta of the position: −0.38 × 50,000 = −19,000 shares. To offset, <strong>buy 19,000 shares</strong>. The report date and dividend do not enter the hedge ratio.</p>
+<p>If you sold shares, you doubled the exposure: a long put already behaves like a short position in the share.</p>
+</details>
+</div>
+<div class="prob" id="p-greek-3">
+<p class="q"><span class="pn">3</span>A position is hedged to zero delta, with a gamma of 5,000 (shares of delta per $1) and theta of −$4,500 a day. What is the day's P&amp;L if the share moves $1, and if it moves $2? Is it long or short volatility?</p>
+<details class="hint"><summary>Hint</summary><p>A gamma of 5,000 already counts all the options, so the gamma term is ½ × 5,000 × move².</p></details>
+<details class="sol"><summary>Full solution</summary>
+<p>$1: ½ × 5,000 × 1 − 4,500 = 2,500 − 4,500 = <strong>−$2,000</strong>. $2: ½ × 5,000 × 4 − 4,500 = 10,000 − 4,500 = <strong>+$5,500</strong>.</p>
+<p>Positive gamma and negative theta: <strong>long volatility</strong>. It breaks even on a move of √(2 × 4,500 ÷ 5,000) = $1.34.</p>
+</details>
+</div>
+<div class="prob" id="p-greek-4">
+<p class="q"><span class="pn">4</span>A one-month option is priced at 32% implied volatility on a $50 share. Using the rule of 16, what daily move is the market charging for? Over the month the share moves about $0.70 a day. Did a delta-hedged buyer make or lose money?</p>
+<details class="sol"><summary>Full solution</summary>
+<p>32% ÷ 16 = 2% a day, so <strong>$1.00</strong> on a $50 share.</p>
+<p>The share realized about $0.70 ÷ $50 = 1.4% a day, roughly 22% a year, less than the 32% paid. The hedged buyer <strong>lost</strong>: theta was priced for $1.00 moves and gamma earned on $0.70 ones.</p>
+</details>
+</div>
+</section>
+
+<section id="say" data-nav="Say it">
+<h2>Say it</h2>
+<h3>In 20 seconds</h3>
+<blockquote class="say"><p>Put-call parity says a call minus a put is a forward, by a no-arbitrage argument. Delta is how much of a share the option behaves like, and it is the hedge ratio. Gamma means a hedged long option makes money on big moves either way; theta is what it pays daily for that. So a hedged option is a bet that realized volatility beats implied.</p></blockquote>
+<h3>In 60 seconds, on a desk</h3>
+<p>A trader asks: "We're long a thousand of the one-year 100 calls, delta hedged. What's our risk?"</p>
+<blockquote class="say"><p>We're short about sixty-two thousand shares against them, so we're flat to small moves. What we own is gamma: we make money if the stock moves more than about a dollar thirty a day in either direction, and we pay about sixteen hundred dollars a day in theta if it sits still. We're also long vega, about thirty-eight thousand per vol point, so a drop in implied vol hurts even if nothing moves. The two risks to watch are a quiet market, which bleeds theta, and implied volatility falling.</p></blockquote>
+<h3>The objection</h3>
+<p>"Black-Scholes assumes constant volatility and no jumps. Why trust any of these numbers?"</p>
+<p>Don't trust them as truths. Parity needs no model and holds regardless. The Greeks are local measures from a model that the market itself contradicts through skew. Desks use them as a common language for risk and adjust for what the model leaves out, as a rates desk uses DV01 while knowing curves twist. What would change the practice is a model that priced skew and jumps and still gave hedge ratios simple enough to run a book on, which is what volatility-surface models try to do.</p>
+</section>
+
+<section id="close" data-nav="Close the loop">
+<h2>Close the loop</h2>
+<p><strong>From memory, in two sentences:</strong> why must a call minus a put equal a forward, and why does a delta-hedged long option make money on a big move in either direction?</p>
+<p><strong>Next.</strong> {{CS:earnings-call}} puts the Greeks through one night: a call bought before earnings, a stock that goes the right way, and a loss.</p>
+<p><strong>If something did not hold.</strong> For convexity and the bend in a price curve, reread <a data-s-link href="?chapter=dv01">{{S:dv01}}</a>. For the synthetic forward, <a data-s-link href="?chapter=option-payoffs#synthetic">{{S:option-payoffs}}</a>. For why a market maker's spread can still lose, <a data-s-link href="?chapter=dealer-pnl">{{S:dealer-pnl}}</a>.</p>
+<h3>Where this sits on the site</h3>
+<ul>
+<li><a href="know.html#k-7-options-and-derivatives">Know cold, section 7: options and derivatives</a>, put-call parity and the Greeks.</li>
+<li><a href="know.html#k-10-risk-management">Know cold, section 10: risk management</a>, for option risk in a book.</li>
+</ul>
+<h3>Reading companions</h3>
+<ul class="src">
+<li>Fischer Black and Myron Scholes, "The Pricing of Options and Corporate Liabilities", <em>Journal of Political Economy</em>, 1973, for the model; Hull's <em>Options, Futures, and Other Derivatives</em> for parity and the Greeks.</li>
+<li>Every price and Greek here comes from the model with the inputs stated in "What you need first". The skew levels are illustrative of the usual shape for an equity index, not quotes.</li>
+</ul>
+</section>

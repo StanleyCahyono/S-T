@@ -1,0 +1,140 @@
+<section id="predict" data-nav="Before you calculate">
+<h2>Before you calculate</h2>
+<div class="ask">
+<p>A company reports earnings after the close tonight. Its shares are at 100. You think the results will be good, so you buy 20 contracts of the call that expires in a week, strike 100, for 3.35. That is $6,702 for the right to buy 2,000 shares at 100.</p>
+<p>The results are good. The next morning the shares open 2% higher, at 102.</p>
+<p><strong>Decide first.</strong> Is your call worth more than 3.35, about the same, or less? Before you calculate, look at the price you paid: what does 3.35 on a $100 share, for one week, tell you about how far the market expected the shares to move?</p>
+</div>
+<p>This step puts {{S:parity-greeks}} through one night. It is a case, not a new tool: every piece of it is delta, gamma, theta and, above all, vega. The lesson carries beyond equities. Whenever a known event is due, a central bank decision, a payrolls report, an election, options price the size of the move in advance, and being right about the direction is not the same as being right about the trade.</p>
+</section>
+
+<section id="need" data-nav="What you need first">
+<h2>What you need first</h2>
+<ol class="diag">
+<li>A call has a vega of 0.38. Implied volatility falls five points and nothing else changes. What happens to its price?
+<details><summary>Check</summary><p>It falls about 5 × 0.38 = 1.90. {{CS:parity-greeks}}.</p></details></li>
+<li>By the rule of 16, what daily move does 32% implied volatility on a $50 share imply?
+<details><summary>Check</summary><p>32% ÷ 16 = 2%, so $1.00. {{CS:parity-greeks}}.</p></details></li>
+</ol>
+<p>All prices here are hypothetical, from the same model as {{S:parity-greeks}}: a 4% rate, no dividends. The night before, the one-week options are priced at 60% implied volatility; the morning after, with the news out and six days left, at 25%. Those two numbers are the case.</p>
+</section>
+
+<section id="priced" data-nav="What 3.35 says">
+<h2>What the price said before the news</h2>
+<p>An at-the-money call is all time value: buying at 100 a share worth 100 is worth nothing today, so the whole 3.35 is a payment for the chance of a move. The put at the same strike costs 3.27. Buy both, a <strong>straddle</strong>, and you pay 6.63 to profit if the shares move more than 6.63 in either direction by expiry.</p>
+<p>That is the market's <strong>implied move</strong>: roughly ±6.6% for the week, almost all of it for one night. A useful shortcut is that an at-the-money straddle costs about 0.8 × σ × √T × S. At 60% for seven days that is 0.8 × 0.60 × √(7/365) × 100 = 6.65, the same number.</p>
+<p>Why 60%, when the shares normally trade at about 25%? Split the week's variance into ordinary days and the event:</p>
+<ol class="steps">
+<li><strong>Total, as priced.</strong> 0.60² × 7/365 = 0.00690.</li>
+<li><strong>Six ordinary days at 25%.</strong> 0.25² × 6/365 = 0.00103.</li>
+<li><strong>Left for the event.</strong> 0.00690 − 0.00103 = 0.00588, a standard deviation of √0.00588 = <strong>7.7%</strong> for the night of the results.</li>
+<li><strong>Interpret.</strong> The average size of a move with that spread, up or down, is about 0.8 times it, roughly 6%. The options were priced for a move of about six percent overnight. A 2% move is a quiet night by that standard.</li>
+</ol>
+<p>So the opening question already had its answer in the price. You did not buy a bet that the shares would rise. You bought a bet that they would rise <strong>by more than the market was already paying for</strong>.</p>
+</section>
+
+<section id="morning" data-nav="The morning after">
+<h2>The morning after</h2>
+<p>The shares are at 102. The results are out, so the large uncertainty has gone, and the market prices the remaining six days at the shares' ordinary 25%. Reprice the call:</p>
+<ol class="steps">
+<li><strong>Intrinsic value.</strong> 102 − 100 = 2.00.</li>
+<li><strong>Time value left.</strong> Six days at 25% on a call 2% in the money: <strong>0.58</strong>.</li>
+<li><strong>Value.</strong> 2.00 + 0.58 = <strong>2.58</strong>, against 3.35 paid.</li>
+<li><strong>In dollars.</strong> 2,000 calls: worth $5,156, paid $6,702, a loss of <strong>$1,546</strong>, or 23%, on a correct call.</li>
+</ol>
+<p>Where did the money go? Line up the Greeks from {{S:parity-greeks}}. Delta earned: about 0.52 × 2 = +1.04 per call, plus a little gamma. Theta cost one day at about 0.24. Vega did the damage: 35 points of implied volatility vanished. The night-before vega was 0.055 a point, so on a straight line that is about −1.9. Those first-order numbers do not add exactly to the −0.77 because over a move this large every Greek changes as it goes, but they show the order of importance: <strong>the fall in implied volatility cost more than the stock move paid</strong>.</p>
+<p>Had implied volatility stayed at 60%, the same 2% rise would have left the call at 4.24, a gain. The drop from event volatility to ordinary volatility after the news is called the <strong>volatility crush</strong>, and it is not a surprise: it is the predictable end of the event the options were pricing.</p>
+<!--FIG:earn-->
+<div class="tw" data-scroll><table>
+<thead><tr><th class="n">Overnight move</th><th class="n">Call next morning</th><th class="n">P&amp;L per call</th><th class="n">On 20 contracts</th></tr></thead>
+<tbody>
+<tr><td class="n">−8%</td><td class="n">0.00</td><td class="n">−3.35</td><td class="n">−$6,693</td></tr>
+<tr><td class="n">−3%</td><td class="n">0.30</td><td class="n">−3.05</td><td class="n">−$6,102</td></tr>
+<tr><td class="n">0</td><td class="n">1.31</td><td class="n">−2.04</td><td class="n">−$4,079</td></tr>
+<tr><td class="n">+2%</td><td class="n">2.58</td><td class="n">−0.77</td><td class="n">−$1,546</td></tr>
+<tr><td class="n">+3%</td><td class="n">3.37</td><td class="n">+0.02</td><td class="n">+$33</td></tr>
+<tr><td class="n">+5%</td><td class="n">5.15</td><td class="n">+1.80</td><td class="n">+$3,604</td></tr>
+<tr><td class="n">+8%</td><td class="n">8.07</td><td class="n">+4.72</td><td class="n">+$9,446</td></tr>
+</tbody></table></div>
+<p>The break-even overnight is about <strong>+2.98%</strong>. Any rise smaller than that loses. The tempting wrong answer to the opening question, "worth more, because the shares went up", stops at delta. Its first mistaken step is pricing the morning-after call with the night-before volatility.</p>
+</section>
+
+<section id="hedged" data-nav="Hedged, and the seller">
+<h2>The same night for a hedger and for the seller</h2>
+<p><strong>A delta-hedged buyer.</strong> A trader who bought the calls and sold 0.52 shares for each, to hold no view on direction, is long the size of the move against the price paid for it. On +3% the hedged position loses about 1.54 per call: the move was well under the 6% priced. On +8% it makes about 0.56; on −8% about 0.82. Hedging removes the bet on direction and leaves the bet {{S:parity-greeks}} described, realized against implied, compressed into one night.</p>
+<p>There is no chance to re-hedge during the night: the shares open at the new price. Gamma pays on the whole gap at once for the buyer and charges the whole gap at once for the seller.</p>
+<p><strong>The seller of the straddle</strong> collected 6.63. On +2% the straddle is worth 3.09 next morning and the seller keeps 3.53. On +8% it is worth 8.08 and the seller loses 1.46; on +10%, 3.44. Most quarters the move is smaller than priced and the seller wins. Some quarters it is far larger, and a seller who has written straddles on many companies the same week can lose several quarters of premium on one night. This is the put-selling trade of {{S:option-payoffs}} with the risk on both sides.</p>
+</section>
+
+<section id="vary" data-nav="Change one assumption">
+<h2>Change one assumption</h2>
+<h3>Buy a call spread instead</h3>
+<p>Buy the 100 call for 3.35 and sell the 105 call for 1.49, a net cost of 1.86. You are now short some volatility as well as long, so the crush hits both legs. After a 2% rise the spread is worth 2.24: a gain of 0.37, where the call alone lost 0.77. The price is a cap: above 105 the spread can never be worth more than 5. If your view is "up, but not by more than the market expects", this expresses it; the bare call does not.</p>
+<h3>Buy the shares</h3>
+<p>2,000 shares bought at 100 make $4,000 on a 2% rise, with no volatility to lose and no expiry. They also lose $16,000 on an 8% fall, where the call lost $6,693 at most. The call limits the loss; it charges for that through the implied move.</p>
+<h3>Wait until the morning</h3>
+<p>Buy the call after the results, at 25% volatility. You have missed the overnight move, but you are no longer paying event volatility. Whether that is better depends on whether you think the move continues, which is a different and testable view.</p>
+<h3>The same pattern on a rates desk</h3>
+<p>Options expiring just after a central bank meeting or a payrolls report carry event volatility in the same way, and it drains out once the number is known. A swaption bought to express "the Fed will cut" can lose on a cut that was already priced, exactly as the call did here.</p>
+</section>
+
+<section id="turn" data-nav="Your turn">
+<h2>Your turn</h2>
+<div class="prob" id="p-earn-1">
+<p class="q"><span class="pn">1</span>Fill in the missing line. After a 3% rise the call has intrinsic value 3.00 and time value 0.37, so it is worth ___, against 3.35 paid.</p>
+<details class="sol"><summary>Full solution</summary>
+<p>3.00 + 0.37 = <strong>3.37</strong>: almost exactly break-even.</p>
+</details>
+</div>
+<div class="prob" id="p-earn-2">
+<p class="q"><span class="pn">2</span>A different company is at $80 the night before results. Its one-week at-the-money call costs 2.40 and the put 2.35. The chief executive has run it for six years. What overnight move is the market pricing, as a percentage, and roughly how large a rise does a call buyer need to profit?</p>
+<details class="hint"><summary>Hint</summary><p>Add the call and the put. The chief executive's tenure is not an input.</p></details>
+<details class="sol"><summary>Full solution</summary>
+<p>Straddle: 2.40 + 2.35 = 4.75, or 4.75 ÷ 80 = <strong>about 5.9%</strong>.</p>
+<p>The call buyer needs the call to be worth at least 2.40 next morning. With little time value left after the crush, that is a rise to roughly 82.40, about <strong>3%</strong>, a little less because some time value remains. A rise smaller than that loses, even though it is in the right direction.</p>
+</details>
+</div>
+<div class="prob" id="p-earn-3">
+<p class="q"><span class="pn">3</span>The night before results, one-week options are priced at 50% implied volatility; the shares normally trade at 30%. Treat the week as six ordinary days and one event. What standard deviation is priced for the event?</p>
+<details class="sol"><summary>Full solution</summary>
+<p>Total: 0.50² × 7/365 = 0.004795. Ordinary days: 0.30² × 6/365 = 0.001479. Event: 0.004795 − 0.001479 = 0.003315, so √0.003315 = <strong>5.8%</strong>.</p>
+<p>If you got about 3.1%, you subtracted the week's volatilities, 6.9% − 3.8%, instead of the variances: volatilities do not add, variances do.</p>
+</details>
+</div>
+<div class="prob" id="p-earn-4">
+<p class="q"><span class="pn">4</span>You sold 10 straddles for 6.63 the night before, with the shares at 100. The next morning they open at 91. The 100 straddle is now worth about 9.0. What is your P&amp;L in dollars, and could you have hedged the overnight loss by trading the shares during the night?</p>
+<details class="sol"><summary>Full solution</summary>
+<p>Per straddle: 6.63 − 9.0 = −2.37. Ten contracts are 1,000 straddles: <strong>−$2,370</strong>.</p>
+<p>No. The results came out after the close and the shares reopened at 91; there was no price in between at which to adjust. This is gap risk, and it is why sellers of event volatility are paid a premium for it.</p>
+</details>
+</div>
+</section>
+
+<section id="say" data-nav="Say it">
+<h2>Say it</h2>
+<h3>In 20 seconds</h3>
+<blockquote class="say"><p>Before earnings, options price the size of the move: here a straddle at 6.6 on a $100 share said about six percent. A 2% rise was smaller than that, and implied volatility collapsed from 60 to 25 once the news was out, so the call lost on a correct call. Being right on direction is not enough; you have to beat what is priced.</p></blockquote>
+<h3>In 60 seconds, on a desk</h3>
+<p>A client says: "I was right on the earnings and my calls still lost money. What happened?"</p>
+<blockquote class="say"><p>The calls were priced for a much bigger move than you got. The night before, the at-the-money straddle cost about six and a half percent of the share price, so the market expected roughly a six percent move either way, and implied vol was sixty against a normal twenty-five. The stock rose two percent. Delta made you about a dollar a share, but the volatility crush took about two, because the event that the extra volatility was paying for had passed. Break-even was about a three percent rise. Next time, if your view is up but moderate, a call spread would have held up much better.</p></blockquote>
+<h3>The objection</h3>
+<p>"So buying options before earnings always loses."</p>
+<p>No. It loses when the move is smaller than priced, and wins when it is larger, as the +5% and +8% rows show. Academic studies disagree on which side has been paid on average around earnings, and the average hides large differences between companies and quarters. A credible alternative view is that for particular companies the market regularly misprices the move, in one direction or the other. What would justify buying is evidence that this company's moves are regularly larger than its options imply, not a view that the results will be good.</p>
+</section>
+
+<section id="close" data-nav="Close the loop">
+<h2>Close the loop</h2>
+<p><strong>From memory, in two sentences:</strong> how does an at-the-money straddle tell you the move the market expects, and why did a 2% rise lose money on the call?</p>
+<p><strong>Next.</strong> This is the last step written so far. The chapters planned next turn to structuring: a note built from a bond and an option, and how loans pooled together are split into layers that take losses in order.</p>
+<p><strong>If something did not hold.</strong> For vega, theta and implied against realized volatility, reread <a data-s-link href="?chapter=parity-greeks#vol">{{S:parity-greeks}}</a>. For payoff against profit and the put-selling trade, <a data-s-link href="?chapter=option-payoffs#vary">{{S:option-payoffs}}</a>. For what a surprise is relative to a forecast, <a data-s-link href="?chapter=data-release">{{S:data-release}}</a>.</p>
+<h3>Where this sits on the site</h3>
+<ul>
+<li><a href="know.html#k-7-options-and-derivatives">Know cold, section 7: options and derivatives</a>, implied volatility and the earnings trade.</li>
+<li><a href="know.html#k-11-probability-and-decision-making">Know cold, section 11: probability and decision-making</a>, for expected value against what is priced.</li>
+</ul>
+<h3>Reading companions</h3>
+<ul class="src">
+<li>The company, the options and every price in this chapter are hypothetical, computed from the Black-Scholes model at the volatilities stated. Real event volatility, crush size and implied moves differ by company and quarter.</li>
+<li>Splitting implied variance into ordinary days and an event day is the standard desk approximation; Hull's treatment of volatility and of jumps is a good companion.</li>
+</ul>
+</section>

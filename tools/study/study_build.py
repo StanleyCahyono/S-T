@@ -5,7 +5,7 @@ import re, json, html, math, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/study-preview/"
 OUT = os.path.join(ROOT, "assets/study/")
-VER = "20261215b"
+VER = "20261216a"
 
 # ------------------------------------------------------------------ bond arithmetic (used by the figures and the self-check)
 def price(c, y, n, f=1):
@@ -148,7 +148,114 @@ def fig_ladder():
         "Illustrative levels. Lines are rates the Fed sets; dots are rates computed from the previous day's trades. The shaded band is the target range.",
         "A vertical scale of interest rates with a shaded band from 4.00% to 4.25%, the target range. On the left, three rates the Fed sets, drawn as short lines: the standing repo facility and the discount rate at 4.25%, the top of the band; interest on reserve balances at 4.15%; and the overnight reverse repo rate at 4.00%, the bottom of the band. On the right, two rates measured from trades, drawn as dots: SOFR at 4.10% and the effective federal funds rate at 4.08%, both inside the band, between the reverse repo rate and interest on reserves.")
 
-FIGS = {"timeline": fig_timeline, "tangent": fig_tangent, "steepen": fig_steepen, "ladder": fig_ladder, "roll": fig_roll, "month": fig_month, "cpi": fig_cpi}
+# ------------------------------------------------------------------ equities and options: shared Black-Scholes arithmetic for the figures
+def _N(x): return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+def _bs(S, K, T, sig, r=0.04):
+    d1 = (math.log(S / K) + (r + sig * sig / 2) * T) / (sig * math.sqrt(T)); d2 = d1 - sig * math.sqrt(T)
+    c = S * _N(d1) - K * math.exp(-r * T) * _N(d2)
+    g = math.exp(-d1 * d1 / 2) / math.sqrt(2 * math.pi) / (S * sig * math.sqrt(T))
+    th = (-S * math.exp(-d1 * d1 / 2) / math.sqrt(2 * math.pi) * sig / (2 * math.sqrt(T)) - r * K * math.exp(-r * T) * _N(d2)) / 365
+    return c, g, th
+
+def _frame(W, H, L, R, T, B, xs, ys, xlab, ylab, fx, fy):
+    """Grid, axis and labels for an x-y figure. xs, ys: tick values. fx, fy: value -> pixel."""
+    s = []
+    for v in ys:
+        s.append(f'<line class="gr" x1="{L}" y1="{fy(v):.1f}" x2="{W-R}" y2="{fy(v):.1f}"/><text class="mu" x="{L-8}" y="{fy(v)+4:.1f}" text-anchor="end">{ylab(v)}</text>')
+    for v in xs:
+        s.append(f'<text class="mu" x="{fx(v):.1f}" y="{H-B+18}" text-anchor="middle">{xlab(v)}</text>')
+    s.append(f'<line class="ax" x1="{L}" y1="{H-B}" x2="{W-R}" y2="{H-B}"/>')
+    return s
+
+def fig_eqrate():
+    W, H = 440, 312; L, R, T, B = 52, 20, 34, 46
+    lo, hi = 0.065, 0.11
+    def X(r): return L + (r - lo) / (hi - lo) * (W - L - R)
+    def Y(p): return T + (210 - p) / (210 - 40) * (H - T - B)
+    P = lambda r: 3 / (r - 0.05)
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Share price against the required return, for a dividend of 3 growing at 5% a year, with the straight-line estimate through 8%">']
+    s += _frame(W, H, L, R, T, B, (0.07, 0.08, 0.09, 0.10, 0.11), (50, 100, 150, 200), lambda v: f"{v*100:.0f}%", lambda v: f"{v}", X, Y)
+    s.append(f'<text class="mu" x="{(L+W-R)/2:.0f}" y="{H-6}" text-anchor="middle">Required return r</text><text class="mu" x="12" y="14">Price per share</text>')
+    lin = lambda r: 100 - 3 / 0.03 ** 2 * (r - 0.08)
+    s.append(f'<path class="l2" d="M{X(0.069):.1f} {Y(lin(0.069)):.1f} L{X(0.098):.1f} {Y(lin(0.098)):.1f}"/>')
+    rs = [lo + i * (hi - lo) / 120 for i in range(121)]
+    s.append('<path class="l1" d="' + " ".join(f'{"M" if i == 0 else "L"}{X(r):.1f} {Y(P(r)):.1f}' for i, r in enumerate(rs)) + '"/>')
+    s.append(f'<circle class="dot" cx="{X(0.08):.1f}" cy="{Y(100):.1f}" r="5"/><text class="b" x="{X(0.08)+10:.1f}" y="{Y(100)-10:.1f}">Today: 8%, price 100</text>')
+    s.append(f'<circle class="hollow" cx="{X(0.085):.1f}" cy="{Y(lin(0.085)):.1f}" r="4"/><circle class="dot" cx="{X(0.085):.1f}" cy="{Y(P(0.085)):.1f}" r="5"/>')
+    s.append(f'<text x="{X(0.0858):.1f}" y="{Y(152):.1f}"><tspan class="b">At 8.5%:</tspan> 85.71 exact,</text><text x="{X(0.0858):.1f}" y="{Y(152)+17:.1f}">83.33 on the line</text>')
+    s.append(f'<text class="k1" x="{X(0.0665):.1f}" y="{Y(P(0.0665))+4:.1f}" dx="14">Exact price (solid)</text>')
+    s.append(f'<text class="k2" x="{X(0.0662):.1f}" y="{Y(62):.1f}">Straight-line</text><text class="k2" x="{X(0.0662):.1f}" y="{Y(62)+17:.1f}">estimate (dashed)</text>')
+    s.append('</svg>')
+    return fig("".join(s),
+        "The same shape as a bond's price-yield curve, much steeper: this share behaves like a bond with a duration of about 33 years.",
+        "A chart of share price against the required return, from 6.5% to 11%. A solid curve, the exact price of a dividend of 3 growing at 5% a year, falls steeply from 200 at 6.5% through 100 at 8% to 50 at 11%, and bends upward. A dashed straight line touches it at 8% and has the same slope there. At 8.5% the curve gives 85.71 and the line 83.33, so the line overstates the fall; the gap grows the further the rate moves.")
+
+def fig_collar():
+    W, H = 440, 300; L, R, T, B = 52, 18, 30, 46
+    lo, hi = 70, 140
+    def X(v): return L + (v - lo) / (hi - lo) * (W - L - R)
+    def Y(v): return T + (40 - v) / (40 - (-30)) * (H - T - B)
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Profit at expiry per share: the stock alone, and the stock with a 90 put bought and a 120 call sold">']
+    s += _frame(W, H, L, R, T, B, (70, 80, 90, 100, 110, 120, 130, 140), (-30, -20, -10, 0, 10, 20, 30, 40), lambda v: f"{v}", lambda v: f"{v:+d}" if v else "0", X, Y)
+    s.append(f'<line class="ax" x1="{L}" y1="{Y(0):.1f}" x2="{W-R}" y2="{Y(0):.1f}"/>')
+    s.append(f'<text class="mu" x="{(L+W-R)/2:.0f}" y="{H-6}" text-anchor="middle">Share price at expiry</text><text class="mu" x="12" y="14">Profit per share</text>')
+    s.append(f'<path class="l2" d="M{X(lo):.1f} {Y(lo-100):.1f} L{X(hi):.1f} {Y(hi-100):.1f}"/>')
+    col = lambda v: min(max(v, 90), 120) - 100 + 0.47
+    s.append(f'<path class="l1" d="M{X(lo):.1f} {Y(col(lo)):.1f} L{X(90):.1f} {Y(col(90)):.1f} L{X(120):.1f} {Y(col(120)):.1f} L{X(hi):.1f} {Y(col(hi)):.1f}"/>')
+    s.append(f'<circle class="dot" cx="{X(90):.1f}" cy="{Y(col(90)):.1f}" r="5"/><text x="{X(90)+8:.1f}" y="{Y(col(90))+20:.1f}"><tspan class="b">−9.53</tspan> floor below 90</text>')
+    s.append(f'<circle class="dot" cx="{X(120):.1f}" cy="{Y(col(120)):.1f}" r="5"/><text x="{X(120)-8:.1f}" y="{Y(col(120))-12:.1f}" text-anchor="end"><tspan class="b">+20.47</tspan> cap above 120</text>')
+    s.append(f'<text class="k2" x="{X(136):.1f}" y="{Y(36)-12:.1f}" text-anchor="end">Stock alone (dashed)</text>')
+    s.append(f'<text class="k1" x="{X(72):.1f}" y="{Y(col(72))-10:.1f}">Collar (solid)</text>')
+    s.append('</svg>')
+    return fig("".join(s),
+        "Premiums from the dealer's screen above. The collar gives up everything above 120 to pay for protection below 90, with 0.47 left over.",
+        "A chart of profit per share at expiry against the share price at expiry, from 70 to 140. A dashed diagonal line, the stock alone, runs from minus 30 at 70 to plus 40 at 140, crossing zero at 100. A solid line, the stock with the 90 put bought and the 120 call sold, is flat at minus 9.53 below 90, rises one for one between 90 and 120, and is flat at plus 20.47 above 120. Between 90 and 120 the solid line sits 0.47 above the dashed one, the net premium received.")
+
+def fig_gamma():
+    W, H = 440, 300; L, R, T, B = 60, 18, 30, 46
+    c, g, th = _bs(100, 100, 1, 0.2); n = 100000
+    f = lambda m: 0.5 * g * m * m * n + th * n
+    def X(m): return L + (m + 3) / 6 * (W - L - R)
+    def Y(v): return T + (8000 - v) / (8000 - (-3000)) * (H - T - B)
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="One day&#39;s profit on a delta-hedged long call position against the size of the stock&#39;s move">']
+    s += _frame(W, H, L, R, T, B, (-3, -2, -1, 0, 1, 2, 3), (-2000, 0, 2000, 4000, 6000, 8000), lambda v: f"{v:+d}" if v else "0", lambda v: (f"{v/1000:+.0f}k" if v else "0").replace("-", "−"), X, Y)
+    s.append(f'<line class="ax" x1="{L}" y1="{Y(0):.1f}" x2="{W-R}" y2="{Y(0):.1f}"/>')
+    s.append(f'<text class="mu" x="{(L+W-R)/2:.0f}" y="{H-6}" text-anchor="middle">Stock move over the day, in dollars</text><text class="mu" x="12" y="14">Profit for the day, $</text>')
+    be = math.sqrt(-2 * th / g)
+    s.append(f'<rect class="band" x="{X(-be):.1f}" y="{T}" width="{X(be)-X(-be):.1f}" height="{H-T-B}" rx="6"/>')
+    ms = [-3 + i * 0.05 for i in range(121)]
+    s.append('<path class="l1" d="' + " ".join(f'{"M" if i == 0 else "L"}{X(m):.1f} {Y(f(m)):.1f}' for i, m in enumerate(ms)) + '"/>')
+    s.append(f'<circle class="dot" cx="{X(0):.1f}" cy="{Y(f(0)):.1f}" r="5"/><text x="{X(0)}" y="{Y(f(0))+22:.1f}" text-anchor="middle"><tspan class="b">−$1,613</tspan> if nothing moves</text>')
+    s.append(f'<circle class="dot" cx="{X(2):.1f}" cy="{Y(f(2)):.1f}" r="5"/><text x="{X(2)-10:.1f}" y="{Y(f(2))-10:.1f}" text-anchor="end"><tspan class="b">+$2,201</tspan> on a $2 move</text>')
+    s.append(f'<text class="mu" x="{X(0)}" y="{T+16}" text-anchor="middle">loses inside ±${be:.2f}</text>')
+    s.append('</svg>')
+    return fig("".join(s),
+        "1,000 one-year calls at the money, hedged to zero delta at the start of the day. Gamma earns on any move, in either direction; theta is paid every day.",
+        f"A chart of one day's profit against the stock's move from minus 3 to plus 3 dollars. The curve is a U-shaped parabola, symmetric about zero. With no move it sits at minus 1,613 dollars, the day's time decay. It crosses zero at plus and minus {be:.2f} dollars, marked by a shaded band in which the position loses. A move of 2 dollars in either direction earns about 2,201 dollars; a move of 3 earns about 6,968.")
+
+def fig_earn():
+    W, H = 440, 300; L, R, T, B = 52, 18, 30, 46
+    pre = _bs(100, 100, 7 / 365, 0.60)[0]
+    val = lambda m: _bs(100 * (1 + m / 100), 100, 6 / 365, 0.25)[0]
+    lo, hi = -4, 8
+    def X(m): return L + (m - lo) / (hi - lo) * (W - L - R)
+    def Y(v): return T + (9 - v) / 9 * (H - T - B)
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="The call&#39;s value the morning after earnings against the stock&#39;s move, with the premium paid the night before">']
+    s += _frame(W, H, L, R, T, B, (-4, -2, 0, 2, 4, 6, 8), (0, 3, 6, 9), lambda v: f"{v:+d}%" if v else "0", lambda v: f"{v}", X, Y)
+    s.append(f'<text class="mu" x="{(L+W-R)/2:.0f}" y="{H-6}" text-anchor="middle">Stock move overnight</text><text class="mu" x="12" y="14">Call value per share</text>')
+    s.append(f'<path class="l2" d="M{X(lo):.1f} {Y(pre):.1f} L{X(hi):.1f} {Y(pre):.1f}"/><text class="k2" x="{X(lo)+4:.1f}" y="{Y(pre)+20:.1f}">Paid: {pre:.2f} (dashed)</text>')
+    ms = [lo + i * 0.1 for i in range(121)]
+    s.append('<path class="l1" d="' + " ".join(f'{"M" if i == 0 else "L"}{X(m):.1f} {Y(val(m)):.1f}' for i, m in enumerate(ms)) + '"/>')
+    s.append(f'<circle class="dot" cx="{X(2):.1f}" cy="{Y(val(2)):.1f}" r="5"/><text x="{X(2)+10:.1f}" y="{Y(val(2))+18:.1f}"><tspan class="b">+2%: worth {val(2):.2f}</tspan></text>')
+    s.append(f'<circle class="hollow" cx="{X(2.98):.1f}" cy="{Y(pre):.1f}" r="5"/><text x="{X(2.98)-8:.1f}" y="{Y(pre)-10:.1f}" text-anchor="end">break-even +2.98%</text>')
+    s.append(f'<text class="k1" x="{X(7.6):.1f}" y="{Y(val(7.6))-10:.1f}" text-anchor="end">Value next morning (solid)</text>')
+    s.append('</svg>')
+    return fig("".join(s),
+        "Hypothetical stock and option. The call is priced the night before at 60% implied volatility and the morning after at 25%, with one day gone.",
+        f"A chart of the call's value the morning after earnings against the stock's overnight move, from minus 4% to plus 8%. A dashed horizontal line marks the {pre:.2f} paid the night before. The solid curve, the call's value next morning, starts near zero for falls, rises through 1.31 at no change and {val(2):.2f} at plus 2%, crosses the dashed line at plus 2.98%, and reaches about 8.07 at plus 8%. Every move below plus 2.98%, including every rise smaller than that, leaves the buyer with a loss.")
+
+FIGS = {"timeline": fig_timeline, "tangent": fig_tangent, "steepen": fig_steepen, "ladder": fig_ladder, "roll": fig_roll, "month": fig_month, "cpi": fig_cpi,
+        "eqrate": fig_eqrate, "collar": fig_collar, "gamma": fig_gamma, "earn": fig_earn}
 
 # ------------------------------------------------------------------ the book
 RATES = [
@@ -239,7 +346,21 @@ CREDIT = [
       question="You own $10 million of a BBB bond at +180. What does single-name protection pay in a default, and what does an index of 125 names cover?",
       aliases=["CDS", "credit default swap", "protection buyer", "protection seller", "upfront", "standard coupon", "risky annuity", "CDS auction", "credit event", "negative basis trade", "CDS bond basis", "CDX", "iTraxx", "index hedge", "basis risk"]),
 ]
-ALL = {c["id"]: c for c in MATH + RATES + MACRO + STRUCT + FX + CREDIT}
+EQUITY = [
+ dict(id="equity-value", n=0, kind="Chapter", title="Why does a share fall when nothing changed at the company?",
+      question="A company earns $5 a share and trades at 100. Real rates rise half a point and its outlook is unchanged. Roughly how far should the shares fall?",
+      aliases=["equity valuation", "dividend discount model", "Gordon growth", "P/E", "price to earnings", "multiple", "earnings yield", "equity duration", "discount rate", "equity risk premium", "growth stocks and rates", "index weights", "market cap weighted", "dividends", "ex-dividend", "total return"]),
+ dict(id="option-payoffs", n=0, kind="Chapter", title="What does an option pay, and what does it cost?",
+      question="A share is at 100. You can buy a one-year call at 100 for 9.93. How far must the stock rise before you make money, and what do you hold if you also sell the put?",
+      aliases=["equity forward", "index futures", "cost of carry", "call option", "put option", "payoff", "profit at expiry", "break-even", "premium", "strike", "synthetic forward", "collar", "zero-cost collar", "covered call", "protective put", "long call short put", "option contract 100 shares"]),
+ dict(id="parity-greeks", n=0, kind="Chapter", title="Why does a call move only half as much as the stock?",
+      question="A one-year call at the money has a delta of 0.62. You own 1,000 contracts. How many shares do you sell to hedge, and why does the hedge make money on a big move either way?",
+      aliases=["put-call parity", "delta", "gamma", "theta", "vega", "the Greeks", "delta hedging", "gamma scalping", "implied volatility", "realized volatility", "rule of 16", "volatility skew", "Black-Scholes", "break-even move", "long gamma", "short gamma"]),
+ dict(id="earnings-call", n=0, kind="Chapter", title="How can you be right about the stock and still lose on the call?",
+      question="The night before earnings you buy a call. The stock rises 2% the next morning. Why is the call worth less than you paid?",
+      aliases=["earnings options", "implied move", "event volatility", "volatility crush", "IV crush", "straddle", "expected move", "gap risk", "short straddle", "event variance", "weekly options", "buying calls before earnings"]),
+]
+ALL = {c["id"]: c for c in MATH + RATES + MACRO + STRUCT + FX + CREDIT + EQUITY}
 # The reading path: one numbered sequence. Each step relies only on steps before it.
 PATH = [
  ("Numbers and quotes", "Start here. The units and price conventions every later step assumes.",
@@ -256,6 +377,8 @@ PATH = [
   ["fx-quotes", "fx-forwards", "fx-invoice", "fx-carry"]),
  ("Credit", "What a company's spread pays for, who is paid when it defaults, and how the risk is hedged.",
   ["credit-spread", "default-recovery", "cds-basis"]),
+ ("Equities and options", "What a share is worth, what an option pays, how its risk is measured, and how a right view can still lose.",
+  ["equity-value", "option-payoffs", "parity-greeks", "earnings-call"]),
 ]
 assert sorted(i for _, _, ids in PATH for i in ids) == sorted(ALL), "every chapter must be on the path exactly once"
 STEP = {}
@@ -274,7 +397,7 @@ BOOK = [
  (4, "Rates and fixed income", ["@price-and-yield", "@dv01", "@curve-risk", "@forwards", "@futures-probability", "@cpi-case", "@carry-roll", "@swaps-real"], "k-4-rates-and-fixed-income"),
  (5, "FX", ["@fx-quotes", "@fx-forwards", "@fx-invoice", "@fx-carry"], "k-5-fx"),
  (6, "Credit", ["@credit-spread", "@default-recovery", "@cds-basis"], "k-6-credit"),
- (7, "Equities and derivatives", ["Earnings, multiples and discount rates", "Forwards, futures and option payoffs", "Parity, the Greeks and volatility", "A right call that loses after earnings"], "k-7-options-and-derivatives"),
+ (7, "Equities and derivatives", ["@equity-value", "@option-payoffs", "@parity-greeks", "@earnings-call"], "k-7-options-and-derivatives"),
  (8, "Structuring and securitized products", ["A note as a bond plus an option", "Pools, waterfalls and subordination", "Prepayment, extension and negative convexity"], "k-8-structuring-and-securitized-products"),
  (9, "Market making", ["Fair value, width, size and skew", "Toxic flow and the cost of hedging", "A five-round quoting game, marked each round"], "k-9-market-making"),
  (10, "Risk management", ["Position against factor exposure", "Attributing a day's profit and loss", "Margin, liquidity and which limit binds first", "What VaR leaves out"], "k-10-risk-management"),
