@@ -13,7 +13,7 @@ _ap.add_argument("--root", default=os.path.normpath(os.path.join(os.path.dirname
 _ap.add_argument("--pages", default="")
 _args = _ap.parse_args()
 ROOT = os.path.join(os.path.abspath(_args.root), "")
-CSSV = "20261216q"
+CSSV = "20261217a"
 # pages other than Study animate between each other (cross-document view transitions; the styles are in style.css)
 VT = "<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>\n"
 STUDY_CSSV = "20261214m"  # Study's shell keeps its own version; bump only with a Study change
@@ -203,6 +203,7 @@ def log():
     <div class="pagehead"><h1>Log</h1></div>
     <section id="scores" aria-labelledby="h-sc">
       <h2 id="h-sc">Mental math</h2>
+      <figure class="chart card both"><figcaption><strong id="both-title"></strong><span id="both-sub"></span></figcaption><ul class="lgd" aria-hidden="true"><li><i class="sw z"></i>Zetamac, daily average</li><li><i class="sw e"></i>80 in 8, net score</li><li><i class="sw r"></i>80 in 8 mark, 70</li></ul><div class="plot" id="both-plot"></div></figure>
       <div class="duo">
         <figure class="chart card"><figcaption><strong id="zeta-title"></strong><span id="zeta-sub"></span></figcaption><div class="plot" id="zeta-plot"></div></figure>
         <figure class="chart card"><figcaption><strong id="e80-title"></strong><span id="e80-sub"></span></figcaption><div class="plot" id="e80-plot"></div></figure>

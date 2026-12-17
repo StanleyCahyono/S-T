@@ -555,7 +555,10 @@
     var tip = $(".tip", plot), svg = $("svg", plot);
     function show(g) {
       var p = items[+g.dataset.i], k = svg.getBoundingClientRect().width / W;
-      tip.innerHTML = p.html; tip.style.left = (p.x * k) + "px"; tip.style.top = (p.y * k) + "px"; tip.classList.add("on");
+      tip.innerHTML = p.html; tip.style.top = (p.y * k) + "px";
+      // keep the tooltip inside the chart: centre it on the point unless that would push it past either edge
+      var half = tip.offsetWidth / 2, pw = plot.clientWidth || W * k, left = Math.max(half, Math.min(pw - half, p.x * k));
+      tip.style.left = left + "px"; tip.classList.add("on");
     }
     $$("g[data-i]", svg).forEach(function (g) {
       g.addEventListener("mouseenter", function () { show(g); }); g.addEventListener("focus", function () { show(g); });
@@ -638,9 +641,59 @@
     tipFor(plot, W, items);
   }
 
+  // both drills on one date axis and one score scale: Zetamac's daily average and the 80 in 8 net score
+  function bothChart() {
+    var plot = $("#both-plot"); if (!plot) return;
+    var zd = zetaDays().map(function (d) { return { k: dayIso(d.day), day: d.day, v: d.avg, runs: d.runs }; }).filter(function (d) { return d.k; });
+    var ed = (D.eighty || []).map(function (r) { return { k: dayIso(r.day), day: r.day, v: r.net, r: r }; }).filter(function (d) { return d.k; });
+    ed.sort(function (a, b) { return a.k < b.k ? -1 : 1; });
+    if (!zd.length && !ed.length) return;
+    var MARK = 70, keys = {};
+    zd.forEach(function (d) { keys[d.k] = 1; }); ed.forEach(function (d) { keys[d.k] = 1; });
+    var dates = Object.keys(keys).sort(), k0 = fromIso(dates[0]), span = Math.max(1, (fromIso(dates[dates.length - 1]) - k0) / 864e5);
+    var W = Math.max(300, Math.round(plot.clientWidth || 900)), narrow = W < 560, H = narrow ? 240 : 280, L = 34, R = narrow ? 40 : 52, T = 20, B = 34;
+    var all = zd.map(function (d) { return d.v; }).concat(ed.map(function (d) { return d.v; }), [MARK]);
+    var lo = Math.floor((Math.min.apply(null, all) - 4) / 10) * 10, hi = Math.ceil((Math.max.apply(null, all) + 4) / 10) * 10;
+    var y = function (v) { return T + (H - T - B) * (1 - (v - lo) / (hi - lo)); };
+    var x0 = L + 14, x1 = W - R, x = function (k) { return x0 + (x1 - x0) * ((fromIso(k) - k0) / 864e5) / span; };
+    var zl = zd[zd.length - 1], el = ed[ed.length - 1];
+    $("#both-title").textContent = (zl ? "Zetamac " + one(zl.v) + " on " + zl.day : "") + (zl && el ? "; " : "") + (el ? "80 in 8 net " + el.v + " on " + el.day : "");
+    $("#both-sub").textContent = "Both on one scale · " + dates.length + " days from " + zd.concat(ed).sort(function (a, b) { return a.k < b.k ? -1 : 1; })[0].day;
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Zetamac daily average and 80 in 8 net score by date, on one score scale. Latest Zetamac ' + (zl ? one(zl.v) : "none") + "; latest 80 in 8 " + (el ? el.v : "none") + '. Full numbers are in the tables below.">';
+    for (var g = lo; g <= hi; g += 10) s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + "</text>";
+    // date labels: thin them to fit
+    var every = Math.max(1, Math.ceil(dates.length / Math.max(2, Math.floor((x1 - x0) / (narrow ? 44 : 58)))));
+    dates.forEach(function (k, i) {
+      if ((dates.length - 1 - i) % every) return;
+      var dt = fromIso(k); s += '<text x="' + x(k).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + dt.getDate() + (narrow ? "" : " " + MONTHS[dt.getMonth()]) + "</text>";
+    });
+    s += '<line class="ref" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(MARK) + '" y2="' + y(MARK) + '"/>';
+    function line(list, cls) { return list.length > 1 ? '<polyline class="' + cls + '" points="' + list.map(function (d) { return x(d.k).toFixed(1) + "," + y(d.v).toFixed(1); }).join(" ") + '"/>' : ""; }
+    s += line(zd, "bz") + line(ed, "be");
+    zd.forEach(function (d) { s += '<circle class="mz" cx="' + x(d.k).toFixed(1) + '" cy="' + y(d.v).toFixed(1) + '" r="4.5"/>'; });
+    ed.forEach(function (d) { s += '<rect class="me" x="' + (x(d.k) - 4.5).toFixed(1) + '" y="' + (y(d.v) - 4.5).toFixed(1) + '" width="9" height="9" rx="1.5"/>'; });
+    // direct labels at the line ends, nudged apart if they would collide
+    var ly = [];
+    if (zl) ly.push({ v: zl.v, t: one(zl.v), x: x(zl.k), yy: y(zl.v) });
+    if (el) ly.push({ v: el.v, t: String(el.v), x: x(el.k), yy: y(el.v) });
+    if (ly.length === 2 && Math.abs(ly[0].yy - ly[1].yy) < 14) { var up = ly[0].yy <= ly[1].yy ? 0 : 1, mid = (ly[0].yy + ly[1].yy) / 2; ly[up].yy = mid - 7; ly[1 - up].yy = mid + 7; }
+    ly.forEach(function (l) { s += '<text class="v" x="' + (l.x + 9).toFixed(1) + '" y="' + (l.yy + 4).toFixed(1) + '">' + l.t + "</text>"; });
+    // one hover column per date, with a crosshair
+    var zmap = {}, emap = {}; zd.forEach(function (d) { zmap[d.k] = d; }); ed.forEach(function (d) { emap[d.k] = d; });
+    var items = dates.map(function (k, i) {
+      var a = x(i ? dates[i - 1] : k), b = x(i < dates.length - 1 ? dates[i + 1] : k), X = x(k);
+      var left = i ? (a + X) / 2 : X - 12, right = i < dates.length - 1 ? (X + b) / 2 : X + 12;
+      var z = zmap[k], e = emap[k], top = Math.min(z ? y(z.v) : H, e ? y(e.v) : H);
+      s += '<g tabindex="0" data-i="' + i + '"><line class="xh" x1="' + X.toFixed(1) + '" x2="' + X.toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '"/><rect class="hit" x="' + left.toFixed(1) + '" y="' + T + '" width="' + Math.max(8, right - left).toFixed(1) + '" height="' + (H - T - B) + '"/></g>';
+      var dt = fromIso(k);
+      return { x: X, y: top, html: "<b>" + dt.getDate() + " " + MONTHS[dt.getMonth()] + "</b><br>Zetamac: " + (z ? one(z.v) + " average of " + z.runs.length + (z.runs.length === 1 ? " run" : " runs") : "no runs") + "<br>80 in 8: " + (e ? e.v + " net, " + e.r.right + " right, " + e.r.wrong + " wrong" : "no run") };
+    });
+    plot.innerHTML = s + '</svg><div class="tip" role="status"></div>';
+    tipFor(plot, W, items);
+  }
   function renderLog() {
-    zetaChart(); eightyChart();
-    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { zetaChart(); eightyChart(); }, 150); });
+    bothChart(); zetaChart(); eightyChart();
+    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { bothChart(); zetaChart(); eightyChart(); }, 150); });
     var zt = $("#zeta-table"); zt.setAttribute("data-scroll", "");
     zt.innerHTML = table(["Date", "Run", "Score", "Note"], D.zeta.slice().reverse().map(function (r) { return [esc(r.day), r.run, r.score, esc(r.note)]; }), [0, 1, 1, 0]);
     var et = $("#e80-table"); et.setAttribute("data-scroll", "");
