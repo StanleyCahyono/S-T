@@ -1635,5 +1635,9 @@ window.TRACKER = {
    "You draw cards from a deck with replacement until you get a heart. What is the expected number of draws?"
   ]
  },
- "prob": []
+ "prob": [
+  {
+   "day": "18 Dec"
+  }
+ ]
 };
