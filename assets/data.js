@@ -1194,7 +1194,8 @@ window.TRACKER = {
     "15 Dec 2026, G20 first day: no effect. No AI or chip announcements. Trump and Xi meet on the evening of 15 December.",
     "15 Dec 2026, PPI: slightly for the view. Core PPI rose 0.4% against a 0.2% forecast, which adds to the case for Fed hikes in 2027.",
     "16 Dec 2026: slightly for the view. October capital flow data shows foreign investors net sold US equities for the month, so the foreign inflows behind AI stocks can reverse.",
-    "16 Dec 2026 (clarification; the original wording and probability stand): the stock was $125.48 when this was made, so a close below $150 on 14 Dec 2027 still allows a rise of up to 19.5%; it is not necessarily a bearish call. Still to fix before resolution: which listing and venue, what counts as the closing price, how a split is handled, and what happens if no comparable price exists."
+    "16 Dec 2026 (clarification; the original wording and probability stand): the stock was $125.48 when this was made, so a close below $150 on 14 Dec 2027 still allows a rise of up to 19.5%; it is not necessarily a bearish call. Still to fix before resolution: which listing and venue, what counts as the closing price, how a split is handled, and what happens if no comparable price exists.",
+    "17 Dec 2026: mixed; original 60% stands. Against the view: an AI-led rally, the S&P 500's second-best day of the year (+3.2%). For it: the ECB hiked and four of nine Bank of England members voted to hike, so global policy keeps tightening."
    ]
   },
   {
