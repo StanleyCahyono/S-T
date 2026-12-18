@@ -314,6 +314,11 @@ window.TRACKER = {
      "t": "By 22 Dec 2026, explain positive and negative bond convexity. Compare how a Treasury and a callable bond near its call price respond when yields rise or fall by 25 bp.",
      "d": false,
      "id": "ms-1-12"
+    },
+    {
+     "t": "Learn yield curve risk in Study chapter 6. Calculate the P&amp;L on a DV01-neutral 2s10s trade when the curve shifts in parallel, steepens or flattens.",
+     "d": false,
+     "id": "ms-1-13"
     }
    ]
   },
