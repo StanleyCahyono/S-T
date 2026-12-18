@@ -1,5 +1,5 @@
 window.TRACKER = {
- "updated": "17 Dec 2026",
+ "updated": "18 Dec 2026",
  "daily": [
   {
    "id": "note",
@@ -54,7 +54,7 @@ window.TRACKER = {
    "min": "60 min"
   }
  ],
- "notice": "Finals week until 17 Dec: keep this to the market note and one Zetamac run, about 20 minutes.",
+ "notice": "",
  "phaseSpans": [
   {
    "n": "Phase 1",
@@ -233,8 +233,8 @@ window.TRACKER = {
   "zeta": "Steady weekly gains",
   "e80": "Hold 70, the simulator's competitive mark",
   "sections": "1, 3 and 7 in full; 4 and 10 in part",
-  "notes": 7,
-  "forecasts": 5
+  "notes": 8,
+  "forecasts": 6
  },
  "phases": [
   {
@@ -1521,7 +1521,5 @@ window.TRACKER = {
    }
   ]
  },
- "noticeFrom": "2026-12-17",
- "noticeUntil": "2026-12-17",
  "prepEnd": "2027-08-31"
 };
