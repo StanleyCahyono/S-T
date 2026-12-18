@@ -783,6 +783,30 @@ window.TRACKER = {
    "score": 69,
    "note": "Fourth attempt",
    "run": 4
+  },
+  {
+   "day": "17 Dec",
+   "score": 74,
+   "note": "Evening set",
+   "run": 5
+  },
+  {
+   "day": "17 Dec",
+   "score": 74,
+   "note": "Evening set, run 2",
+   "run": 6
+  },
+  {
+   "day": "17 Dec",
+   "score": 73,
+   "note": "Evening set, run 3",
+   "run": 7
+  },
+  {
+   "day": "17 Dec",
+   "score": 72,
+   "note": "Evening set, run 4",
+   "run": 8
   }
  ],
  "eighty": [
