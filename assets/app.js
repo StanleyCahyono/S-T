@@ -200,7 +200,8 @@
     return iso(dt);
   }
   // AUTO counts what the log proves: runs per day, and whether a note came with a forecast.
-  var AUTO = { note: {}, zeta: {}, e80: {} }, FDAY = {}, EXAMDAY = {};
+  var AUTO = { note: {}, zeta: {}, e80: {}, prob: {} }, FDAY = {}, EXAMDAY = {};
+  (D.prob || []).forEach(function (r) { var k = dayIso(r.day); if (k) AUTO.prob[k] = 1; });
   (D.zeta || []).forEach(function (r) { var k = dayIso(r.day); if (k) AUTO.zeta[k] = (AUTO.zeta[k] || 0) + 1; });
   (D.eighty || []).forEach(function (r) { var k = dayIso(r.day); if (k) AUTO.e80[k] = 1; });
   (D.notes || []).forEach(function (r) { var k = dayIso(r.date); if (k) AUTO.note[k] = 1; });
@@ -213,7 +214,14 @@
   var FORECAST_RULE = "2026-12-13";  // from this day every market note carries a forecast
   function examDay(d) { return !!EXAMDAY[d]; }
   function runsNeeded(d) { return examDay(d) ? 1 : 3; }
-  function need(d) { return examDay(d) ? D.daily.filter(function (it) { return it.id !== "e80"; }) : D.daily; }
+  // a task with "from" counts only from that day, so earlier days keep their full marks
+  function need(d) { return D.daily.filter(function (it) { return (!it.from || d >= it.from) && !(examDay(d) && it.id === "e80"); }); }
+  // the day's probability question: one per day from the start of the bank, none once it runs out
+  function probQ(d) {
+    var b = D.probq; if (!b || !b.qs || d < b.start) return "";
+    var n = Math.round((fromIso(d) - fromIso(b.start)) / 864e5);
+    return b.qs[n] || "";
+  }
   function dayAuto(d, id) {
     if (id === "zeta") return (AUTO.zeta[d] || 0) >= runsNeeded(d);
     if (id === "note") return !!AUTO.note[d] && (d < FORECAST_RULE || !!FDAY[d]);
@@ -235,9 +243,10 @@
       var auto = dayAuto(d, it.id), runs = AUTO.zeta[d] || 0;
       // partial progress stays visible: two of three runs, or a note still waiting for its forecast
       var part = it.id === "zeta" && !auto && runs ? runs + " of " + runsNeeded(d) + " runs logged" : it.id === "note" && !auto && AUTO.note[d] ? "Note logged; forecast still to add" : "";
-      var label = it.id === "zeta" && ex ? "Zetamac, one run (exam day)" : it.t;
+      var label = esc(it.id === "zeta" && ex ? "Zetamac, one run (exam day)" : it.t);
+      if (it.id === "prob") { var pq = probQ(d); label += pq ? '<span class="pq">' + esc(pq) + "</span>" : '<span class="pq">The question bank has run out; ask Claude for more.</span>'; }
       var extra = auto ? '<span class="logged">Logged</span>' : (part ? '<span class="logged part">' + esc(part) + "</span>" : "") + '<span class="min">' + esc(it.min) + "</span>" + (it.u ? '<a class="go" href="' + it.u + '" target="_blank" rel="noopener">' + esc(it.a) + ARROW + "</a>" : "");
-      ul.appendChild(checkRow(esc(label), auto || !!st[it.id], function (v) { st[it.id] = v; save("d:" + d, st); if (after) after(); }, extra, auto));
+      ul.appendChild(checkRow(label, auto || !!st[it.id], function (v) { st[it.id] = v; save("d:" + d, st); if (after) after(); }, extra, auto));
     });
   }
   function fillWeekly(ul, d, after) {
@@ -439,7 +448,7 @@
     }
     if (D.notice && (!D.noticeFrom || today >= D.noticeFrom) && (!D.noticeUntil || today <= D.noticeUntil)) { var nt = $("#notice"); nt.textContent = D.notice; nt.hidden = false; }
 
-    // today's three
+    // today's checklist
     function three() {
       var n = dayCount(today), all = dayAll(today);
       $("#ring").innerHTML = ring(n, all);
@@ -499,7 +508,7 @@
     function week() { var n = wk(); $("#week-bar").innerHTML = pctBar(n, D.weekly.length, "", n + " of " + D.weekly.length + " done this week"); }
     week();
 
-    // consistency grid: one square a day, darker with each of the three done
+    // consistency grid: one square a day, darker with each daily task done
     function heat() {
       var start = mondayOf(fromIso((D.phaseSpans && D.phaseSpans[0] && D.phaseSpans[0].d) || today)), thisMon = mondayOf(now), weeks = 15;
       var first = new Date(Math.max(start.getTime(), thisMon.getTime() - (weeks - 1) * 7 * 864e5));

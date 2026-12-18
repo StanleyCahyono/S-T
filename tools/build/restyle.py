@@ -13,7 +13,7 @@ _ap.add_argument("--root", default=os.path.normpath(os.path.join(os.path.dirname
 _ap.add_argument("--pages", default="")
 _args = _ap.parse_args()
 ROOT = os.path.join(os.path.abspath(_args.root), "")
-CSSV = "20261217a"
+CSSV = "20261218a"
 # pages other than Study animate between each other (cross-document view transitions; the styles are in style.css)
 VT = "<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>\n"
 STUDY_CSSV = "20261214m"  # Study's shell keeps its own version; bump only with a Study change
@@ -149,7 +149,7 @@ def index():
     <div class="hero-stats" id="hero-stats"></div>
   </section>
   <section class="card three s4" aria-labelledby="h-daily">
-    <div class="three-top"><div id="ring"></div><div><h2 id="h-daily">Today's three</h2><p id="three-sub" aria-live="polite"></p></div></div>
+    <div class="three-top"><div id="ring"></div><div><h2 id="h-daily">Today's checklist</h2><p id="three-sub" aria-live="polite"></p></div></div>
     <ul class="checks" id="daily"></ul>
   </section>
   <section class="motiv" aria-labelledby="h-mot">

@@ -19,6 +19,12 @@ window.TRACKER = {
    "min": "8 min",
    "u": "https://quantvault.org/optiver-80-in-8.html",
    "a": "Open 80-in-8"
+  },
+  {
+   "id": "prob",
+   "t": "Probability question, answered to Claude",
+   "min": "5 min",
+   "from": "2026-12-18"
   }
  ],
  "weekly": [
@@ -319,7 +325,9 @@ window.TRACKER = {
      "t": "Master yield curve risk. Identify bull and bear steepeners and flatteners, explain which yield moves more and why, then calculate the P&amp;L on the DV01-neutral 2s10s trade in Study chapter 6, including a parallel shift.",
      "d": false,
      "id": "ms-1-13",
-     "aka": ["Learn yield curve risk in Study chapter 6. Calculate the P&amp;L on a DV01-neutral 2s10s trade when the curve shifts in parallel, steepens or flattens."]
+     "aka": [
+      "Learn yield curve risk in Study chapter 6. Calculate the P&amp;L on a DV01-neutral 2s10s trade when the curve shifts in parallel, steepens or flattens."
+     ]
     }
    ]
   },
@@ -1561,5 +1569,71 @@ window.TRACKER = {
    }
   ]
  },
- "prepEnd": "2027-08-31"
+ "prepEnd": "2027-08-31",
+ "probq": {
+  "start": "2026-12-18",
+  "qs": [
+   "Roll two fair dice. What is the probability that the sum is 8?",
+   "Flip a fair coin 4 times. What is the probability of exactly 2 heads?",
+   "Roll a fair die and win its face in dollars. You may reroll once, but then must keep the second roll. With the best strategy, what is the game worth?",
+   "Draw 2 cards from a shuffled 52-card deck without replacement. What is the probability that both are aces?",
+   "Three fair coins are flipped. You are told at least one landed heads. What is the probability that all three are heads?",
+   "A bag holds 3 red and 2 blue balls. Draw 2 without replacement. What is the probability they are different colours?",
+   "What is the expected number of rolls of a fair die until the first 6?",
+   "What is the expected value of the larger of two fair dice?",
+   "Machine A makes 60% of parts, 2% of them defective. Machine B makes 40%, 5% defective. A part is defective. What is the probability it came from B?",
+   "Roll 3 fair dice. What is the probability that all three show different numbers?",
+   "Flip a fair coin until you get two heads in a row. What is the expected number of flips?",
+   "Flip a fair coin until you see heads followed immediately by tails (HT). What is the expected number of flips?",
+   "What is the probability of at least one 6 in 4 rolls of a fair die?",
+   "What is the probability of at least one double six in 24 rolls of two fair dice?",
+   "What is the variance of a single roll of a fair die?",
+   "Pick an integer uniformly from 1 to 100. What is the probability it is divisible by 3 or by 5?",
+   "Ten people put their hats in a pile and each takes one at random. What is the expected number who get their own hat?",
+   "Two people each arrive at a uniform random time between 12:00 and 1:00 and wait 15 minutes. What is the probability they meet?",
+   "You roll a fair die until every face from 1 to 6 has appeared. What is the expected number of rolls?",
+   "Flip a fair coin until the first head. You win $n, where n is the number of flips. What is the game worth?",
+   "Roll a fair die until a 6 appears. What is the expected sum of all the rolls, the 6 included?",
+   "Draw 2 cards from a 52-card deck without replacement. What is the probability that they are a pair (same rank)?",
+   "In a room of 30 people with birthdays spread evenly over 365 days, what is the probability that at least two share a birthday?",
+   "A drawer has 10 black and 10 white socks. How many must you take blind to be sure of a matching pair? And of a black pair?",
+   "Roll three fair dice. What is the probability that the sum is 10?",
+   "2% of people have a condition. A test catches 90% of cases and flags 10% of healthy people. Two independent tests are both positive. Probability they have it?",
+   "A coin is either fair or two-headed, each with probability 1/2. You flip it 3 times and get 3 heads. What is the probability it is two-headed?",
+   "You start with $2 and bet $1 on fair coin flips until you have $0 or $5. What is the probability you reach $5?",
+   "What is the expected value of the smaller of two independent uniform numbers on [0, 1]?",
+   "Three numbers are drawn independently and uniformly on [0, 1]. What is the probability the largest is above 0.9?",
+   "Monty Hall with 4 doors. The host, who knows where the car is, opens one goat door you didn't pick. You switch to one of the 2 other closed doors at random. Chance of winning?",
+   "Three ants sit at the corners of a triangle. Each walks along a random edge to another corner at the same speed. What is the probability no two ants collide?",
+   "Five people sit in a row in random order. What is the probability that Ann and Ben sit next to each other?",
+   "Pick 2 different numbers at random from 1 to 10. What is the probability their sum is even?",
+   "In how many distinct ways can the letters of TRADER be arranged?",
+   "A desk's daily P&L is +$1 or -$1 with equal probability, independent across days. What is the standard deviation of the total after 100 days?",
+   "A strategy wins 60% of its trades. A win makes $1 and a loss costs $1.50. What is the expected P&L per trade?",
+   "An even-money bet wins 55% of the time. What fraction of your bankroll does the Kelly rule say to bet?",
+   "What is the expected number of rolls of two fair dice until the sum is 7?",
+   "Roll a fair die. An even face pays you its value in dollars; an odd face costs you its value. What is the expected payoff?",
+   "Two fair dice sum to 7. What is the probability that one of them shows a 3?",
+   "Two fair dice are rolled and at least one shows a 6. What is the probability the sum is 10 or more?",
+   "You turn over the cards of a shuffled 52-card deck one by one. What is the expected position of the first ace?",
+   "Deal 4 cards from a 52-card deck. What is the expected number of different suits among them?",
+   "Pick a three-digit number from 100 to 999 at random. What is the probability its digits are all different?",
+   "Ten balls are thrown independently into 10 boxes, each box equally likely. What is the expected number of empty boxes?",
+   "A coin lands heads 60% of the time. Flip it 3 times. What is the probability of more heads than tails?",
+   "Roll two fair dice. What is the probability the sum is a prime number?",
+   "Four letters are put into their four addressed envelopes at random. What is the probability that no letter is in the right envelope?",
+   "Three independent signals are each right 70% of the time. You follow the majority. How often are you right?",
+   "40% of a market maker's fills are informed and lose $3 each. The rest earn $1.50 each. What is the expected P&L per fill?",
+   "There is a 30% chance of rain on Saturday and a 30% chance on Sunday, independently. What is the probability it rains on at least one day?",
+   "Flip a fair coin until you have seen both a head and a tail. What is the expected number of flips?",
+   "You win $1 if a fair die shows 6 and lose $0.25 otherwise. What is the expected value per roll, and would you play 100 times?",
+   "Roll a fair die twice. What is the probability the second roll is strictly higher than the first?",
+   "A family has two children, and you meet one of them at random: a boy. What is the probability the other child is a boy?",
+   "Two fair dice are rolled. What is the expected value of their product?",
+   "A random point is chosen in a square. What is the probability it lies inside the circle inscribed in the square?",
+   "Out of 5 fair coin flips, what is the probability of at least 4 heads?",
+   "You draw cards from a deck with replacement until you get a heart. What is the expected number of draws?"
+  ]
+ },
+ "prob": []
 };

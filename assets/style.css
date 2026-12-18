@@ -883,3 +883,5 @@ a.rc-top:hover{text-decoration:none;box-shadow:inset 0 0 0 1px var(--pri)}
 .plot .me{fill:var(--aqua);stroke:var(--panel);stroke-width:2}
 .plot .xh{stroke:var(--muted);stroke-width:1;opacity:0}
 .plot g:hover .xh,.plot g:focus-visible .xh{opacity:.5}
+
+.checks .t .pq{display:inline-block;width:100%;text-decoration:none;margin-top:6px;font-size:.92em;line-height:1.45;color:var(--ink);max-width:62ch}
