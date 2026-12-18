@@ -320,6 +320,11 @@ window.TRACKER = {
      "d": false,
      "id": "ms-1-13",
      "aka": ["Learn yield curve risk in Study chapter 6. Calculate the P&amp;L on a DV01-neutral 2s10s trade when the curve shifts in parallel, steepens or flattens."]
+    },
+    {
+     "t": "Learn put-call parity in Know cold, section 7. Derive it from European option payoffs above and below the strike, price a missing call or put, and explain the arbitrage in both directions, including the cash leg.",
+     "d": false,
+     "id": "ms-1-14"
     }
    ]
   },
