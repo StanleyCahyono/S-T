@@ -3,7 +3,7 @@ window.TRACKER = {
  "daily": [
   {
    "id": "note",
-   "t": "Market note with one forecast",
+   "t": "Macro report",
    "min": "15 to 20 min"
   },
   {

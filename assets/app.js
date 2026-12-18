@@ -211,7 +211,7 @@
     if (x.k !== "school" || !/final|exam|prelim|midterm/i.test(x.t)) return;
     for (var c = fromIso(x.d), e = fromIso(x.e || x.d); c <= e; c.setDate(c.getDate() + 1)) EXAMDAY[iso(c)] = 1;
   });
-  var FORECAST_RULE = "2026-12-13";  // from this day every market note carries a forecast
+  var FORECAST_RULE = "2026-12-13", FORECAST_END = "2026-12-18";  // from 13 Dec to 17 Dec 2026 a note needed a same-day forecast; from 18 Dec the daily item is a macro report and a forecast is optional
   function examDay(d) { return !!EXAMDAY[d]; }
   function runsNeeded(d) { return examDay(d) ? 1 : 3; }
   // a task with "from" counts only from that day, so earlier days keep their full marks
@@ -224,7 +224,7 @@
   }
   function dayAuto(d, id) {
     if (id === "zeta") return (AUTO.zeta[d] || 0) >= runsNeeded(d);
-    if (id === "note") return !!AUTO.note[d] && (d < FORECAST_RULE || !!FDAY[d]);
+    if (id === "note") return !!AUTO.note[d] && (d < FORECAST_RULE || d >= FORECAST_END || !!FDAY[d]);
     return !!(AUTO[id] && AUTO[id][d]);
   }
   function dayState(d) { return load("d:" + d, {}); }
@@ -738,7 +738,7 @@
       var left = rs ? daysBetween(today, rs) : null, open = !x.outcome || /open/i.test(x.outcome);
       var ups = (x.updates || []).length ? '<ul class="u">' + x.updates.map(function (u) { return "<li>" + esc(u) + "</li>"; }).join("") + "</ul>" : '<p class="u">No updates yet.</p>';
       return '<li><span class="p">' + esc(x.p) + '</span><span class="q">' + esc(x.t) + '<span class="st">' + esc(x.outcome || "Open") + '</span></span><span class="m">Made ' + esc(x.made) + " · resolves " + esc(x.resolves) + (open && left != null && left >= 0 ? " · " + left + " days left" : "") + "</span>" + (span ? pctBar(gone, span, "pink", gone + " of " + span + " days elapsed") : "") + ups + "</li>";
-    }).join("") + "</ul>" : '<p class="fine">No forecasts yet. Each market note adds one, with a probability and a date.</p>';
+    }).join("") + "</ul>" : '<p class="fine">No forecasts yet. A forecast is optional; each keeps its probability and date.</p>';
     $("#note-list").innerHTML = D.notes.map(function (n) {
       return '<details class="note"><summary><span class="nd">' + esc(n.date) + "</span><span>" + esc(n.title) + '</span></summary><div class="nb">' + n.html + (n.errata || []).map(function (e) { return '<p class="erratum"><strong>Correction, ' + esc(e.d) + ":</strong> " + e.t + "</p>"; }).join("") + "</div></details>";
     }).join("");
@@ -1021,7 +1021,7 @@
       var rel = sel === today ? "Today" : sel < today ? "Past day" : daysBetween(today, sel) === 1 ? "Tomorrow" : "";
       var h = '<div class="head"><h3>' + DAYS[d.getDay()] + ", " + d.getDate() + " " + FULL[d.getMonth()] + (rel ? ' <span class="rel">' + rel + "</span>" : "") + '</h3><p class="sub" id="day-meter" aria-live="polite"></p></div>';
       if (todays.length) h += '<ul class="on">' + todays.map(function (x) { return '<li><i class="dot ' + x.k + '"></i>' + esc(x.t) + "</li>"; }).join("") + "</ul>";
-      if (examDay(sel)) h += '<p class="notice">Exam period: the market note with its forecast and one Zetamac run are the whole list, about 20 minutes.</p>';
+      if (examDay(sel)) h += '<p class="notice">Exam period: the macro report and one Zetamac run are the whole list, about 20 minutes.</p>';
       h += '<ul class="checks" id="day-daily"></ul><details class="wk"><summary>This week\'s list</summary><ul class="checks" id="day-weekly"></ul></details>';
       box.innerHTML = h;
       function meter() {
