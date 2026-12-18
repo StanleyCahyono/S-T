@@ -199,20 +199,18 @@
     if (!m[3] && dt - now > 7 * 864e5) dt = new Date(now.getFullYear() - 1, mo, +m[1]);
     return iso(dt);
   }
-  // AUTO counts what the log proves: runs per day, and whether a note came with a forecast.
-  var AUTO = { note: {}, zeta: {}, e80: {}, prob: {} }, FDAY = {}, EXAMDAY = {};
+  // AUTO counts what the log proves: runs per day, and whether a note was logged. A forecast is never required.
+  var AUTO = { note: {}, zeta: {}, e80: {}, prob: {} }, EXAMDAY = {};
   (D.prob || []).forEach(function (r) { var k = dayIso(r.day); if (k) AUTO.prob[k] = 1; });
   (D.zeta || []).forEach(function (r) { var k = dayIso(r.day); if (k) AUTO.zeta[k] = (AUTO.zeta[k] || 0) + 1; });
   (D.eighty || []).forEach(function (r) { var k = dayIso(r.day); if (k) AUTO.e80[k] = 1; });
   (D.notes || []).forEach(function (r) { var k = dayIso(r.date); if (k) AUTO.note[k] = 1; });
-  (D.forecasts || []).forEach(function (f) { var k = dayIso(f.made); if (k) FDAY[k] = 1; });
   // exam days (school events named final, exam, prelim or midterm) ask for the market note and one Zetamac run only
   (D.calendar || []).forEach(function (x) {
     if (x.k !== "school" || !/final|exam|prelim|midterm/i.test(x.t)) return;
     for (var c = fromIso(x.d), e = fromIso(x.e || x.d); c <= e; c.setDate(c.getDate() + 1)) EXAMDAY[iso(c)] = 1;
   });
-  var FORECAST_RULE = "2026-12-13", FORECAST_END = "2026-12-18";  // from 13 Dec to 17 Dec 2026 a note needed a same-day forecast; from 18 Dec the daily item is a macro report and a forecast is optional
-  function examDay(d) { return !!EXAMDAY[d]; }
+    function examDay(d) { return !!EXAMDAY[d]; }
   function runsNeeded(d) { return examDay(d) ? 1 : 3; }
   // a task with "from" counts only from that day, so earlier days keep their full marks
   function need(d) { return D.daily.filter(function (it) { return (!it.from || d >= it.from) && !(examDay(d) && it.id === "e80"); }); }
@@ -224,7 +222,7 @@
   }
   function dayAuto(d, id) {
     if (id === "zeta") return (AUTO.zeta[d] || 0) >= runsNeeded(d);
-    if (id === "note") return !!AUTO.note[d] && (d < FORECAST_RULE || d >= FORECAST_END || !!FDAY[d]);
+    if (id === "note") return !!AUTO.note[d];
     return !!(AUTO[id] && AUTO[id][d]);
   }
   function dayState(d) { return load("d:" + d, {}); }
@@ -241,8 +239,8 @@
     var st = dayState(d), ex = examDay(d);
     need(d).forEach(function (it) {
       var auto = dayAuto(d, it.id), runs = AUTO.zeta[d] || 0;
-      // partial progress stays visible: two of three runs, or a note still waiting for its forecast
-      var part = it.id === "zeta" && !auto && runs ? runs + " of " + runsNeeded(d) + " runs logged" : it.id === "note" && !auto && AUTO.note[d] ? "Note logged; forecast still to add" : "";
+      // partial progress stays visible: two of three runs
+      var part = it.id === "zeta" && !auto && runs ? runs + " of " + runsNeeded(d) + " runs logged" : "";
       var label = esc(it.id === "zeta" && ex ? "Zetamac, one run (exam day)" : it.t);
       if (it.id === "prob") { var pq = probQ(d); label += pq ? '<span class="pq">' + esc(pq) + "</span>" : '<span class="pq">The question bank has run out; ask Claude for more.</span>'; }
       var extra = auto ? '<span class="logged">Logged</span>' : (part ? '<span class="logged part">' + esc(part) + "</span>" : "") + '<span class="min">' + esc(it.min) + "</span>" + (it.u ? '<a class="go" href="' + it.u + '" target="_blank" rel="noopener">' + esc(it.a) + ARROW + "</a>" : "");
@@ -1021,7 +1019,7 @@
       var rel = sel === today ? "Today" : sel < today ? "Past day" : daysBetween(today, sel) === 1 ? "Tomorrow" : "";
       var h = '<div class="head"><h3>' + DAYS[d.getDay()] + ", " + d.getDate() + " " + FULL[d.getMonth()] + (rel ? ' <span class="rel">' + rel + "</span>" : "") + '</h3><p class="sub" id="day-meter" aria-live="polite"></p></div>';
       if (todays.length) h += '<ul class="on">' + todays.map(function (x) { return '<li><i class="dot ' + x.k + '"></i>' + esc(x.t) + "</li>"; }).join("") + "</ul>";
-      if (examDay(sel)) h += '<p class="notice">Exam period: the macro report and one Zetamac run are the whole list, about 20 minutes.</p>';
+      if (examDay(sel)) h += '<p class="notice">Exam period: the market note and one Zetamac run are the whole list, about 20 minutes.</p>';
       h += '<ul class="checks" id="day-daily"></ul><details class="wk"><summary>This week\'s list</summary><ul class="checks" id="day-weekly"></ul></details>';
       box.innerHTML = h;
       function meter() {
