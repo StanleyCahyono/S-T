@@ -316,9 +316,10 @@ window.TRACKER = {
      "id": "ms-1-12"
     },
     {
-     "t": "Learn yield curve risk in Study chapter 6. Calculate the P&amp;L on a DV01-neutral 2s10s trade when the curve shifts in parallel, steepens or flattens.",
+     "t": "Master yield curve risk. Identify bull and bear steepeners and flatteners, explain which yield moves more and why, then calculate the P&amp;L on the DV01-neutral 2s10s trade in Study chapter 6, including a parallel shift.",
      "d": false,
-     "id": "ms-1-13"
+     "id": "ms-1-13",
+     "aka": ["Learn yield curve risk in Study chapter 6. Calculate the P&amp;L on a DV01-neutral 2s10s trade when the curve shifts in parallel, steepens or flattens."]
     }
    ]
   },

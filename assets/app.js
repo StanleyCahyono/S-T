@@ -343,7 +343,15 @@
     var id = location.hash.slice(1); if (!id) return;
     var el = document.getElementById(id); if (!el) return;
     var d = el.tagName === "DETAILS" ? el : el.closest("details");
-    if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    if (!d) return;
+    var closed = !d.open;
+    if (closed) d.open = true;
+    if (page === "know" && el !== d) {
+      // A fragment can open the section before the skill list and phone tables finish sizing.
+      document.fonts.ready.then(function () {
+        if (location.hash === "#" + id && d.open) el.scrollIntoView({ behavior: "instant" });
+      });
+    } else if (closed) el.scrollIntoView();
   }
   window.addEventListener("hashchange", openHash);
 

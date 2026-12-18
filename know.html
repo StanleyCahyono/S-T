@@ -1121,7 +1121,56 @@
 </tr>
 </tbody>
 </table></div>
-<h3>The yield curve</h3>
+<h3 id="curve-moves" style="scroll-margin-top:2rem">Yield curve risk and the four 2s10s moves</h3>
+<p><strong>Which way did yields go?</strong> When both yields fall, bond prices rise. That is a bull move. When both yields rise, bond prices fall. That is a bear move. Compare the yield changes in basis points, not the bond price changes.</p>
+<p><strong>What happened to the spread?</strong> 2s10s is the 10-year yield minus the 2-year yield. Subtract the 2-year move from the 10-year move. A positive answer means steepening. A negative answer means flattening. If both yields move equally, the spread is unchanged.</p>
+<p>Picture the 2-year on the left and the 10-year on the right. Pulling the left side down or pushing the right side up makes the line steeper. Reverse either move and it flattens.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Move</th>
+<th>2-year</th>
+<th>10-year</th>
+<th>Change in 2s10s</th>
+<th>Why one end might move more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bull steepener</td>
+<td><strong>−20 bp</strong></td>
+<td>−5 bp</td>
+<td>+15 bp</td>
+<td><strong>The 2-year falls more.</strong> Weak hiring brings expected Fed cuts forward. If investors expect the slowdown to pass, those cuts matter much more for the next two years than for the whole decade.</td>
+</tr>
+<tr>
+<td>Bear flattener</td>
+<td><strong>+20 bp</strong></td>
+<td>+5 bp</td>
+<td>−15 bp</td>
+<td><strong>The 2-year rises more.</strong> Hot inflation makes traders price out near-term cuts. If they expect tighter policy to contain inflation, the longer-term outlook changes little.</td>
+</tr>
+<tr>
+<td>Bull flattener</td>
+<td>−5 bp</td>
+<td><strong>−20 bp</strong></td>
+<td>−15 bp</td>
+<td><strong>The 10-year falls more.</strong> Near-term cuts are already priced in. Investors now expect weaker growth and lower rates for years, or buy long Treasuries for safety. Buying lifts prices and pushes long yields down.</td>
+</tr>
+<tr>
+<td>Bear steepener</td>
+<td>+5 bp</td>
+<td><strong>+20 bp</strong></td>
+<td>+15 bp</td>
+<td><strong>The 10-year rises more.</strong> The Treasury unexpectedly plans to sell more long bonds. Buyers may demand a higher yield to absorb that risk even if the expected Fed path barely changes.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why the time horizon matters.</strong> Think of each yield as the average expected short rate over its life plus a term premium for bearing rate risk. Suppose expected short rates fall 25 bp for the next two years only. With unchanged premia and simple averaging, the 2-year falls about 25 bp. The 10-year falls only 25 × 2/10 = 5 bp. The spread rises 20 bp, a bull steepener.</p>
+<p><strong>The same weak jobs report can produce either bull move.</strong> Did the market bring forward cuts, or were those cuts already priced in? Check how the next few Fed meetings repriced. If that barely changed, look at longer-term real yields, inflation compensation and demand for long bonds. The yield moves identify the shape. The cause needs evidence.</p>
+<p class="fine">In a <a href="https://www.federalreserve.gov/econres/notes/feds-notes/the-treasury-tantrum-of-2023-20240903.html">Federal Reserve analysis of 26 Jul to 19 Oct 2023</a>, the 2-year rose about 30 bp and the 10-year about 115 bp. That was an 85 bp bear steepening. The authors linked much of the long-end rise to a higher term premium, with increased issuance among several possible drivers.</p>
+<p class="fine"><a href="study.html?chapter=curve-risk">Study chapter 6 · Work through both legs</a> · <a href="markets.html#labs/curve">Move the yields in the curve lab</a></p>
+<h3>From the curve to the trade</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1131,36 +1180,24 @@
 </thead>
 <tbody>
 <tr>
-<td>Shapes</td>
-<td>Normal (upward), flat, inverted, humped</td>
+<td>Shapes and spreads</td>
+<td>Normal (upward), flat, inverted or humped. An upward slope can reflect higher expected future short rates or a higher term premium at longer maturities. Other common spreads include 5s30s and 3-month to 10-year.</td>
 </tr>
 <tr>
-<td>Why it usually slopes up</td>
-<td>Long yields = the expected path of short rates + a term premium for holding duration</td>
+<td>Steepening while inverted</td>
+<td>Start at 4.50% for the 2-year and 4.10% for the 10-year. The spread is −40 bp. After falls of 20 bp and 5 bp, yields are 4.30% and 4.05%. The spread is now −25 bp. It rose 15 bp, so the curve bull steepened even though it is still inverted.</td>
 </tr>
 <tr>
-<td>Spreads</td>
-<td>2s10s is the 10-year yield minus the 2-year, in basis points. Also 5s30s and 3-month to 10-year</td>
-</tr>
-<tr>
-<td>Bull steepener</td>
-<td>Yields fall, short end most. The market prices Fed cuts</td>
-</tr>
-<tr>
-<td>Bear steepener</td>
-<td>Yields rise, long end most. Inflation or supply fears</td>
-</tr>
-<tr>
-<td>Bull flattener</td>
-<td>Yields fall, long end most. Growth scare or a flight to safety</td>
-</tr>
-<tr>
-<td>Bear flattener</td>
-<td>Yields rise, short end most. The market prices Fed hikes</td>
+<td>Opposite moves</td>
+<td>If the 2-year falls 5 bp and the 10-year rises 10 bp, the spread rises 15 bp. Call it a steepening twist and name both legs. A single bull or bear label loses information.</td>
 </tr>
 <tr>
 <td>Steepener trade</td>
-<td>Buy the short maturity and sell the long one, sized so the DV01s match. A parallel move roughly cancels; what is left is the spread between the two, plus carry, roll-down, convexity and financing. A flattener is the reverse</td>
+<td>Buy the 2-year and short the 10-year with equal DV01 on each leg. A parallel move roughly cancels. Both kinds of steepening help because the spread rises. Reverse the legs for a flattener. Carry, roll-down, convexity and financing also affect the result.</td>
+</tr>
+<tr>
+<td>Why the Chapter 6 hedge loses</td>
+<td>The book is long the 10-year and short the 2-year, a flattener. Each leg has $8,200 of DV01. In the bull steepener above the long gains $41,000, but the short loses $164,000. Net loss ≈ $123,000. The bear steepener also costs about $123,000 because 2s10s rises by the same 15 bp.</td>
 </tr>
 <tr>
 <td>Butterfly</td>
