@@ -110,6 +110,11 @@ window.TRACKER = {
    "k": "plan"
   },
   {
+   "d": "2026-12-22",
+   "t": "Study deadline · Positive and negative bond convexity",
+   "k": "plan"
+  },
+  {
    "d": "2026-12-23",
    "t": "ECON 1110 course site opens",
    "k": "school",
@@ -304,6 +309,11 @@ window.TRACKER = {
      "t": "Hold the first debate session by 18 Dec 2026 and reach 12 sessions by 31 Jan 2027",
      "d": false,
      "id": "ms-1-11"
+    },
+    {
+     "t": "By 22 Dec 2026, explain positive and negative bond convexity. Compare how a Treasury and a callable bond near its call price respond when yields rise or fall by 25 bp.",
+     "d": false,
+     "id": "ms-1-12"
     }
    ]
   },
