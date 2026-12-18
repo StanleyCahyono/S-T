@@ -22,7 +22,7 @@ window.TRACKER = {
   },
   {
    "id": "prob",
-   "t": "Probability question, answered to Claude",
+   "t": "Probability, one question answered to Claude",
    "min": "5 min",
    "from": "2026-12-18"
   }
