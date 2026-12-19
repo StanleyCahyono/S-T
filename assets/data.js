@@ -864,8 +864,8 @@ window.TRACKER = {
    "right": 79,
    "wrong": 1,
    "answered": 80,
-   "acc": 99,
-   "sec": 5.8
+   "acc": "99%",
+   "sec": "5.8"
   },
   {
    "day": "17 Dec",
