@@ -1,5 +1,5 @@
 window.TRACKER = {
- "updated": "18 Dec 2026",
+ "updated": "19 Dec 2026",
  "daily": [
   {
    "id": "note",
@@ -114,6 +114,12 @@ window.TRACKER = {
    "d": "2026-12-18",
    "t": "Optional, the day after your last final: relearn and cold review of every Know cold section covered so far, no notes",
    "k": "plan"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "AEM 2010 grade questions deadline",
+   "k": "school",
+   "src": "gcal"
   },
   {
    "d": "2026-12-22",
