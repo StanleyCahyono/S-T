@@ -883,25 +883,25 @@ window.TRACKER = {
   {
    "day": "21 Dec",
    "score": 75,
-   "note": "First attempt",
+   "note": "First attempt; crowded café, coat on",
    "run": 1
   },
   {
    "day": "21 Dec",
    "score": 72,
-   "note": "Second attempt",
+   "note": "Second attempt; crowded café, coat on",
    "run": 2
   },
   {
    "day": "21 Dec",
    "score": 71,
-   "note": "Third attempt",
+   "note": "Third attempt; crowded café, coat on",
    "run": 3
   },
   {
    "day": "21 Dec",
    "score": 68,
-   "note": "Fourth attempt",
+   "note": "Fourth attempt; crowded café, coat on",
    "run": 4
   }
  ],
