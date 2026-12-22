@@ -441,6 +441,12 @@
         return '<div class="seg' + (isNow ? " now" : "") + '" style="flex:' + n + ' 1 0">' + (isNow ? '<span class="pin" style="left:' + Math.max(6, Math.min(94, 100 * done / n)).toFixed(1) + '%">Today</span>' : "") + '<span class="track"><i style="width:' + (100 * done / n).toFixed(1) + '%"></i></span><span class="lab">' + esc(p.n) + "</span></div>";
       }).join("");
       $("#road").setAttribute("aria-label", "Day " + Math.max(1, daysBetween(spans[0].d, today) + 1) + " of " + total + " from " + short(fromIso(spans[0].d)) + " to " + short(fromIso(end)));
+      // the next open milestones of the phase; the wording comes from data.js and may hold inline markup
+      var nx = ph.items.filter(function (it) { return !isDone("ms", it); }).slice(0, 4), box = $("#hero-next");
+      if (box) {
+        box.hidden = !nx.length;
+        box.innerHTML = '<h3>Next in this phase</h3><ul>' + nx.map(function (it) { return "<li><span>" + it.t + "</span></li>"; }).join("") + '</ul><a href="plan.html#' + esc(ph.id) + '">See all milestones</a>';
+      }
       var rs = relearnSplit();
       $("#hero-stats").innerHTML = "<span><b>" + pc.done + " of " + pc.all + "</b> milestones in this phase</span><span><b>" + streak() + "</b>-day streak</span><span><b>" + rs.open.length + "</b> relearn " + (rs.open.length === 1 ? "item" : "items") + " open</span>";
     }

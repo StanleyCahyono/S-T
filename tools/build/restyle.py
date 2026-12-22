@@ -13,7 +13,7 @@ _ap.add_argument("--root", default=os.path.normpath(os.path.join(os.path.dirname
 _ap.add_argument("--pages", default="")
 _args = _ap.parse_args()
 ROOT = os.path.join(os.path.abspath(_args.root), "")
-CSSV = "20261218a"
+CSSV = "20261222a"
 # pages other than Study animate between each other (cross-document view transitions; the styles are in style.css)
 VT = "<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>\n"
 STUDY_CSSV = "20261214m"  # Study's shell keeps its own version; bump only with a Study change
@@ -145,6 +145,7 @@ def index():
       <div class="count"><b id="hero-days"></b><span id="hero-days-l"></span></div>
     </div>
     <p class="notice" id="notice" hidden></p>
+    <div class="hero-next" id="hero-next" hidden></div>
     <div class="road" id="road" role="img"></div>
     <div class="hero-stats" id="hero-stats"></div>
   </section>
