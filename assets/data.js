@@ -1102,6 +1102,10 @@ window.TRACKER = {
  ],
  "relearn": [
   {
+   "t": "Section 3: Fed balance sheet runoff. How the Fed lets bonds mature without replacing them, where the reserves go, and what it does to repo rates and long yields. Start with <a href=\"study.html?chapter=balance-sheet\">Study chapter 18</a>",
+   "d": false
+  },
+  {
    "t": "Section 3: the overnight rates. Fed funds is bank to bank and unsecured; SOFR is secured against Treasuries; IORB steers fed funds, the reverse repo rate is the floor and the discount rate is the ceiling",
    "d": true,
    "fixes": [
