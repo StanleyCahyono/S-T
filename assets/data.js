@@ -1,5 +1,5 @@
 window.TRACKER = {
- "updated": "29 Dec 2026",
+ "updated": "30 Dec 2026",
  "daily": [
   {
    "id": "note",
@@ -60,7 +60,9 @@ window.TRACKER = {
    "min": "60 min"
   }
  ],
- "notice": "",
+ "notice": "ECON 1120 syllabus quiz due Thu 31 Dec: only the 20-minute market note today.",
+ "noticeFrom": "2026-12-30",
+ "noticeUntil": "2026-12-31",
  "phaseSpans": [
   {
    "n": "Phase 1",
